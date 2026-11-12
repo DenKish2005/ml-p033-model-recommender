@@ -1,0 +1,18 @@
+{
+  "dataset": "credit-g",
+  "repeats": 3,
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "extraction_seconds": [
+    0.1403362919954816,
+    0.11994254200544674,
+    0.11888566699053627
+  ],
+  "inference_seconds": [
+    0.0003875840047840029,
+    0.00033187499502673745,
+    0.0002954579977085814
+  ],
+  "paired_benchmark_seconds": 75.96910062403185,
+  "ratio_of_max_extraction_plus_inference_to_recorded_benchmark": 0.0018523830721216856,
+  "scope": "Representative engineering timing; not a corpus-wide performance guarantee"
+}

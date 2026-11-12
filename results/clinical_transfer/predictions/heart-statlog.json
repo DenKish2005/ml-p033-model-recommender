@@ -1,0 +1,25 @@
+{
+  "dataset": "heart-statlog",
+  "openml_id": 53,
+  "clinical": true,
+  "frozen_model_sha256": "823abf1a896c49caf49278d07c7ea7cf9ea32f186b0d769db296047c9fff1003",
+  "descriptors": {
+    "n_samples": 202.0,
+    "n_features": 13.0,
+    "n_classes": 2.0,
+    "samples_per_feature": 15.538461538461538,
+    "categorical_fraction": 0.0,
+    "missing_fraction": 0.0,
+    "rows_with_missing_fraction": 0.0,
+    "constant_feature_fraction": 0.0,
+    "minority_class_fraction": 0.44554455445544555,
+    "imbalance_ratio": 1.2444444444444445
+  },
+  "predicted_gap": -0.03051969324175842,
+  "recommendation": "GBDT",
+  "fallback_reason": null,
+  "out_of_domain_features": [],
+  "margin": 0.01,
+  "feature_schema": "raw-training-v1",
+  "sampling": "grouped-v1"
+}

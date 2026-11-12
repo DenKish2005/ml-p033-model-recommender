@@ -145,6 +145,7 @@ def main():
         "LICENSE",
         "CSCI447P033.ipynb",
         ".gitignore",
+        ".gitattributes",
     ):
         paths.add(ROOT / name)
     for folder in (

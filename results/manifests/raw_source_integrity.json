@@ -1,0 +1,218 @@
+[
+  {
+    "dataset": "kr-vs-kp",
+    "openml_id": 3,
+    "raw_arff_md5": "ad6eb32b7492524d4382a40e23cdbb8e",
+    "expected_openml_md5": "ad6eb32b7492524d4382a40e23cdbb8e",
+    "raw_arff_sha256": "b22a8a12bd40648400b000bad0545683b8ecd33ac84f2c265dd5c309c832fd69",
+    "bytes": 489987,
+    "matches": true
+  },
+  {
+    "dataset": "credit-g",
+    "openml_id": 31,
+    "raw_arff_md5": "9a475053fed0c26ee95cd4525e50074c",
+    "expected_openml_md5": "9a475053fed0c26ee95cd4525e50074c",
+    "raw_arff_sha256": "768be84ef749110d5fcac109a6541f2df190e8c6987e1dc432c0a4f29d0642f5",
+    "bytes": 162291,
+    "matches": true
+  },
+  {
+    "dataset": "sonar",
+    "openml_id": 40,
+    "raw_arff_md5": "3ab630fbbfe25ab48b9bb47ce5759203",
+    "expected_openml_md5": "3ab630fbbfe25ab48b9bb47ce5759203",
+    "raw_arff_sha256": "bfd26fdabb55f092db0ad81642bd171b511b1cd48e3179a1c2262fb5dc87b944",
+    "bytes": 94706,
+    "matches": true
+  },
+  {
+    "dataset": "spambase",
+    "openml_id": 44,
+    "raw_arff_md5": "d9ace01aeac3461e326a8e1b2d53fd84",
+    "expected_openml_md5": "d9ace01aeac3461e326a8e1b2d53fd84",
+    "raw_arff_sha256": "f0f6ccd8e8c6b1feeb09c0565ac691d7906cca5373959981512b9934ab4112a6",
+    "bytes": 706994,
+    "matches": true
+  },
+  {
+    "dataset": "tic-tac-toe",
+    "openml_id": 50,
+    "raw_arff_md5": "34b2992c41e5e23c42769817e96305ac",
+    "expected_openml_md5": "34b2992c41e5e23c42769817e96305ac",
+    "raw_arff_sha256": "09cb4ceb7d410dc7663a5ae8a4d9da6d82270468bdfa5d73a4161204cbb90133",
+    "bytes": 29762,
+    "matches": true
+  },
+  {
+    "dataset": "ionosphere",
+    "openml_id": 59,
+    "raw_arff_md5": "23dd3c8b5693e2848901fd1a0248ef42",
+    "expected_openml_md5": "23dd3c8b5693e2848901fd1a0248ef42",
+    "raw_arff_sha256": "bcbf8c656fe9a44a87df76003b9b2b6b36bfc52c01f0e316014cebbce9ccb701",
+    "bytes": 80455,
+    "matches": true
+  },
+  {
+    "dataset": "monks-problems-1",
+    "openml_id": 333,
+    "raw_arff_md5": "6cd008dccee6a34420c091dfe7cdb457",
+    "expected_openml_md5": "6cd008dccee6a34420c091dfe7cdb457",
+    "raw_arff_sha256": "87e0569e25818d0ed9ce935e9c12217b56471138370d878008ea85ef0a76f7b1",
+    "bytes": 11090,
+    "matches": true
+  },
+  {
+    "dataset": "monks-problems-2",
+    "openml_id": 334,
+    "raw_arff_md5": "6fdd89666158107428442fb0f8847117",
+    "expected_openml_md5": "6fdd89666158107428442fb0f8847117",
+    "raw_arff_sha256": "3e383dac87c3c02167399eeeecef7ba42def3b626d945d4abd669442bedc8cab",
+    "bytes": 11720,
+    "matches": true
+  },
+  {
+    "dataset": "monks-problems-3",
+    "openml_id": 335,
+    "raw_arff_md5": "16e0d4dc4b7b0ad65c2ac1b0c0bebf57",
+    "expected_openml_md5": "16e0d4dc4b7b0ad65c2ac1b0c0bebf57",
+    "raw_arff_sha256": "475688b78696328b943023708682f12f2cc7156ea59d8355311ba839786463a0",
+    "bytes": 11062,
+    "matches": true
+  },
+  {
+    "dataset": "pc4",
+    "openml_id": 1049,
+    "raw_arff_md5": "907e332da09127c2b25620051ff7dbd3",
+    "expected_openml_md5": "907e332da09127c2b25620051ff7dbd3",
+    "raw_arff_sha256": "a257bbf9d05df9b6a12675e5a74da2b138c59591f24bc3866c68f8abc67624c1",
+    "bytes": 184294,
+    "matches": true
+  },
+  {
+    "dataset": "pc3",
+    "openml_id": 1050,
+    "raw_arff_md5": "a93c30f6c357d3ee74bccb247b10ef68",
+    "expected_openml_md5": "a93c30f6c357d3ee74bccb247b10ef68",
+    "raw_arff_sha256": "2ef1d5e4712544e44213a23532cf5fd8e8515ad22fa428b9f3443e4190a8e57e",
+    "bytes": 204104,
+    "matches": true
+  },
+  {
+    "dataset": "kc2",
+    "openml_id": 1063,
+    "raw_arff_md5": "99e1aabb687c9bc20225f2899746832f",
+    "expected_openml_md5": "99e1aabb687c9bc20225f2899746832f",
+    "raw_arff_sha256": "832b27ed0b34faddd8d4b3c23cdc65e5118bd7694f016b449f3d0b70c8575fd5",
+    "bytes": 55315,
+    "matches": true
+  },
+  {
+    "dataset": "kc1",
+    "openml_id": 1067,
+    "raw_arff_md5": "bcc004464934075ecaf54d84e45c427a",
+    "expected_openml_md5": "bcc004464934075ecaf54d84e45c427a",
+    "raw_arff_sha256": "fe0ea9ab3977bf3d2411dc72eefed2462ef4bf750a77668bdcf2acbb351c521d",
+    "bytes": 167423,
+    "matches": true
+  },
+  {
+    "dataset": "pc1",
+    "openml_id": 1068,
+    "raw_arff_md5": "32f17b71c893473d8e0645d268796794",
+    "expected_openml_md5": "32f17b71c893473d8e0645d268796794",
+    "raw_arff_sha256": "a22470def91454aa442e54104e2856c53725e8c9108bdfaac867504982483f97",
+    "bytes": 105904,
+    "matches": true
+  },
+  {
+    "dataset": "banknote-authentication",
+    "openml_id": 1462,
+    "raw_arff_md5": "baa2dc5b745775a943ebeb9c276401f8",
+    "expected_openml_md5": "baa2dc5b745775a943ebeb9c276401f8",
+    "raw_arff_sha256": "ba23e986caffafbdce29c651278bb0455cdae5c2274e86afe4716c47a4fb278d",
+    "bytes": 46233,
+    "matches": true
+  },
+  {
+    "dataset": "climate-model-simulation-crashes",
+    "openml_id": 1467,
+    "raw_arff_md5": "c3d91dc521c59323cdfba6336a5d59a0",
+    "expected_openml_md5": "c3d91dc521c59323cdfba6336a5d59a0",
+    "raw_arff_sha256": "5ef9a18e944c31014ac559c9256f95013641c2a20c6bd7a9a1d6167f3a1fab5a",
+    "bytes": 90804,
+    "matches": true
+  },
+  {
+    "dataset": "hill-valley",
+    "openml_id": 1479,
+    "raw_arff_md5": "347b591c7006712869fcae81a88dc0db",
+    "expected_openml_md5": "347b591c7006712869fcae81a88dc0db",
+    "raw_arff_sha256": "1c703509ae640daa3a077890523c0b1da6941a97c3da0e02d14a10675838ff83",
+    "bytes": 838568,
+    "matches": true
+  },
+  {
+    "dataset": "phoneme",
+    "openml_id": 1489,
+    "raw_arff_md5": "902ff27649dbfb512f3fb01fc05c6b24",
+    "expected_openml_md5": "902ff27649dbfb512f3fb01fc05c6b24",
+    "raw_arff_sha256": "8dcd1c5236cea66cdc4e75cb84fbb4da7a4b1e8b1fe5ad5cd3fd825a1ae4c48b",
+    "bytes": 267467,
+    "matches": true
+  },
+  {
+    "dataset": "qsar-biodeg",
+    "openml_id": 1494,
+    "raw_arff_md5": "a2c189cd65511103fa540d7186155c24",
+    "expected_openml_md5": "a2c189cd65511103fa540d7186155c24",
+    "raw_arff_sha256": "959bdf9d436405525d63b01c85d8d5f6f9d5f8ff90f9b1d163ef8b5d7255722c",
+    "bytes": 154166,
+    "matches": true
+  },
+  {
+    "dataset": "steel-plates-fault",
+    "openml_id": 1504,
+    "raw_arff_md5": "7917ace4246897272fc35e17131f1b38",
+    "expected_openml_md5": "7917ace4246897272fc35e17131f1b38",
+    "raw_arff_sha256": "849ba6562a8e053588cd33cd7162696b1a1efabd15e381e8a4605fa25b19bb1a",
+    "bytes": 298345,
+    "matches": true
+  },
+  {
+    "dataset": "wilt",
+    "openml_id": 40983,
+    "raw_arff_md5": "aa7c0aaf3fd671f06bbf6a68be4754f7",
+    "expected_openml_md5": "aa7c0aaf3fd671f06bbf6a68be4754f7",
+    "raw_arff_sha256": "e29d2b9c08fbd21fe7104df37f16eed8fd0d3a9c782cbb8efada0cf7ebb8d6bb",
+    "bytes": 256523,
+    "matches": true
+  },
+  {
+    "dataset": "diabetes",
+    "openml_id": 37,
+    "raw_arff_md5": "3cbaa3e54586aa88cf6aacb4033e4470",
+    "expected_openml_md5": "3cbaa3e54586aa88cf6aacb4033e4470",
+    "raw_arff_sha256": "4eddd5b2b64679e8888348e306520a393d6a28e1ddc9643cfb76fc5d912d6d40",
+    "bytes": 37419,
+    "matches": true
+  },
+  {
+    "dataset": "haberman",
+    "openml_id": 43,
+    "raw_arff_md5": "fe063732e696d8e7aa79746032f0191b",
+    "expected_openml_md5": "fe063732e696d8e7aa79746032f0191b",
+    "raw_arff_sha256": "ace4afc95cd85865c060d2abebd9cd807da6bdfdeebf94fd44373d71ca9ee390",
+    "bytes": 4881,
+    "matches": true
+  },
+  {
+    "dataset": "heart-statlog",
+    "openml_id": 53,
+    "raw_arff_md5": "65dd57335c2c0e458cf83b22af8db16b",
+    "expected_openml_md5": "65dd57335c2c0e458cf83b22af8db16b",
+    "raw_arff_sha256": "e16082cc6158f29be2e7b081953cd6edf342760d135bccdb64e191d0834d6300",
+    "bytes": 13179,
+    "matches": true
+  }
+]

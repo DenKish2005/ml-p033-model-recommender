@@ -1,0 +1,20 @@
+{
+  "dataset": "wilt",
+  "openml_id": 40983,
+  "n_rows": 4839,
+  "n_features": 5,
+  "class_counts_encoded": {
+    "0": 4578,
+    "1": 261
+  },
+  "missing_cells": 0,
+  "missing_by_column": {},
+  "constant_columns": [],
+  "duplicate_feature_rows": 40,
+  "duplicate_feature_groups": 20,
+  "exact_duplicate_rows": 40,
+  "exact_duplicate_groups": 20,
+  "conflicting_target_signature_rows": 0,
+  "conflicting_target_signature_groups": 0,
+  "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+}

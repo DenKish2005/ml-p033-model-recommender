@@ -1,0 +1,11 @@
+feature,standardized_coefficient
+n_samples,-0.011744731305619526
+n_features,0.018945228814219416
+n_classes,0.0
+samples_per_feature,0.011115406044334716
+categorical_fraction,0.02086472302646076
+missing_fraction,0.0
+rows_with_missing_fraction,0.0
+constant_feature_fraction,-0.006632741067317898
+minority_class_fraction,-0.01643322298350245
+imbalance_ratio,0.005124079092551894

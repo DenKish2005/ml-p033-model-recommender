@@ -1,0 +1,20 @@
+{
+  "dataset": "credit-g",
+  "openml_id": 31,
+  "n_rows": 1000,
+  "n_features": 20,
+  "class_counts_encoded": {
+    "0": 700,
+    "1": 300
+  },
+  "missing_cells": 0,
+  "missing_by_column": {},
+  "constant_columns": [],
+  "duplicate_feature_rows": 0,
+  "duplicate_feature_groups": 0,
+  "exact_duplicate_rows": 0,
+  "exact_duplicate_groups": 0,
+  "conflicting_target_signature_rows": 0,
+  "conflicting_target_signature_groups": 0,
+  "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+}

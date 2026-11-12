@@ -1,0 +1,86 @@
+{
+  "project": "CSCI447P033",
+  "upstream": "https://github.com/atschalz/dc_tabeval",
+  "upstream_commit": "433b01652bc1f3165048c55912b99fa8c633d583",
+  "scope": "source/configuration audit only",
+  "numerical_reproduction": false,
+  "remote_submissions": 0,
+  "execution_policy": "The upstream experiment is not invoked; its default enables Kaggle submission.",
+  "platform": "Darwin",
+  "required_platform": "Linux and Python 3.11.7",
+  "external_requirements": [
+    "Kaggle-authenticated competition data and accepted competition rules",
+    "Separate pinned upstream environment",
+    "Reviewed local-only scoring adapter"
+  ],
+  "outbound_paths": [
+    {
+      "file": "configs/example.yaml",
+      "line": 4,
+      "code": "direct_submit: true # If True, test predictions are submitted to Kaggle via api - only activate after making sure the api is working"
+    },
+    {
+      "file": "modeling_helpers.py",
+      "line": 68,
+      "code": "if configs[\"direct_submit\"]:"
+    },
+    {
+      "file": "modeling_helpers.py",
+      "line": 69,
+      "code": "public_score, private_score, public_rank, public_percentile, private_rank, private_percentile = dataset.submit_data(configs[\"model\"][\"save_path\"]+f\"{model_name}_{preprocess_type}_{exp_name}_seedensemble.csv\")"
+    },
+    {
+      "file": "modeling_helpers.py",
+      "line": 84,
+      "code": "#                            direct_submit=configs[\"direct_submit\"]"
+    },
+    {
+      "file": "modeling_helpers.py",
+      "line": 320,
+      "code": "if configs[\"direct_submit\"]:"
+    },
+    {
+      "file": "modeling_helpers.py",
+      "line": 321,
+      "code": "public_score, private_score, public_rank, public_percentile, private_rank, private_percentile = dataset.submit_data(configs[\"model\"][\"save_path\"]+f\"{model_name}_{preprocess_type}_{exp_name}.csv\")"
+    },
+    {
+      "file": "modeling_helpers.py",
+      "line": 330,
+      "code": "public_score, private_score, public_rank, public_percentile, private_rank, private_percentile = dataset.submit_data(configs[\"model\"][\"save_path\"] + f\"{model_name}_{preprocess_type}_{exp_name}_seed{seed}_hpoensemble.csv\")"
+    },
+    {
+      "file": "datasets.py",
+      "line": 430,
+      "code": "def submit_data(self, file_name):"
+    },
+    {
+      "file": "datasets.py",
+      "line": 436,
+      "code": "os.system(f\"kaggle competitions submit -c {self.dataset_name} -f {file_name} -m 'submitted from python script'\")"
+    }
+  ],
+  "source_sha256": {
+    "README.md": "5f626bb733485fd90cd3314c5fbacbcd0ba1bfe3009af54c939a77be83f87146",
+    "run_experiment.py": "52f05f6da4388c5aa884fd9a5fe4f56b170012342c980d1c6d0c7e30e115efd1",
+    "modeling_helpers.py": "8a82bc9b249d3fadd615c41dab2764bca2893ffec02526d983c84a08cd33d091",
+    "datasets.py": "ef5d617a9d9f14a0262dea8ab1597e8654b5574db2ca9bda9920c6954cbede9b",
+    "configs/example.yaml": "af0e0e4ed295d9c6c2efd476380c7de6db9173626267eb8fa536691c3626436f",
+    "requirements.txt": "a3960c7240086344d899b375995404b342b3c1b9e2fc23dcf578fd1aa1e19a9d"
+  },
+  "environment": {
+    "utc": "2026-11-12T10:40:55.441005+00:00",
+    "python": "3.14.7 (main, Sep 29 2026, 14:50:11) [Clang 22.1.3 ]",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "git_head": "ae0774d3cf33a0c147e49ea9faeae511c0239161",
+    "git_dirty": true,
+    "source_sha256": "10484e4533afc2253005b8d000400245b30bbdcc1686e8f704d7f4d56648b1fc",
+    "source_snapshot": "artifacts/source_snapshots/10484e4533afc2253005b8d000400245b30bbdcc1686e8f704d7f4d56648b1fc.zip",
+    "packages": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1"
+    }
+  },
+  "interpretation": "Source audit does not reproduce paper metrics. New OpenML experiments are an independent extension."
+}

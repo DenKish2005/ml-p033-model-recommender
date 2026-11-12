@@ -1,0 +1,128 @@
+[
+  {
+    "dataset": "banknote-authentication",
+    "status": "success",
+    "research_valid": true,
+    "result": "results/study/raw_model_runs/banknote-authentication.grouped-full.json"
+  },
+  {
+    "dataset": "climate-model-simulation-crashes",
+    "status": "success",
+    "research_valid": true,
+    "result": "results/study/raw_model_runs/climate-model-simulation-crashes.grouped-full.json"
+  },
+  {
+    "dataset": "credit-g",
+    "status": "success",
+    "research_valid": true,
+    "result": "results/study/raw_model_runs/credit-g.grouped-full.json"
+  },
+  {
+    "dataset": "hill-valley",
+    "status": "success",
+    "research_valid": true,
+    "result": "results/study/raw_model_runs/hill-valley.grouped-full.json"
+  },
+  {
+    "dataset": "ionosphere",
+    "status": "success",
+    "research_valid": true,
+    "result": "results/study/raw_model_runs/ionosphere.grouped-full.json"
+  },
+  {
+    "dataset": "kc1",
+    "status": "success",
+    "research_valid": true,
+    "result": "results/study/raw_model_runs/kc1.grouped-full.json"
+  },
+  {
+    "dataset": "kc2",
+    "status": "success",
+    "research_valid": true,
+    "result": "results/study/raw_model_runs/kc2.grouped-full.json"
+  },
+  {
+    "dataset": "kr-vs-kp",
+    "status": "success",
+    "research_valid": true,
+    "result": "results/study/raw_model_runs/kr-vs-kp.grouped-full.json"
+  },
+  {
+    "dataset": "monks-problems-1",
+    "status": "success",
+    "research_valid": true,
+    "result": "results/study/raw_model_runs/monks-problems-1.grouped-full.json"
+  },
+  {
+    "dataset": "monks-problems-2",
+    "status": "success",
+    "research_valid": true,
+    "result": "results/study/raw_model_runs/monks-problems-2.grouped-full.json"
+  },
+  {
+    "dataset": "monks-problems-3",
+    "status": "success",
+    "research_valid": true,
+    "result": "results/study/raw_model_runs/monks-problems-3.grouped-full.json"
+  },
+  {
+    "dataset": "pc1",
+    "status": "success",
+    "research_valid": true,
+    "result": "results/study/raw_model_runs/pc1.grouped-full.json"
+  },
+  {
+    "dataset": "pc3",
+    "status": "success",
+    "research_valid": true,
+    "result": "results/study/raw_model_runs/pc3.grouped-full.json"
+  },
+  {
+    "dataset": "pc4",
+    "status": "success",
+    "research_valid": true,
+    "result": "results/study/raw_model_runs/pc4.grouped-full.json"
+  },
+  {
+    "dataset": "phoneme",
+    "status": "success",
+    "research_valid": true,
+    "result": "results/study/raw_model_runs/phoneme.grouped-full.json"
+  },
+  {
+    "dataset": "qsar-biodeg",
+    "status": "success",
+    "research_valid": true,
+    "result": "results/study/raw_model_runs/qsar-biodeg.grouped-full.json"
+  },
+  {
+    "dataset": "sonar",
+    "status": "success",
+    "research_valid": true,
+    "result": "results/study/raw_model_runs/sonar.grouped-full.json"
+  },
+  {
+    "dataset": "spambase",
+    "status": "success",
+    "research_valid": true,
+    "result": "results/study/raw_model_runs/spambase.grouped-full.json"
+  },
+  {
+    "dataset": "steel-plates-fault",
+    "status": "success",
+    "research_valid": true,
+    "result": "results/study/raw_model_runs/steel-plates-fault.grouped-full.json"
+  },
+  {
+    "dataset": "tic-tac-toe",
+    "status": "success",
+    "research_valid": true,
+    "result": "results/study/raw_model_runs/tic-tac-toe.grouped-full.json"
+  },
+  {
+    "dataset": "wilt",
+    "status": "success",
+    "research_valid": true,
+    "result": "results/study/raw_model_runs/wilt.grouped-full.json"
+  }
+]

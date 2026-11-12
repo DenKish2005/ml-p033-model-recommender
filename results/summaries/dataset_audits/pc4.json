@@ -1,0 +1,20 @@
+{
+  "dataset": "pc4",
+  "openml_id": 1049,
+  "n_rows": 1458,
+  "n_features": 37,
+  "class_counts_encoded": {
+    "0": 1280,
+    "1": 178
+  },
+  "missing_cells": 0,
+  "missing_by_column": {},
+  "constant_columns": [],
+  "duplicate_feature_rows": 167,
+  "duplicate_feature_groups": 52,
+  "exact_duplicate_rows": 166,
+  "exact_duplicate_groups": 52,
+  "conflicting_target_signature_rows": 3,
+  "conflicting_target_signature_groups": 1,
+  "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+}

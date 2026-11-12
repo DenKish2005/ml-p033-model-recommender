@@ -1,0 +1,16 @@
+{
+  "verified_utc": "2026-11-12T11:22:47.425571+00:00",
+  "main_offline_pytest": "283 passed in 3.06s",
+  "fresh_locked_core_environment_pytest": "283 passed in 2.93s",
+  "ruff_check": "passed",
+  "ruff_format": "passed",
+  "offline_lock_check": "passed",
+  "git_diff_check": "passed",
+  "validated_grouped_smoke_datasets": 21,
+  "json_schema_validated_full_datasets": 24,
+  "general_resume_without_refit": 21,
+  "synthetic_csv_cli_inference": "passed; engineering demonstration only",
+  "raw_sources_matching_pinned_md5": 24,
+  "current_platform_scope": "macOS; remote Windows/Ubuntu CI not rerun",
+  "numerical_reference_paper_reproduction": false
+}

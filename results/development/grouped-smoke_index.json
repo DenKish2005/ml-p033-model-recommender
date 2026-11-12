@@ -1,0 +1,128 @@
+[
+  {
+    "dataset": "banknote-authentication",
+    "status": "success",
+    "research_valid": false,
+    "result": "results/development/grouped-smoke/banknote-authentication.grouped-smoke.json"
+  },
+  {
+    "dataset": "climate-model-simulation-crashes",
+    "status": "success",
+    "research_valid": false,
+    "result": "results/development/grouped-smoke/climate-model-simulation-crashes.grouped-smoke.json"
+  },
+  {
+    "dataset": "credit-g",
+    "status": "success",
+    "research_valid": false,
+    "result": "results/development/grouped-smoke/credit-g.grouped-smoke.json"
+  },
+  {
+    "dataset": "hill-valley",
+    "status": "success",
+    "research_valid": false,
+    "result": "results/development/grouped-smoke/hill-valley.grouped-smoke.json"
+  },
+  {
+    "dataset": "ionosphere",
+    "status": "success",
+    "research_valid": false,
+    "result": "results/development/grouped-smoke/ionosphere.grouped-smoke.json"
+  },
+  {
+    "dataset": "kc1",
+    "status": "success",
+    "research_valid": false,
+    "result": "results/development/grouped-smoke/kc1.grouped-smoke.json"
+  },
+  {
+    "dataset": "kc2",
+    "status": "success",
+    "research_valid": false,
+    "result": "results/development/grouped-smoke/kc2.grouped-smoke.json"
+  },
+  {
+    "dataset": "kr-vs-kp",
+    "status": "success",
+    "research_valid": false,
+    "result": "results/development/grouped-smoke/kr-vs-kp.grouped-smoke.json"
+  },
+  {
+    "dataset": "monks-problems-1",
+    "status": "success",
+    "research_valid": false,
+    "result": "results/development/grouped-smoke/monks-problems-1.grouped-smoke.json"
+  },
+  {
+    "dataset": "monks-problems-2",
+    "status": "success",
+    "research_valid": false,
+    "result": "results/development/grouped-smoke/monks-problems-2.grouped-smoke.json"
+  },
+  {
+    "dataset": "monks-problems-3",
+    "status": "success",
+    "research_valid": false,
+    "result": "results/development/grouped-smoke/monks-problems-3.grouped-smoke.json"
+  },
+  {
+    "dataset": "pc1",
+    "status": "success",
+    "research_valid": false,
+    "result": "results/development/grouped-smoke/pc1.grouped-smoke.json"
+  },
+  {
+    "dataset": "pc3",
+    "status": "success",
+    "research_valid": false,
+    "result": "results/development/grouped-smoke/pc3.grouped-smoke.json"
+  },
+  {
+    "dataset": "pc4",
+    "status": "success",
+    "research_valid": false,
+    "result": "results/development/grouped-smoke/pc4.grouped-smoke.json"
+  },
+  {
+    "dataset": "phoneme",
+    "status": "success",
+    "research_valid": false,
+    "result": "results/development/grouped-smoke/phoneme.grouped-smoke.json"
+  },
+  {
+    "dataset": "qsar-biodeg",
+    "status": "success",
+    "research_valid": false,
+    "result": "results/development/grouped-smoke/qsar-biodeg.grouped-smoke.json"
+  },
+  {
+    "dataset": "sonar",
+    "status": "success",
+    "research_valid": false,
+    "result": "results/development/grouped-smoke/sonar.grouped-smoke.json"
+  },
+  {
+    "dataset": "spambase",
+    "status": "success",
+    "research_valid": false,
+    "result": "results/development/grouped-smoke/spambase.grouped-smoke.json"
+  },
+  {
+    "dataset": "steel-plates-fault",
+    "status": "success",
+    "research_valid": false,
+    "result": "results/development/grouped-smoke/steel-plates-fault.grouped-smoke.json"
+  },
+  {
+    "dataset": "tic-tac-toe",
+    "status": "failure",
+    "research_valid": false,
+    "reason": "TypeError: factorize requires a Series, Index, ExtensionArray, np.ndarray or NumpyExtensionArray got list."
+  },
+  {
+    "dataset": "wilt",
+    "status": "success",
+    "research_valid": false,
+    "result": "results/development/grouped-smoke/wilt.grouped-smoke.json"
+  }
+]

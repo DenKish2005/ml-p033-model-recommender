@@ -1,0 +1,580 @@
+[
+  {
+    "dataset": "kr-vs-kp",
+    "status": "success",
+    "audit": {
+      "dataset": "kr-vs-kp",
+      "openml_id": 3,
+      "n_rows": 3196,
+      "n_features": 36,
+      "class_counts_encoded": {
+        "0": 1527,
+        "1": 1669
+      },
+      "missing_cells": 0,
+      "missing_by_column": {},
+      "constant_columns": [],
+      "duplicate_feature_rows": 0,
+      "duplicate_feature_groups": 0,
+      "exact_duplicate_rows": 0,
+      "exact_duplicate_groups": 0,
+      "conflicting_target_signature_rows": 0,
+      "conflicting_target_signature_groups": 0,
+      "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+    }
+  },
+  {
+    "dataset": "credit-g",
+    "status": "success",
+    "audit": {
+      "dataset": "credit-g",
+      "openml_id": 31,
+      "n_rows": 1000,
+      "n_features": 20,
+      "class_counts_encoded": {
+        "0": 700,
+        "1": 300
+      },
+      "missing_cells": 0,
+      "missing_by_column": {},
+      "constant_columns": [],
+      "duplicate_feature_rows": 0,
+      "duplicate_feature_groups": 0,
+      "exact_duplicate_rows": 0,
+      "exact_duplicate_groups": 0,
+      "conflicting_target_signature_rows": 0,
+      "conflicting_target_signature_groups": 0,
+      "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+    }
+  },
+  {
+    "dataset": "sonar",
+    "status": "success",
+    "audit": {
+      "dataset": "sonar",
+      "openml_id": 40,
+      "n_rows": 208,
+      "n_features": 60,
+      "class_counts_encoded": {
+        "0": 97,
+        "1": 111
+      },
+      "missing_cells": 0,
+      "missing_by_column": {},
+      "constant_columns": [],
+      "duplicate_feature_rows": 0,
+      "duplicate_feature_groups": 0,
+      "exact_duplicate_rows": 0,
+      "exact_duplicate_groups": 0,
+      "conflicting_target_signature_rows": 0,
+      "conflicting_target_signature_groups": 0,
+      "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+    }
+  },
+  {
+    "dataset": "spambase",
+    "status": "success",
+    "audit": {
+      "dataset": "spambase",
+      "openml_id": 44,
+      "n_rows": 4601,
+      "n_features": 57,
+      "class_counts_encoded": {
+        "0": 2788,
+        "1": 1813
+      },
+      "missing_cells": 0,
+      "missing_by_column": {},
+      "constant_columns": [],
+      "duplicate_feature_rows": 577,
+      "duplicate_feature_groups": 183,
+      "exact_duplicate_rows": 571,
+      "exact_duplicate_groups": 180,
+      "conflicting_target_signature_rows": 6,
+      "conflicting_target_signature_groups": 3,
+      "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+    }
+  },
+  {
+    "dataset": "tic-tac-toe",
+    "status": "success",
+    "audit": {
+      "dataset": "tic-tac-toe",
+      "openml_id": 50,
+      "n_rows": 958,
+      "n_features": 9,
+      "class_counts_encoded": {
+        "0": 332,
+        "1": 626
+      },
+      "missing_cells": 0,
+      "missing_by_column": {},
+      "constant_columns": [],
+      "duplicate_feature_rows": 0,
+      "duplicate_feature_groups": 0,
+      "exact_duplicate_rows": 0,
+      "exact_duplicate_groups": 0,
+      "conflicting_target_signature_rows": 0,
+      "conflicting_target_signature_groups": 0,
+      "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+    }
+  },
+  {
+    "dataset": "ionosphere",
+    "status": "success",
+    "audit": {
+      "dataset": "ionosphere",
+      "openml_id": 59,
+      "n_rows": 351,
+      "n_features": 34,
+      "class_counts_encoded": {
+        "0": 126,
+        "1": 225
+      },
+      "missing_cells": 0,
+      "missing_by_column": {},
+      "constant_columns": [
+        "a02"
+      ],
+      "duplicate_feature_rows": 2,
+      "duplicate_feature_groups": 1,
+      "exact_duplicate_rows": 2,
+      "exact_duplicate_groups": 1,
+      "conflicting_target_signature_rows": 0,
+      "conflicting_target_signature_groups": 0,
+      "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+    }
+  },
+  {
+    "dataset": "monks-problems-1",
+    "status": "success",
+    "audit": {
+      "dataset": "monks-problems-1",
+      "openml_id": 333,
+      "n_rows": 556,
+      "n_features": 6,
+      "class_counts_encoded": {
+        "0": 278,
+        "1": 278
+      },
+      "missing_cells": 0,
+      "missing_by_column": {},
+      "constant_columns": [],
+      "duplicate_feature_rows": 248,
+      "duplicate_feature_groups": 124,
+      "exact_duplicate_rows": 248,
+      "exact_duplicate_groups": 124,
+      "conflicting_target_signature_rows": 0,
+      "conflicting_target_signature_groups": 0,
+      "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+    }
+  },
+  {
+    "dataset": "monks-problems-2",
+    "status": "success",
+    "audit": {
+      "dataset": "monks-problems-2",
+      "openml_id": 334,
+      "n_rows": 601,
+      "n_features": 6,
+      "class_counts_encoded": {
+        "0": 395,
+        "1": 206
+      },
+      "missing_cells": 0,
+      "missing_by_column": {},
+      "constant_columns": [],
+      "duplicate_feature_rows": 338,
+      "duplicate_feature_groups": 169,
+      "exact_duplicate_rows": 338,
+      "exact_duplicate_groups": 169,
+      "conflicting_target_signature_rows": 0,
+      "conflicting_target_signature_groups": 0,
+      "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+    }
+  },
+  {
+    "dataset": "monks-problems-3",
+    "status": "success",
+    "audit": {
+      "dataset": "monks-problems-3",
+      "openml_id": 335,
+      "n_rows": 554,
+      "n_features": 6,
+      "class_counts_encoded": {
+        "0": 266,
+        "1": 288
+      },
+      "missing_cells": 0,
+      "missing_by_column": {},
+      "constant_columns": [],
+      "duplicate_feature_rows": 244,
+      "duplicate_feature_groups": 122,
+      "exact_duplicate_rows": 232,
+      "exact_duplicate_groups": 116,
+      "conflicting_target_signature_rows": 12,
+      "conflicting_target_signature_groups": 6,
+      "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+    }
+  },
+  {
+    "dataset": "pc4",
+    "status": "success",
+    "audit": {
+      "dataset": "pc4",
+      "openml_id": 1049,
+      "n_rows": 1458,
+      "n_features": 37,
+      "class_counts_encoded": {
+        "0": 1280,
+        "1": 178
+      },
+      "missing_cells": 0,
+      "missing_by_column": {},
+      "constant_columns": [],
+      "duplicate_feature_rows": 167,
+      "duplicate_feature_groups": 52,
+      "exact_duplicate_rows": 166,
+      "exact_duplicate_groups": 52,
+      "conflicting_target_signature_rows": 3,
+      "conflicting_target_signature_groups": 1,
+      "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+    }
+  },
+  {
+    "dataset": "pc3",
+    "status": "success",
+    "audit": {
+      "dataset": "pc3",
+      "openml_id": 1050,
+      "n_rows": 1563,
+      "n_features": 37,
+      "class_counts_encoded": {
+        "0": 1403,
+        "1": 160
+      },
+      "missing_cells": 0,
+      "missing_by_column": {},
+      "constant_columns": [],
+      "duplicate_feature_rows": 192,
+      "duplicate_feature_groups": 65,
+      "exact_duplicate_rows": 189,
+      "exact_duplicate_groups": 65,
+      "conflicting_target_signature_rows": 9,
+      "conflicting_target_signature_groups": 3,
+      "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+    }
+  },
+  {
+    "dataset": "kc2",
+    "status": "success",
+    "audit": {
+      "dataset": "kc2",
+      "openml_id": 1063,
+      "n_rows": 522,
+      "n_features": 21,
+      "class_counts_encoded": {
+        "0": 415,
+        "1": 107
+      },
+      "missing_cells": 0,
+      "missing_by_column": {},
+      "constant_columns": [],
+      "duplicate_feature_rows": 186,
+      "duplicate_feature_groups": 33,
+      "exact_duplicate_rows": 182,
+      "exact_duplicate_groups": 35,
+      "conflicting_target_signature_rows": 118,
+      "conflicting_target_signature_groups": 6,
+      "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+    }
+  },
+  {
+    "dataset": "kc1",
+    "status": "success",
+    "audit": {
+      "dataset": "kc1",
+      "openml_id": 1067,
+      "n_rows": 2109,
+      "n_features": 21,
+      "class_counts_encoded": {
+        "0": 1783,
+        "1": 326
+      },
+      "missing_cells": 0,
+      "missing_by_column": {},
+      "constant_columns": [],
+      "duplicate_feature_rows": 1094,
+      "duplicate_feature_groups": 177,
+      "exact_duplicate_rows": 1070,
+      "exact_duplicate_groups": 173,
+      "conflicting_target_signature_rows": 253,
+      "conflicting_target_signature_groups": 20,
+      "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+    }
+  },
+  {
+    "dataset": "pc1",
+    "status": "success",
+    "audit": {
+      "dataset": "pc1",
+      "openml_id": 1068,
+      "n_rows": 1109,
+      "n_features": 21,
+      "class_counts_encoded": {
+        "0": 1032,
+        "1": 77
+      },
+      "missing_cells": 0,
+      "missing_by_column": {},
+      "constant_columns": [],
+      "duplicate_feature_rows": 251,
+      "duplicate_feature_groups": 90,
+      "exact_duplicate_rows": 240,
+      "exact_duplicate_groups": 85,
+      "conflicting_target_signature_rows": 13,
+      "conflicting_target_signature_groups": 6,
+      "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+    }
+  },
+  {
+    "dataset": "banknote-authentication",
+    "status": "success",
+    "audit": {
+      "dataset": "banknote-authentication",
+      "openml_id": 1462,
+      "n_rows": 1372,
+      "n_features": 4,
+      "class_counts_encoded": {
+        "0": 762,
+        "1": 610
+      },
+      "missing_cells": 0,
+      "missing_by_column": {},
+      "constant_columns": [],
+      "duplicate_feature_rows": 35,
+      "duplicate_feature_groups": 11,
+      "exact_duplicate_rows": 35,
+      "exact_duplicate_groups": 11,
+      "conflicting_target_signature_rows": 0,
+      "conflicting_target_signature_groups": 0,
+      "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+    }
+  },
+  {
+    "dataset": "climate-model-simulation-crashes",
+    "status": "success",
+    "audit": {
+      "dataset": "climate-model-simulation-crashes",
+      "openml_id": 1467,
+      "n_rows": 540,
+      "n_features": 18,
+      "class_counts_encoded": {
+        "0": 46,
+        "1": 494
+      },
+      "missing_cells": 0,
+      "missing_by_column": {},
+      "constant_columns": [],
+      "duplicate_feature_rows": 0,
+      "duplicate_feature_groups": 0,
+      "exact_duplicate_rows": 0,
+      "exact_duplicate_groups": 0,
+      "conflicting_target_signature_rows": 0,
+      "conflicting_target_signature_groups": 0,
+      "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+    }
+  },
+  {
+    "dataset": "hill-valley",
+    "status": "success",
+    "audit": {
+      "dataset": "hill-valley",
+      "openml_id": 1479,
+      "n_rows": 1212,
+      "n_features": 100,
+      "class_counts_encoded": {
+        "0": 606,
+        "1": 606
+      },
+      "missing_cells": 0,
+      "missing_by_column": {},
+      "constant_columns": [],
+      "duplicate_feature_rows": 0,
+      "duplicate_feature_groups": 0,
+      "exact_duplicate_rows": 0,
+      "exact_duplicate_groups": 0,
+      "conflicting_target_signature_rows": 0,
+      "conflicting_target_signature_groups": 0,
+      "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+    }
+  },
+  {
+    "dataset": "phoneme",
+    "status": "success",
+    "audit": {
+      "dataset": "phoneme",
+      "openml_id": 1489,
+      "n_rows": 5404,
+      "n_features": 5,
+      "class_counts_encoded": {
+        "0": 3818,
+        "1": 1586
+      },
+      "missing_cells": 0,
+      "missing_by_column": {},
+      "constant_columns": [],
+      "duplicate_feature_rows": 18,
+      "duplicate_feature_groups": 9,
+      "exact_duplicate_rows": 18,
+      "exact_duplicate_groups": 9,
+      "conflicting_target_signature_rows": 0,
+      "conflicting_target_signature_groups": 0,
+      "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+    }
+  },
+  {
+    "dataset": "qsar-biodeg",
+    "status": "success",
+    "audit": {
+      "dataset": "qsar-biodeg",
+      "openml_id": 1494,
+      "n_rows": 1055,
+      "n_features": 41,
+      "class_counts_encoded": {
+        "0": 699,
+        "1": 356
+      },
+      "missing_cells": 0,
+      "missing_by_column": {},
+      "constant_columns": [],
+      "duplicate_feature_rows": 6,
+      "duplicate_feature_groups": 3,
+      "exact_duplicate_rows": 6,
+      "exact_duplicate_groups": 3,
+      "conflicting_target_signature_rows": 0,
+      "conflicting_target_signature_groups": 0,
+      "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+    }
+  },
+  {
+    "dataset": "steel-plates-fault",
+    "status": "success",
+    "audit": {
+      "dataset": "steel-plates-fault",
+      "openml_id": 1504,
+      "n_rows": 1941,
+      "n_features": 27,
+      "class_counts_encoded": {
+        "0": 1268,
+        "1": 673
+      },
+      "missing_cells": 0,
+      "missing_by_column": {},
+      "constant_columns": [],
+      "duplicate_feature_rows": 0,
+      "duplicate_feature_groups": 0,
+      "exact_duplicate_rows": 0,
+      "exact_duplicate_groups": 0,
+      "conflicting_target_signature_rows": 0,
+      "conflicting_target_signature_groups": 0,
+      "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+    }
+  },
+  {
+    "dataset": "wilt",
+    "status": "success",
+    "audit": {
+      "dataset": "wilt",
+      "openml_id": 40983,
+      "n_rows": 4839,
+      "n_features": 5,
+      "class_counts_encoded": {
+        "0": 4578,
+        "1": 261
+      },
+      "missing_cells": 0,
+      "missing_by_column": {},
+      "constant_columns": [],
+      "duplicate_feature_rows": 40,
+      "duplicate_feature_groups": 20,
+      "exact_duplicate_rows": 40,
+      "exact_duplicate_groups": 20,
+      "conflicting_target_signature_rows": 0,
+      "conflicting_target_signature_groups": 0,
+      "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+    }
+  },
+  {
+    "dataset": "diabetes",
+    "status": "success",
+    "audit": {
+      "dataset": "diabetes",
+      "openml_id": 37,
+      "n_rows": 768,
+      "n_features": 8,
+      "class_counts_encoded": {
+        "0": 500,
+        "1": 268
+      },
+      "missing_cells": 0,
+      "missing_by_column": {},
+      "constant_columns": [],
+      "duplicate_feature_rows": 0,
+      "duplicate_feature_groups": 0,
+      "exact_duplicate_rows": 0,
+      "exact_duplicate_groups": 0,
+      "conflicting_target_signature_rows": 0,
+      "conflicting_target_signature_groups": 0,
+      "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+    }
+  },
+  {
+    "dataset": "haberman",
+    "status": "success",
+    "audit": {
+      "dataset": "haberman",
+      "openml_id": 43,
+      "n_rows": 306,
+      "n_features": 3,
+      "class_counts_encoded": {
+        "0": 225,
+        "1": 81
+      },
+      "missing_cells": 0,
+      "missing_by_column": {},
+      "constant_columns": [],
+      "duplicate_feature_rows": 45,
+      "duplicate_feature_groups": 22,
+      "exact_duplicate_rows": 33,
+      "exact_duplicate_groups": 16,
+      "conflicting_target_signature_rows": 12,
+      "conflicting_target_signature_groups": 6,
+      "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+    }
+  },
+  {
+    "dataset": "heart-statlog",
+    "status": "success",
+    "audit": {
+      "dataset": "heart-statlog",
+      "openml_id": 53,
+      "n_rows": 270,
+      "n_features": 13,
+      "class_counts_encoded": {
+        "0": 150,
+        "1": 120
+      },
+      "missing_cells": 0,
+      "missing_by_column": {},
+      "constant_columns": [],
+      "duplicate_feature_rows": 0,
+      "duplicate_feature_groups": 0,
+      "exact_duplicate_rows": 0,
+      "exact_duplicate_groups": 0,
+      "conflicting_target_signature_rows": 0,
+      "conflicting_target_signature_groups": 0,
+      "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+    }
+  }
+]

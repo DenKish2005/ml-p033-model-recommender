@@ -1,0 +1,20 @@
+{
+  "dataset": "climate-model-simulation-crashes",
+  "openml_id": 1467,
+  "n_rows": 540,
+  "n_features": 18,
+  "class_counts_encoded": {
+    "0": 46,
+    "1": 494
+  },
+  "missing_cells": 0,
+  "missing_by_column": {},
+  "constant_columns": [],
+  "duplicate_feature_rows": 0,
+  "duplicate_feature_groups": 0,
+  "exact_duplicate_rows": 0,
+  "exact_duplicate_groups": 0,
+  "conflicting_target_signature_rows": 0,
+  "conflicting_target_signature_groups": 0,
+  "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+}

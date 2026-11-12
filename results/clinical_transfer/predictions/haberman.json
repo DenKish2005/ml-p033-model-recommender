@@ -1,0 +1,27 @@
+{
+  "dataset": "haberman",
+  "openml_id": 43,
+  "clinical": true,
+  "frozen_model_sha256": "823abf1a896c49caf49278d07c7ea7cf9ea32f186b0d769db296047c9fff1003",
+  "descriptors": {
+    "n_samples": 230.0,
+    "n_features": 3.0,
+    "n_classes": 2.0,
+    "samples_per_feature": 76.66666666666667,
+    "categorical_fraction": 0.3333333333333333,
+    "missing_fraction": 0.0,
+    "rows_with_missing_fraction": 0.0,
+    "constant_feature_fraction": 0.0,
+    "minority_class_fraction": 0.26521739130434785,
+    "imbalance_ratio": 2.770491803278689
+  },
+  "predicted_gap": 0.0017356808925604057,
+  "recommendation": "DNN",
+  "fallback_reason": "outside_training_ranges",
+  "out_of_domain_features": [
+    "n_features"
+  ],
+  "margin": 0.01,
+  "feature_schema": "raw-training-v1",
+  "sampling": "grouped-v1"
+}

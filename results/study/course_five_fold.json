@@ -1,0 +1,132 @@
+{
+  "dataset": "credit-g",
+  "purpose": "Supplementary course five-fold evaluation of fixed defaults; not meta-learning labels or primary HPO results",
+  "folds": 5,
+  "seed": 42,
+  "models": {
+    "GBDT": {
+      "folds": [
+        {
+          "fold": 0,
+          "accuracy": 0.765,
+          "balanced_accuracy": 0.6797619047619048,
+          "precision": 0.6511627906976745,
+          "recall": 0.4666666666666667,
+          "f1": 0.5436893203883495,
+          "roc_auc": 0.7797619047619049,
+          "group_overlap": 0
+        },
+        {
+          "fold": 1,
+          "accuracy": 0.76,
+          "balanced_accuracy": 0.680952380952381,
+          "precision": 0.6304347826086957,
+          "recall": 0.48333333333333334,
+          "f1": 0.5471698113207547,
+          "roc_auc": 0.7575000000000001,
+          "group_overlap": 0
+        },
+        {
+          "fold": 2,
+          "accuracy": 0.76,
+          "balanced_accuracy": 0.6904761904761905,
+          "precision": 0.62,
+          "recall": 0.5166666666666667,
+          "f1": 0.5636363636363636,
+          "roc_auc": 0.793452380952381,
+          "group_overlap": 0
+        },
+        {
+          "fold": 3,
+          "accuracy": 0.775,
+          "balanced_accuracy": 0.7011904761904761,
+          "precision": 0.6595744680851063,
+          "recall": 0.5166666666666667,
+          "f1": 0.5794392523364486,
+          "roc_auc": 0.8067857142857142,
+          "group_overlap": 0
+        },
+        {
+          "fold": 4,
+          "accuracy": 0.765,
+          "balanced_accuracy": 0.7178571428571429,
+          "precision": 0.6101694915254238,
+          "recall": 0.6,
+          "f1": 0.6050420168067226,
+          "roc_auc": 0.7948809523809522,
+          "group_overlap": 0
+        }
+      ],
+      "mean": {
+        "accuracy": 0.765,
+        "balanced_accuracy": 0.694047619047619,
+        "precision": 0.6342683065833801,
+        "recall": 0.5166666666666667,
+        "f1": 0.5677953528977278,
+        "roc_auc": 0.7864761904761906
+      }
+    },
+    "DNN": {
+      "folds": [
+        {
+          "fold": 0,
+          "accuracy": 0.73,
+          "balanced_accuracy": 0.6309523809523809,
+          "precision": 0.575,
+          "recall": 0.38333333333333336,
+          "f1": 0.46,
+          "roc_auc": 0.7002380952380952,
+          "group_overlap": 0
+        },
+        {
+          "fold": 1,
+          "accuracy": 0.715,
+          "balanced_accuracy": 0.644047619047619,
+          "precision": 0.5283018867924528,
+          "recall": 0.4666666666666667,
+          "f1": 0.49557522123893805,
+          "roc_auc": 0.7121428571428571,
+          "group_overlap": 0
+        },
+        {
+          "fold": 2,
+          "accuracy": 0.71,
+          "balanced_accuracy": 0.6547619047619048,
+          "precision": 0.5166666666666667,
+          "recall": 0.5166666666666667,
+          "f1": 0.5166666666666667,
+          "roc_auc": 0.7130952380952381,
+          "group_overlap": 0
+        },
+        {
+          "fold": 3,
+          "accuracy": 0.73,
+          "balanced_accuracy": 0.6690476190476191,
+          "precision": 0.5535714285714286,
+          "recall": 0.5166666666666667,
+          "f1": 0.5344827586206896,
+          "roc_auc": 0.7632142857142857,
+          "group_overlap": 0
+        },
+        {
+          "fold": 4,
+          "accuracy": 0.725,
+          "balanced_accuracy": 0.6892857142857143,
+          "precision": 0.5373134328358209,
+          "recall": 0.6,
+          "f1": 0.5669291338582677,
+          "roc_auc": 0.7427380952380953,
+          "group_overlap": 0
+        }
+      ],
+      "mean": {
+        "accuracy": 0.722,
+        "balanced_accuracy": 0.6576190476190475,
+        "precision": 0.5421706829732738,
+        "recall": 0.4966666666666667,
+        "f1": 0.5147307560769124,
+        "roc_auc": 0.7262857142857142
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "dataset": "spambase",
+  "openml_id": 44,
+  "n_rows": 4601,
+  "n_features": 57,
+  "class_counts_encoded": {
+    "0": 2788,
+    "1": 1813
+  },
+  "missing_cells": 0,
+  "missing_by_column": {},
+  "constant_columns": [],
+  "duplicate_feature_rows": 577,
+  "duplicate_feature_groups": 183,
+  "exact_duplicate_rows": 571,
+  "exact_duplicate_groups": 180,
+  "conflicting_target_signature_rows": 6,
+  "conflicting_target_signature_groups": 3,
+  "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+}

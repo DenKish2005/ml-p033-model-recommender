@@ -1,0 +1,242 @@
+{
+  "report_version": 1,
+  "mode": "grouped-full",
+  "development_only": false,
+  "duplicate_policy": "reject all same-mode claims sharing dataset name or OpenML ID (any version)",
+  "input_count": 21,
+  "accepted_count": 21,
+  "rejected_count": 0,
+  "inputs": [
+    {
+      "path": "results/study/raw_model_runs/banknote-authentication.grouped-full.json",
+      "outcome": "accepted",
+      "code": "accepted",
+      "reason": "Complete canonical grouped-full evidence",
+      "identity": {
+        "name": "banknote-authentication",
+        "openml_id": 1462,
+        "version": 1
+      }
+    },
+    {
+      "path": "results/study/raw_model_runs/climate-model-simulation-crashes.grouped-full.json",
+      "outcome": "accepted",
+      "code": "accepted",
+      "reason": "Complete canonical grouped-full evidence",
+      "identity": {
+        "name": "climate-model-simulation-crashes",
+        "openml_id": 1467,
+        "version": 1
+      }
+    },
+    {
+      "path": "results/study/raw_model_runs/credit-g.grouped-full.json",
+      "outcome": "accepted",
+      "code": "accepted",
+      "reason": "Complete canonical grouped-full evidence",
+      "identity": {
+        "name": "credit-g",
+        "openml_id": 31,
+        "version": 1
+      }
+    },
+    {
+      "path": "results/study/raw_model_runs/hill-valley.grouped-full.json",
+      "outcome": "accepted",
+      "code": "accepted",
+      "reason": "Complete canonical grouped-full evidence",
+      "identity": {
+        "name": "hill-valley",
+        "openml_id": 1479,
+        "version": 1
+      }
+    },
+    {
+      "path": "results/study/raw_model_runs/ionosphere.grouped-full.json",
+      "outcome": "accepted",
+      "code": "accepted",
+      "reason": "Complete canonical grouped-full evidence",
+      "identity": {
+        "name": "ionosphere",
+        "openml_id": 59,
+        "version": 1
+      }
+    },
+    {
+      "path": "results/study/raw_model_runs/kc1.grouped-full.json",
+      "outcome": "accepted",
+      "code": "accepted",
+      "reason": "Complete canonical grouped-full evidence",
+      "identity": {
+        "name": "kc1",
+        "openml_id": 1067,
+        "version": 1
+      }
+    },
+    {
+      "path": "results/study/raw_model_runs/kc2.grouped-full.json",
+      "outcome": "accepted",
+      "code": "accepted",
+      "reason": "Complete canonical grouped-full evidence",
+      "identity": {
+        "name": "kc2",
+        "openml_id": 1063,
+        "version": 1
+      }
+    },
+    {
+      "path": "results/study/raw_model_runs/kr-vs-kp.grouped-full.json",
+      "outcome": "accepted",
+      "code": "accepted",
+      "reason": "Complete canonical grouped-full evidence",
+      "identity": {
+        "name": "kr-vs-kp",
+        "openml_id": 3,
+        "version": 1
+      }
+    },
+    {
+      "path": "results/study/raw_model_runs/monks-problems-1.grouped-full.json",
+      "outcome": "accepted",
+      "code": "accepted",
+      "reason": "Complete canonical grouped-full evidence",
+      "identity": {
+        "name": "monks-problems-1",
+        "openml_id": 333,
+        "version": 1
+      }
+    },
+    {
+      "path": "results/study/raw_model_runs/monks-problems-2.grouped-full.json",
+      "outcome": "accepted",
+      "code": "accepted",
+      "reason": "Complete canonical grouped-full evidence",
+      "identity": {
+        "name": "monks-problems-2",
+        "openml_id": 334,
+        "version": 1
+      }
+    },
+    {
+      "path": "results/study/raw_model_runs/monks-problems-3.grouped-full.json",
+      "outcome": "accepted",
+      "code": "accepted",
+      "reason": "Complete canonical grouped-full evidence",
+      "identity": {
+        "name": "monks-problems-3",
+        "openml_id": 335,
+        "version": 1
+      }
+    },
+    {
+      "path": "results/study/raw_model_runs/pc1.grouped-full.json",
+      "outcome": "accepted",
+      "code": "accepted",
+      "reason": "Complete canonical grouped-full evidence",
+      "identity": {
+        "name": "pc1",
+        "openml_id": 1068,
+        "version": 1
+      }
+    },
+    {
+      "path": "results/study/raw_model_runs/pc3.grouped-full.json",
+      "outcome": "accepted",
+      "code": "accepted",
+      "reason": "Complete canonical grouped-full evidence",
+      "identity": {
+        "name": "pc3",
+        "openml_id": 1050,
+        "version": 1
+      }
+    },
+    {
+      "path": "results/study/raw_model_runs/pc4.grouped-full.json",
+      "outcome": "accepted",
+      "code": "accepted",
+      "reason": "Complete canonical grouped-full evidence",
+      "identity": {
+        "name": "pc4",
+        "openml_id": 1049,
+        "version": 1
+      }
+    },
+    {
+      "path": "results/study/raw_model_runs/phoneme.grouped-full.json",
+      "outcome": "accepted",
+      "code": "accepted",
+      "reason": "Complete canonical grouped-full evidence",
+      "identity": {
+        "name": "phoneme",
+        "openml_id": 1489,
+        "version": 1
+      }
+    },
+    {
+      "path": "results/study/raw_model_runs/qsar-biodeg.grouped-full.json",
+      "outcome": "accepted",
+      "code": "accepted",
+      "reason": "Complete canonical grouped-full evidence",
+      "identity": {
+        "name": "qsar-biodeg",
+        "openml_id": 1494,
+        "version": 1
+      }
+    },
+    {
+      "path": "results/study/raw_model_runs/sonar.grouped-full.json",
+      "outcome": "accepted",
+      "code": "accepted",
+      "reason": "Complete canonical grouped-full evidence",
+      "identity": {
+        "name": "sonar",
+        "openml_id": 40,
+        "version": 1
+      }
+    },
+    {
+      "path": "results/study/raw_model_runs/spambase.grouped-full.json",
+      "outcome": "accepted",
+      "code": "accepted",
+      "reason": "Complete canonical grouped-full evidence",
+      "identity": {
+        "name": "spambase",
+        "openml_id": 44,
+        "version": 1
+      }
+    },
+    {
+      "path": "results/study/raw_model_runs/steel-plates-fault.grouped-full.json",
+      "outcome": "accepted",
+      "code": "accepted",
+      "reason": "Complete canonical grouped-full evidence",
+      "identity": {
+        "name": "steel-plates-fault",
+        "openml_id": 1504,
+        "version": 1
+      }
+    },
+    {
+      "path": "results/study/raw_model_runs/tic-tac-toe.grouped-full.json",
+      "outcome": "accepted",
+      "code": "accepted",
+      "reason": "Complete canonical grouped-full evidence",
+      "identity": {
+        "name": "tic-tac-toe",
+        "openml_id": 50,
+        "version": 1
+      }
+    },
+    {
+      "path": "results/study/raw_model_runs/wilt.grouped-full.json",
+      "outcome": "accepted",
+      "code": "accepted",
+      "reason": "Complete canonical grouped-full evidence",
+      "identity": {
+        "name": "wilt",
+        "openml_id": 40983,
+        "version": 2
+      }
+    }
+  ]
+}

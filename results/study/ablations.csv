@@ -1,0 +1,4 @@
+excluded_group,mean_regret,mae_gap,interpretation
+size,0.01269187372939461,0.03585574758440411,"secondary, noncausal"
+missingness,0.01886621838254224,0.042839885982106696,"secondary, noncausal"
+class_balance,0.02459970863398548,0.04171308472443178,"secondary, noncausal"

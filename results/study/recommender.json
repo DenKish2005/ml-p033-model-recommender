@@ -1,0 +1,127 @@
+{
+  "artifact_version": 1,
+  "feature_schema": "raw-training-v1",
+  "model": "ridge",
+  "features": [
+    "n_samples",
+    "n_features",
+    "n_classes",
+    "samples_per_feature",
+    "categorical_fraction",
+    "missing_fraction",
+    "rows_with_missing_fraction",
+    "constant_feature_fraction",
+    "minority_class_fraction",
+    "imbalance_ratio"
+  ],
+  "margin": 0.01,
+  "training_ranges": {
+    "n_samples": [
+      156.0,
+      4053.0
+    ],
+    "n_features": [
+      4.0,
+      100.0
+    ],
+    "n_classes": [
+      2.0,
+      2.0
+    ],
+    "samples_per_feature": [
+      2.6,
+      810.6
+    ],
+    "categorical_fraction": [
+      0.0,
+      1.0
+    ],
+    "missing_fraction": [
+      0.0,
+      0.0
+    ],
+    "rows_with_missing_fraction": [
+      0.0,
+      0.0
+    ],
+    "constant_feature_fraction": [
+      0.0,
+      0.02941176470588235
+    ],
+    "minority_class_fraction": [
+      0.05391751630384863,
+      0.4994499449944995
+    ],
+    "imbalance_ratio": [
+      1.002202643171806,
+      17.54695621838479
+    ]
+  },
+  "fallback": "DNN",
+  "sampling": "grouped-v1",
+  "training_datasets": [
+    "banknote-authentication",
+    "climate-model-simulation-crashes",
+    "credit-g",
+    "hill-valley",
+    "ionosphere",
+    "kc1",
+    "kc2",
+    "kr-vs-kp",
+    "monks-problems-1",
+    "monks-problems-2",
+    "monks-problems-3",
+    "pc1",
+    "pc3",
+    "pc4",
+    "phoneme",
+    "qsar-biodeg",
+    "sonar",
+    "spambase",
+    "steel-plates-fault",
+    "tic-tac-toe",
+    "wilt"
+  ],
+  "clinical_training_rows": 0,
+  "state": {
+    "kind": "linear",
+    "mean": [
+      1255.111111111111,
+      27.19047619047619,
+      2.0,
+      121.98584098693577,
+      0.2690476190476191,
+      0.0,
+      0.0,
+      0.0018414773316734097,
+      0.3035701774366401,
+      4.260422527691935
+    ],
+    "scale": [
+      1125.2663239534156,
+      23.12001616332243,
+      1.0,
+      216.25179159863376,
+      0.4310773299526351,
+      1.0,
+      1.0,
+      0.006471821599459929,
+      0.15003114410051296,
+      4.560810884819239
+    ],
+    "coef": [
+      -0.011744731305619526,
+      0.018945228814219416,
+      0.0,
+      0.011115406044334716,
+      0.02086472302646076,
+      0.0,
+      0.0,
+      -0.006632741067317898,
+      -0.01643322298350245,
+      0.005124079092551894
+    ],
+    "intercept": 0.005662412524334739
+  },
+  "sha256": "b96ce6abc16f50693d238da9e5d3c7a0d513a108cc7a1257976032e83dffd747"
+}

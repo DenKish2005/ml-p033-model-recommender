@@ -1,0 +1,22 @@
+{
+  "dataset": "ionosphere",
+  "openml_id": 59,
+  "n_rows": 351,
+  "n_features": 34,
+  "class_counts_encoded": {
+    "0": 126,
+    "1": 225
+  },
+  "missing_cells": 0,
+  "missing_by_column": {},
+  "constant_columns": [
+    "a02"
+  ],
+  "duplicate_feature_rows": 2,
+  "duplicate_feature_groups": 1,
+  "exact_duplicate_rows": 2,
+  "exact_duplicate_groups": 1,
+  "conflicting_target_signature_rows": 0,
+  "conflicting_target_signature_groups": 0,
+  "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+}

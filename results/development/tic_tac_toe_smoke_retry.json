@@ -1,0 +1,8 @@
+[
+  {
+    "dataset": "tic-tac-toe",
+    "status": "success",
+    "research_valid": false,
+    "result": "results/development/grouped-smoke/tic-tac-toe.grouped-smoke.json"
+  }
+]

@@ -1,0 +1,20 @@
+{
+  "dataset": "monks-problems-3",
+  "openml_id": 335,
+  "n_rows": 554,
+  "n_features": 6,
+  "class_counts_encoded": {
+    "0": 266,
+    "1": 288
+  },
+  "missing_cells": 0,
+  "missing_by_column": {},
+  "constant_columns": [],
+  "duplicate_feature_rows": 244,
+  "duplicate_feature_groups": 122,
+  "exact_duplicate_rows": 232,
+  "exact_duplicate_groups": 116,
+  "conflicting_target_signature_rows": 12,
+  "conflicting_target_signature_groups": 6,
+  "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+}

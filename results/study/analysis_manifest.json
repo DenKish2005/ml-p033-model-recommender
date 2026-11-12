@@ -1,0 +1,9 @@
+{
+  "n_datasets": 21,
+  "n_families": 15,
+  "protocol": "grouped-full",
+  "primary_model": "ridge",
+  "clinical_training_rows": 0,
+  "accepted_results": 21,
+  "rejected_results": 0
+}

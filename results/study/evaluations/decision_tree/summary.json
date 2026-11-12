@@ -1,0 +1,30 @@
+{
+  "model": "decision_tree",
+  "margin": 0.01,
+  "n_datasets": 21,
+  "n_families": 15,
+  "best_pipeline_accuracy": 0.38095238095238093,
+  "mean_regret": 0.021538490460631225,
+  "mean_regret_always_gbdt": 0.01947204267764646,
+  "mean_regret_always_dnn": 0.013809630153311724,
+  "mean_regret_best_fixed": 0.013809630153311724,
+  "rmse_gap": 0.05646728026622296,
+  "mae_gap": 0.04062456281873814,
+  "mean_regret_operational": 0.019830793420415684,
+  "n_near_ties": 6,
+  "primary": false,
+  "uncertainty": {
+    "method": "paired family-cluster percentile bootstrap",
+    "samples": 2000,
+    "seed": 42,
+    "mean_regret_difference": 0.007728860307319499,
+    "ci95": [
+      -0.007750304704813616,
+      0.018751063288685508
+    ],
+    "n_families": 15,
+    "reliable_for_population_claim": false,
+    "limitation": "Conditional on fixed OOF predictions; does not include retraining uncertainty."
+  },
+  "interpretation": "Conditional held-out-family estimate for the registered corpus."
+}

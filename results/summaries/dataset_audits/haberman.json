@@ -1,0 +1,20 @@
+{
+  "dataset": "haberman",
+  "openml_id": 43,
+  "n_rows": 306,
+  "n_features": 3,
+  "class_counts_encoded": {
+    "0": 225,
+    "1": 81
+  },
+  "missing_cells": 0,
+  "missing_by_column": {},
+  "constant_columns": [],
+  "duplicate_feature_rows": 45,
+  "duplicate_feature_groups": 22,
+  "exact_duplicate_rows": 33,
+  "exact_duplicate_groups": 16,
+  "conflicting_target_signature_rows": 12,
+  "conflicting_target_signature_groups": 6,
+  "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+}

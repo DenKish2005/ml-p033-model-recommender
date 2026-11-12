@@ -1,0 +1,17 @@
+[
+  {
+    "dataset": "diabetes",
+    "status": "success",
+    "regret": 0.0
+  },
+  {
+    "dataset": "haberman",
+    "status": "success",
+    "regret": 0.021428571428571352
+  },
+  {
+    "dataset": "heart-statlog",
+    "status": "success",
+    "regret": 0.03538011695906429
+  }
+]

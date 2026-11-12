@@ -1,0 +1,309 @@
+{
+  "project": "CSCI447P033",
+  "dataset": {
+    "name": "pc4",
+    "openml_id": 1049,
+    "version": 1,
+    "family": "nasa-mdp-software",
+    "clinical": false
+  },
+  "protocol": {
+    "name": "grouped-smoke",
+    "outer_seeds": [
+      42
+    ],
+    "test_size": 0.25,
+    "inner_folds": 2,
+    "candidate_count": 2,
+    "tuning_seed": 42,
+    "matrix_limit_bytes": 536870912,
+    "recommendation_margin": 0.01
+  },
+  "research_valid": false,
+  "status": "success",
+  "status_note": "Smoke mode is development-only.",
+  "outer_splits": [
+    {
+      "outer_seed": 42,
+      "train_rows": 1093,
+      "test_rows": 365,
+      "meta_features": {
+        "n_samples": 1093,
+        "n_features": 37,
+        "n_classes": 2,
+        "samples_per_feature": 29.54054054054054,
+        "categorical_fraction": 0.0,
+        "missing_fraction": 0.0,
+        "rows_with_missing_fraction": 0.0,
+        "constant_feature_fraction": 0.0,
+        "minority_class_fraction": 0.12168344007319305,
+        "imbalance_ratio": 7.2180451127819545
+      },
+      "families": {
+        "GBDT": {
+          "family": "GBDT",
+          "model": "hist_gradient_boosting",
+          "all_trials_completed": true,
+          "search_seconds": 0.3759269170113839,
+          "trials": [
+            {
+              "candidate_order": 0,
+              "params": {
+                "learning_rate": 0.1,
+                "max_leaf_nodes": 31,
+                "l2_regularization": 0.0,
+                "min_samples_leaf": 20
+              },
+              "status": "success",
+              "folds": [
+                {
+                  "fold": 0,
+                  "balanced_accuracy": 0.7105099502487562,
+                  "roc_auc": 0.9283893034825871
+                },
+                {
+                  "fold": 1,
+                  "balanced_accuracy": 0.8080492424242425,
+                  "roc_auc": 0.9422032828282828
+                }
+              ],
+              "mean_balanced_accuracy": 0.7592795963364993,
+              "mean_roc_auc": 0.9352962931554349,
+              "fit_seconds": 0.20153016698895954,
+              "convergence_warnings": [],
+              "error": null
+            },
+            {
+              "candidate_order": 1,
+              "params": {
+                "learning_rate": 0.1,
+                "max_leaf_nodes": 31,
+                "l2_regularization": 1.0,
+                "min_samples_leaf": 40
+              },
+              "status": "success",
+              "folds": [
+                {
+                  "fold": 0,
+                  "balanced_accuracy": 0.6870802238805971,
+                  "roc_auc": 0.9304104477611941
+                },
+                {
+                  "fold": 1,
+                  "balanced_accuracy": 0.7832386363636363,
+                  "roc_auc": 0.9482638888888889
+                }
+              ],
+              "mean_balanced_accuracy": 0.7351594301221167,
+              "mean_roc_auc": 0.9393371683250415,
+              "fit_seconds": 0.10693112500302959,
+              "convergence_warnings": [],
+              "error": null
+            }
+          ],
+          "preprocessing_folds": [
+            {
+              "fold": 0,
+              "n_encoded_features": 37,
+              "train_dense_bytes": 161616,
+              "validation_dense_bytes": 161912,
+              "train_rows": 546,
+              "validation_rows": 547,
+              "split_sha256": "b37827ddedcfbd7c1d290114703a4b74bbdd23665ef8e13ffd1fd949350ff13f",
+              "group_overlap": 0
+            },
+            {
+              "fold": 1,
+              "n_encoded_features": 37,
+              "train_dense_bytes": 161912,
+              "validation_dense_bytes": 161616,
+              "train_rows": 547,
+              "validation_rows": 546,
+              "split_sha256": "0996e894678693726d94b853c075e4766eef1d60e3d2c576d6eeed5fa408c676",
+              "group_overlap": 0
+            }
+          ],
+          "selected_candidate_order": 0,
+          "best_params": {
+            "learning_rate": 0.1,
+            "max_leaf_nodes": 31,
+            "l2_regularization": 0.0,
+            "min_samples_leaf": 20
+          },
+          "inner_balanced_accuracy": 0.7592795963364993,
+          "outer_scores": {
+            "balanced_accuracy": 0.7494791666666667,
+            "roc_auc": 0.9281250000000001
+          },
+          "refit_seconds": 0.19517587499285582,
+          "refit_convergence_warnings": [],
+          "final_preprocessing": {
+            "n_encoded_features": 37,
+            "train_dense_bytes": 323528,
+            "test_dense_bytes": 108040
+          },
+          "error": null
+        },
+        "DNN": {
+          "family": "DNN",
+          "model": "mlp",
+          "all_trials_completed": true,
+          "search_seconds": 1.481765374992392,
+          "trials": [
+            {
+              "candidate_order": 0,
+              "params": {
+                "hidden_layer_sizes": [
+                  32,
+                  16
+                ],
+                "alpha": 0.0001,
+                "learning_rate_init": 0.001
+              },
+              "status": "success",
+              "folds": [
+                {
+                  "fold": 0,
+                  "balanced_accuracy": 0.724393656716418,
+                  "roc_auc": 0.8724191542288556
+                },
+                {
+                  "fold": 1,
+                  "balanced_accuracy": 0.8017992424242424,
+                  "roc_auc": 0.9261994949494949
+                }
+              ],
+              "mean_balanced_accuracy": 0.7630964495703302,
+              "mean_roc_auc": 0.8993093245891752,
+              "fit_seconds": 0.47270929199294187,
+              "convergence_warnings": [
+                "Stochastic Optimizer: Maximum iterations (500) reached and the optimization hasn't converged yet."
+              ],
+              "error": null
+            },
+            {
+              "candidate_order": 1,
+              "params": {
+                "hidden_layer_sizes": [
+                  128,
+                  64
+                ],
+                "alpha": 0.001,
+                "learning_rate_init": 0.0003
+              },
+              "status": "success",
+              "folds": [
+                {
+                  "fold": 0,
+                  "balanced_accuracy": 0.7637904228855721,
+                  "roc_auc": 0.9111007462686567
+                },
+                {
+                  "fold": 1,
+                  "balanced_accuracy": 0.7897727272727273,
+                  "roc_auc": 0.9227272727272727
+                }
+              ],
+              "mean_balanced_accuracy": 0.7767815750791497,
+              "mean_roc_auc": 0.9169140094979646,
+              "fit_seconds": 0.9602894580166321,
+              "convergence_warnings": [
+                "Stochastic Optimizer: Maximum iterations (500) reached and the optimization hasn't converged yet."
+              ],
+              "error": null
+            }
+          ],
+          "preprocessing_folds": [
+            {
+              "fold": 0,
+              "n_encoded_features": 37,
+              "train_dense_bytes": 161616,
+              "validation_dense_bytes": 161912,
+              "train_rows": 546,
+              "validation_rows": 547,
+              "split_sha256": "b37827ddedcfbd7c1d290114703a4b74bbdd23665ef8e13ffd1fd949350ff13f",
+              "group_overlap": 0
+            },
+            {
+              "fold": 1,
+              "n_encoded_features": 37,
+              "train_dense_bytes": 161912,
+              "validation_dense_bytes": 161616,
+              "train_rows": 547,
+              "validation_rows": 546,
+              "split_sha256": "0996e894678693726d94b853c075e4766eef1d60e3d2c576d6eeed5fa408c676",
+              "group_overlap": 0
+            }
+          ],
+          "selected_candidate_order": 1,
+          "best_params": {
+            "hidden_layer_sizes": [
+              128,
+              64
+            ],
+            "alpha": 0.001,
+            "learning_rate_init": 0.0003
+          },
+          "inner_balanced_accuracy": 0.7767815750791497,
+          "outer_scores": {
+            "balanced_accuracy": 0.7130208333333333,
+            "roc_auc": 0.8904861111111111
+          },
+          "refit_seconds": 0.9870351669960655,
+          "refit_convergence_warnings": [
+            "Stochastic Optimizer: Maximum iterations (500) reached and the optimization hasn't converged yet."
+          ],
+          "final_preprocessing": {
+            "n_encoded_features": 37,
+            "train_dense_bytes": 323528,
+            "test_dense_bytes": 108040
+          },
+          "error": null
+        }
+      },
+      "paired_success": true,
+      "performance_gap_mlp_minus_gbdt": -0.03645833333333337,
+      "group_overlap": 0,
+      "split_sha256": "ae674ebe222d423a9d0df369d0d31b2da10d076b75dadf59500c8471db968351",
+      "train_groups": 1013,
+      "test_groups": 330
+    }
+  ],
+  "aggregate": {
+    "mean_balanced_accuracy_gbdt": 0.7494791666666667,
+    "mean_balanced_accuracy_mlp": 0.7130208333333333,
+    "performance_gap_mlp_minus_gbdt": -0.03645833333333337,
+    "actual_best_pipeline": "GBDT",
+    "near_tie_within_margin": false,
+    "meta_features_mean_over_outer_training_partitions": {
+      "n_samples": 1093.0,
+      "n_features": 37.0,
+      "n_classes": 2.0,
+      "samples_per_feature": 29.54054054054054,
+      "categorical_fraction": 0.0,
+      "missing_fraction": 0.0,
+      "rows_with_missing_fraction": 0.0,
+      "constant_feature_fraction": 0.0,
+      "minority_class_fraction": 0.12168344007319305,
+      "imbalance_ratio": 7.2180451127819545
+    }
+  },
+  "provenance": {
+    "utc": "2026-11-12T10:34:26.817459+00:00",
+    "python": "3.14.7 (main, Sep 29 2026, 14:50:11) [Clang 22.1.3 ]",
+    "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+    "git_head": "ae0774d3cf33a0c147e49ea9faeae511c0239161",
+    "git_dirty": true,
+    "source_sha256": "1c02ab82fc610cab310201b6cbc3386df505d7afd21529554646c07da5343264",
+    "source_snapshot": "artifacts/source_snapshots/1c02ab82fc610cab310201b6cbc3386df505d7afd21529554646c07da5343264.zip",
+    "packages": {
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1"
+    },
+    "dataset_spec_sha256": "da223926a10624e6603c00324b91bf87230dfa08bf5f2315066c46512df606d9",
+    "openml_md5": "907e332da09127c2b25620051ff7dbd3",
+    "features_sha256": "f2348671de1aea1eec317a978d0343913f46fe4d6f42848f283e1350218e4dbc",
+    "target_sha256": "db0a2a53f0b0cb5010e8a9f13bb4d3b5554d03c50c8fb58fc57fb049636e27a3"
+  }
+}

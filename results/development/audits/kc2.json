@@ -1,0 +1,20 @@
+{
+  "dataset": "kc2",
+  "openml_id": 1063,
+  "n_rows": 522,
+  "n_features": 21,
+  "class_counts_encoded": {
+    "0": 415,
+    "1": 107
+  },
+  "missing_cells": 0,
+  "missing_by_column": {},
+  "constant_columns": [],
+  "duplicate_feature_rows": 186,
+  "duplicate_feature_groups": 33,
+  "exact_duplicate_rows": 182,
+  "exact_duplicate_groups": 35,
+  "conflicting_target_signature_rows": 118,
+  "conflicting_target_signature_groups": 6,
+  "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+}

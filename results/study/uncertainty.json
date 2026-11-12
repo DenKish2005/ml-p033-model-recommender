@@ -1,0 +1,13 @@
+{
+  "method": "paired family-cluster percentile bootstrap",
+  "samples": 2000,
+  "seed": 42,
+  "mean_regret_difference": 0.005056588229230517,
+  "ci95": [
+    -0.008081930899985143,
+    0.017573319788725852
+  ],
+  "n_families": 15,
+  "reliable_for_population_claim": false,
+  "limitation": "Conditional on fixed OOF predictions; does not include retraining uncertainty."
+}

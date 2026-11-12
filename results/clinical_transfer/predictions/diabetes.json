@@ -1,0 +1,25 @@
+{
+  "dataset": "diabetes",
+  "openml_id": 37,
+  "clinical": true,
+  "frozen_model_sha256": "823abf1a896c49caf49278d07c7ea7cf9ea32f186b0d769db296047c9fff1003",
+  "descriptors": {
+    "n_samples": 576.0,
+    "n_features": 8.0,
+    "n_classes": 2.0,
+    "samples_per_feature": 72.0,
+    "categorical_fraction": 0.0,
+    "missing_fraction": 0.0,
+    "rows_with_missing_fraction": 0.0,
+    "constant_feature_fraction": 0.0,
+    "minority_class_fraction": 0.3489583333333333,
+    "imbalance_ratio": 1.8656716417910448
+  },
+  "predicted_gap": -0.024341009376601552,
+  "recommendation": "GBDT",
+  "fallback_reason": null,
+  "out_of_domain_features": [],
+  "margin": 0.01,
+  "feature_schema": "raw-training-v1",
+  "sampling": "grouped-v1"
+}

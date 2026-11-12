@@ -1,0 +1,20 @@
+{
+  "dataset": "banknote-authentication",
+  "openml_id": 1462,
+  "n_rows": 1372,
+  "n_features": 4,
+  "class_counts_encoded": {
+    "0": 762,
+    "1": 610
+  },
+  "missing_cells": 0,
+  "missing_by_column": {},
+  "constant_columns": [],
+  "duplicate_feature_rows": 35,
+  "duplicate_feature_groups": 11,
+  "exact_duplicate_rows": 35,
+  "exact_duplicate_groups": 11,
+  "conflicting_target_signature_rows": 0,
+  "conflicting_target_signature_groups": 0,
+  "notes": "Duplicate counts are diagnostics. Conflicting-target signatures deserve manual review; the benchmark runner does not silently delete rows."
+}

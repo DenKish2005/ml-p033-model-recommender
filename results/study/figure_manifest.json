@@ -1,0 +1,15 @@
+{
+  "figures": [
+    "results/study/figures/benchmark_scores.png",
+    "results/study/figures/gap_predictions.png",
+    "results/study/figures/recommender_regret.png",
+    "results/study/figures/error_analysis.png",
+    "results/study/figures/feature_coefficients.png",
+    "results/study/figures/sensitivity.png",
+    "results/study/figures/uncertainty.png",
+    "results/study/figures/classification_diagnostics.png",
+    "results/study/figures/clinical_transfer.png"
+  ],
+  "source": "saved validated benchmark evidence and held-out predictions",
+  "raster_dpi": 300
+}
