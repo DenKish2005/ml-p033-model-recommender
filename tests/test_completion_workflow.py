@@ -130,7 +130,7 @@ def grouped_data():
     X, y = pd.DataFrame(values, columns=["a", "b", "c", "d"]), pd.Series(target)
     spec = replace(
         read_registry()["credit-g"],
-        name="test:grouped",
+        name="test-grouped",
         openml_id=900500,
         expected_rows=64,
         numeric_features=list(X.columns),
@@ -170,7 +170,7 @@ def test_clinical_prediction_written_before_benchmark(meta, grouped_data, tmp_pa
     out = tmp_path / "transfer"
 
     def interrupted(*args, **kwargs):
-        assert (out / "predictions" / "test:grouped.json").exists()
+        assert (out / "predictions" / "test-grouped.json").exists()
         raise RuntimeError("Interrupted after prospective prediction")
 
     monkeypatch.setattr(clinical, "run_benchmark", interrupted)
