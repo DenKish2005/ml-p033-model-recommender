@@ -38,6 +38,16 @@ dev = [
     "pytest>=9.1.1",
     "ruff>=0.16.8",
 ]
+reporting = [
+    "ipykernel>=7.4.0",
+    "matplotlib>=3.11.2",
+    "nbclient>=0.11.0",
+    "nbformat>=5.11.1",
+    "pymupdf>=2.1",
+    "pypdf>=7.0.1",
+    "python-pptx>=1.0.2",
+    "reportlab>=5.1.0",
+]
 
 [tool.uv]
 prerelease = "disallow"

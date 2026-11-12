@@ -1,4 +1,4 @@
-.PHONY: setup check test demo data audit smoke full meta evaluate
+.PHONY: setup check test demo data audit smoke full meta evaluate analysis figures submission
 DATASET ?= credit-g
 
 setup:
@@ -23,3 +23,10 @@ meta:
 	uv run python scripts/build_meta_dataset.py
 evaluate:
 	uv run python scripts/evaluate_recommender.py --model ridge
+analysis:
+	uv run --locked --all-groups python scripts/make_figures.py --analyze
+figures:
+	uv run --locked --all-groups python scripts/make_figures.py
+submission:
+	uv run --locked --all-groups python scripts/build_submission.py --compile --execute-notebooks
+	uv run --locked --all-groups python scripts/package_submission.py
