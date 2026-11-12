@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pandas as pd
 
+from model_recommender.features import META_FEATURES
 from model_recommender.result_validation import validate_benchmark_result
 from model_recommender.runner import BenchmarkProtocol
 
@@ -137,7 +138,7 @@ def _select_results(paths, protocol):
     report = {
         "report_version": 1,
         "mode": protocol.name,
-        "development_only": protocol.name == "smoke",
+        "development_only": "smoke" in protocol.name,
         "duplicate_policy": (
             "reject all same-mode claims sharing dataset name or OpenML ID (any version)"
         ),
@@ -163,6 +164,7 @@ def benchmark_result_to_row(
     result: dict[str, object],
     *,
     require_research_valid: bool = True,
+    protocol_name: str | None = None,
 ) -> dict[str, object]:
     """Convert full research evidence, or smoke-only marked development evidence.
 
@@ -170,9 +172,16 @@ def benchmark_result_to_row(
     """
     if type(require_research_valid) is not bool:
         raise ValueError("require_research_valid must be a boolean.")
-    validate_benchmark_result(
-        result, BenchmarkProtocol.full() if require_research_valid else BenchmarkProtocol.smoke()
+    from model_recommender.runner import protocol_by_name
+
+    expected = (
+        protocol_by_name(protocol_name)
+        if protocol_name
+        else (BenchmarkProtocol.full() if require_research_valid else BenchmarkProtocol.smoke())
     )
+    if require_research_valid != ("smoke" not in expected.name):
+        raise ValueError("Research/development mode must match the explicit protocol.")
+    validate_benchmark_result(result, expected)
     aggregate = result.get("aggregate")
     if not isinstance(aggregate, dict):
         raise ValueError("Benchmark result has no aggregate scores.")
@@ -205,15 +214,24 @@ def build_meta_dataset(
     *,
     require_research_valid: bool = True,
     report_path: Path | None = None,
+    protocol_name: str | None = None,
 ) -> pd.DataFrame:
     """Build research rows; False is a compatibility alias for smoke-only development."""
     if type(require_research_valid) is not bool:
         raise ValueError("require_research_valid must be a boolean.")
-    selection = (
-        select_research_results(result_files)
-        if require_research_valid
-        else _select_results(result_files, BenchmarkProtocol.smoke())
-    )
+    if protocol_name is not None:
+        from model_recommender.runner import protocol_by_name
+
+        protocol = protocol_by_name(protocol_name)
+        if require_research_valid != ("smoke" not in protocol.name):
+            raise ValueError("Research/development mode must match the explicit protocol.")
+        selection = _select_results(result_files, protocol)
+    else:
+        selection = (
+            select_research_results(result_files)
+            if require_research_valid
+            else _select_results(result_files, BenchmarkProtocol.smoke())
+        )
     if report_path is not None:
         if report_path.resolve() in {Path(path).resolve() for path in result_files}:
             raise ValueError("Admission report must not overwrite an input artifact.")
@@ -222,7 +240,9 @@ def build_meta_dataset(
             json.dumps(selection.report, indent=2, allow_nan=False) + "\n", encoding="utf-8"
         )
     rows = [
-        benchmark_result_to_row(result, require_research_valid=require_research_valid)
+        benchmark_result_to_row(
+            result, require_research_valid=require_research_valid, protocol_name=protocol_name
+        )
         for result in selection.accepted
     ]
     if not rows:
@@ -247,4 +267,43 @@ def meta_feature_columns(frame: pd.DataFrame) -> list[str]:
     non_numeric = [column for column in columns if not pd.api.types.is_numeric_dtype(frame[column])]
     if non_numeric:
         raise ValueError(f"Meta-features must be numeric: {non_numeric}")
+    unknown = set(columns) - set(META_FEATURES)
+    if unknown:
+        raise ValueError(f"Unregistered meta-features are forbidden: {sorted(unknown)}")
     return columns
+
+
+def validate_general_meta_dataset(frame: pd.DataFrame) -> list[str]:
+    """Fence clinical/development evidence out of every general training entry point."""
+    import numpy as np
+
+    if frame.empty or not frame.columns.is_unique:
+        raise ValueError("Meta-dataset must be nonempty with unique columns.")
+    required = {"dataset", "family", "clinical", META_TARGET}
+    if required - set(frame):
+        raise ValueError(f"Meta-dataset is missing columns: {sorted(required - set(frame))}")
+    if frame["clinical"].map(lambda v: type(v) not in (bool, np.bool_) or bool(v)).any():
+        raise ValueError(
+            "General training/evaluation requires explicit clinical=false for every row."
+        )
+    if {"development_only", "result_mode"} & set(frame):
+        raise ValueError(
+            "Development/smoke tables cannot train or evaluate a research recommender."
+        )
+    if frame["dataset"].isna().any() or frame["dataset"].duplicated().any():
+        raise ValueError("Every dataset identity must be present and unique.")
+    if frame["family"].isna().any() or frame["family"].astype(str).str.strip().eq("").any():
+        raise ValueError("Every dataset needs a nonempty source family.")
+    if "openml_id" in frame and frame["openml_id"].duplicated().any():
+        raise ValueError("Repeated OpenML source identities cannot be independent meta rows.")
+    features = meta_feature_columns(frame)
+    if not np.isfinite(frame[[*features, META_TARGET]].to_numpy(dtype=float)).all():
+        raise ValueError("Meta-dataset contains missing or non-finite values.")
+    score_columns = ["mean_balanced_accuracy_gbdt", "mean_balanced_accuracy_mlp"]
+    if all(c in frame for c in score_columns):
+        scores = frame[score_columns].to_numpy(dtype=float)
+        if not np.isfinite(scores).all() or ((scores < 0) | (scores > 1)).any():
+            raise ValueError("Balanced accuracies must be finite values in [0, 1].")
+        if not np.allclose(scores[:, 1] - scores[:, 0], frame[META_TARGET], atol=1e-12, rtol=0):
+            raise ValueError("Meta-target must equal MLP minus GBDT balanced accuracy.")
+    return features

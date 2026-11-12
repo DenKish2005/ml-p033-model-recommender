@@ -1,6 +1,20 @@
 import numpy as np
 import pandas as pd
 
+FEATURE_SCHEMA_VERSION = "raw-training-v1"
+META_FEATURES = (
+    "n_samples",
+    "n_features",
+    "n_classes",
+    "samples_per_feature",
+    "categorical_fraction",
+    "missing_fraction",
+    "rows_with_missing_fraction",
+    "constant_feature_fraction",
+    "minority_class_fraction",
+    "imbalance_ratio",
+)
+
 
 def characterize(X: pd.DataFrame, y: pd.Series) -> dict[str, int | float]:
     if X.empty:
@@ -27,3 +41,28 @@ def characterize(X: pd.DataFrame, y: pd.Series) -> dict[str, int | float]:
         "minority_class_fraction": float(counts.min() / len(y)),
         "imbalance_ratio": float(counts.max() / counts.min()),
     }
+
+
+def characterize_for_recommendation(
+    X: pd.DataFrame, y: pd.Series, *, grouped: bool = False, groups: pd.Series | None = None
+) -> dict[str, float]:
+    """Match the full benchmark's three raw outer-training descriptor samples."""
+    from sklearn.model_selection import train_test_split
+
+    characterize(X, y)
+    if y.nunique() != 2 or y.value_counts().min() < 4:
+        raise ValueError("Recommendation requires binary development labels and >=4 per class.")
+    samples = []
+    for seed in (42, 137, 2026):
+        if grouped:
+            from model_recommender.splitting import checked_group_splits, effective_groups
+
+            source_groups = effective_groups(X, groups)
+            train, _ = checked_group_splits(X, y, source_groups, folds=4, seed=seed)[0]
+            train_X, train_y = X.iloc[train], y.iloc[train]
+        else:
+            train_X, _, train_y, _ = train_test_split(
+                X, y, test_size=0.25, random_state=seed, stratify=y
+            )
+        samples.append(characterize(train_X, train_y))
+    return {key: float(np.mean([sample[key] for sample in samples])) for key in META_FEATURES}

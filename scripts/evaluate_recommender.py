@@ -34,6 +34,7 @@ def main() -> None:
     frame = pd.read_csv(args.meta)
     predictions, summary = evaluate_recommender(frame, model_name=args.model)
     args.predictions.parent.mkdir(parents=True, exist_ok=True)
+    args.summary.parent.mkdir(parents=True, exist_ok=True)
     predictions.to_csv(args.predictions, index=False)
     args.summary.write_text(json.dumps(summary, indent=2, allow_nan=False) + "\n")
     print(json.dumps(summary, indent=2, allow_nan=False))

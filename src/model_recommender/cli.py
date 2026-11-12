@@ -7,7 +7,8 @@ import pandas as pd
 from model_recommender.audit import audit_dataset
 from model_recommender.benchmark import run_demo
 from model_recommender.datasets import DEFAULT_CACHE, DEFAULT_REGISTRY, load_dataset, read_registry
-from model_recommender.features import characterize
+from model_recommender.features import characterize, characterize_for_recommendation
+from model_recommender.recommender import load_recommender
 from model_recommender.runner import protocol_by_name, run_benchmark
 
 
@@ -33,6 +34,14 @@ def main() -> None:
     describe.add_argument("--target", required=True)
     describe.add_argument("--output", type=Path)
 
+    recommend = commands.add_parser(
+        "recommend", help="Recommend from a saved model and labelled CSV"
+    )
+    recommend.add_argument("csv", type=Path)
+    recommend.add_argument("--target", required=True)
+    recommend.add_argument("--model", type=Path, default=Path("artifacts/recommender/model.json"))
+    recommend.add_argument("--output", type=Path)
+
     datasets = commands.add_parser("datasets", help="List the pinned dataset registry")
     datasets.add_argument("--registry", type=Path, default=DEFAULT_REGISTRY)
     datasets.add_argument("--output", type=Path)
@@ -53,7 +62,7 @@ def main() -> None:
     benchmark.add_argument("name", help="Registered dataset name")
     benchmark.add_argument(
         "--mode",
-        choices=("smoke", "full"),
+        choices=("smoke", "full", "grouped-smoke", "grouped-full"),
         default="smoke",
         help="smoke validates the pipeline; full is the research protocol",
     )
@@ -99,7 +108,19 @@ def main() -> None:
             frame = pd.read_csv(args.csv)
             if args.target not in frame:
                 raise ValueError(f"Target column {args.target!r} does not exist.")
-            result = characterize(frame.drop(columns=[args.target]), frame[args.target])
+            X, y = frame.drop(columns=[args.target]), frame[args.target]
+            if args.command == "recommend":
+                model = load_recommender(args.model)
+                descriptors = characterize_for_recommendation(
+                    X, y, grouped=model.sampling == "grouped-v1"
+                )
+                result = {
+                    **model.infer(pd.DataFrame([descriptors]))[0],
+                    "descriptors": descriptors,
+                    "requires_development_labels": True,
+                }
+            else:
+                result = characterize(X, y)
         _write_or_print(result, args.output)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))

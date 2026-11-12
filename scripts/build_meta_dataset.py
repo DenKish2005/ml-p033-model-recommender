@@ -11,6 +11,7 @@ from model_recommender.meta_dataset import build_development_meta_dataset, build
 
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--protocol", choices=("full", "grouped-full"), default="full")
     parser.add_argument(
         "--results-dir",
         type=Path,
@@ -50,7 +51,8 @@ def main() -> None:
         parser.error("CSV output must not overwrite an input artifact.")
     builder = build_development_meta_dataset if args.allow_smoke else build_meta_dataset
     try:
-        frame = builder(paths, report_path=report)
+        extra = {"protocol_name": args.protocol} if not args.allow_smoke else {}
+        frame = builder(paths, report_path=report, **extra)
         output.parent.mkdir(parents=True, exist_ok=True)
         frame.to_csv(output, index=False)
     except (OSError, ValueError) as exc:
