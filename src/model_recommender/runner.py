@@ -12,6 +12,7 @@ from sklearn.exceptions import ConvergenceWarning
 from sklearn.metrics import balanced_accuracy_score, roc_auc_score
 from sklearn.model_selection import StratifiedKFold, train_test_split
 
+from model_recommender.artifacts import canonical_hash, environment_evidence, frame_hash
 from model_recommender.datasets import LoadedDataset
 from model_recommender.features import characterize
 from model_recommender.model_families import (
@@ -27,6 +28,7 @@ from model_recommender.preprocessing import (
     make_preprocessor,
     transform_checked,
 )
+from model_recommender.splitting import checked_group_splits, effective_groups
 
 
 @dataclass(frozen=True)
@@ -60,8 +62,15 @@ class BenchmarkProtocol:
             candidate_count=2,
         )
 
+    @classmethod
+    def grouped(cls, *, smoke: bool = False) -> BenchmarkProtocol:
+        base = cls.smoke() if smoke else cls.full()
+        return cls(**{**asdict(base), "name": "grouped-smoke" if smoke else "grouped-full"})
+
 
 def protocol_by_name(name: str) -> BenchmarkProtocol:
+    if name in {"grouped-full", "grouped-smoke"}:
+        return BenchmarkProtocol.grouped(smoke=name == "grouped-smoke")
     if name == "full":
         return BenchmarkProtocol.full()
     if name == "smoke":
@@ -137,6 +146,7 @@ def _tune_family(
     family: str,
     outer_seed: int,
     protocol: BenchmarkProtocol,
+    groups: pd.Series | None = None,
 ) -> dict[str, object]:
     candidates = candidates_for_family(
         family,
@@ -161,7 +171,14 @@ def _tune_family(
             shuffle=True,
             random_state=outer_seed,
         )
-        for fold, (fit_index, valid_index) in enumerate(splitter.split(X_train, y_train)):
+        splits = (
+            checked_group_splits(
+                X_train, y_train, groups, folds=protocol.inner_folds, seed=outer_seed
+            )
+            if groups is not None
+            else list(splitter.split(X_train, y_train))
+        )
+        for fold, (fit_index, valid_index) in enumerate(splits):
             raw_fit = X_train.iloc[fit_index]
             raw_valid = X_train.iloc[valid_index]
             y_fit = y_train.iloc[fit_index]
@@ -194,6 +211,13 @@ def _tune_family(
                         ),
                     }
                 )
+                if groups is not None:
+                    preprocessing_folds[-1].update(
+                        train_rows=len(raw_fit),
+                        validation_rows=len(raw_valid),
+                        split_sha256=canonical_hash([fit_index.tolist(), valid_index.tolist()]),
+                        group_overlap=0,
+                    )
             except Exception as exc:  # retained as diagnostic evidence in the result
                 for trial in trials:
                     if trial["status"] == "success":
@@ -319,6 +343,30 @@ def _refit_family(
             )
         )
         family_result["outer_scores"] = _prediction_scores(estimator, transformed_test, y_test)
+        if protocol.name.startswith("grouped-"):
+            from sklearn.metrics import (
+                accuracy_score,
+                confusion_matrix,
+                f1_score,
+                precision_score,
+                recall_score,
+                roc_curve,
+            )
+
+            predicted = estimator.predict(transformed_test)
+            probability = estimator.predict_proba(transformed_test)[:, 1]
+            fpr, tpr, _ = roc_curve(y_test, probability)
+            family_result["outer_diagnostics"] = {
+                "accuracy": float(accuracy_score(y_test, predicted)),
+                "precision": float(precision_score(y_test, predicted, zero_division=0)),
+                "recall": float(recall_score(y_test, predicted, zero_division=0)),
+                "f1": float(f1_score(y_test, predicted, zero_division=0)),
+                "confusion_matrix": confusion_matrix(y_test, predicted, labels=[0, 1]).tolist(),
+                "roc_fpr": fpr.tolist(),
+                "roc_tpr": tpr.tolist(),
+                "training_loss": [float(v) for v in getattr(estimator, "loss_curve_", [])],
+                "iterations": int(getattr(estimator, "n_iter_", 0)),
+            }
     except Exception as exc:  # keep partial search evidence
         family_result["all_trials_completed"] = False
         family_result["error"] = f"Final refit/scoring failed: {type(exc).__name__}: {exc}"
@@ -342,26 +390,44 @@ def run_benchmark(
     """Run the paired GBDT-vs-MLP benchmark on one validated dataset."""
 
     protocol = protocol or BenchmarkProtocol.full()
+    if loaded.spec.split_strategy not in {"stratified", "grouped"}:
+        raise ValueError(f"Unsupported split strategy: {loaded.spec.split_strategy}")
+    grouped = protocol.name.startswith("grouped-")
+    if loaded.spec.split_strategy == "grouped" and not grouped:
+        raise ValueError("Registered grouped data require the grouped protocol.")
+    if loaded.groups is not None and not grouped:
+        raise ValueError("Patient/group identifiers require the grouped protocol.")
     _validate_outer_split(loaded.y, protocol)
+    groups = effective_groups(loaded.X, loaded.groups) if grouped else None
+    evidence = environment_evidence()
     outer_results: list[dict[str, object]] = []
 
     for outer_seed in protocol.outer_seeds:
-        X_train, X_test, y_train, y_test = train_test_split(
-            loaded.X,
-            loaded.y,
-            test_size=protocol.test_size,
-            random_state=outer_seed,
-            stratify=loaded.y,
-        )
+        if grouped:
+            train_index, test_index = checked_group_splits(
+                loaded.X, loaded.y, groups, folds=4, seed=outer_seed
+            )[0]
+            X_train, X_test = loaded.X.iloc[train_index], loaded.X.iloc[test_index]
+            y_train, y_test = loaded.y.iloc[train_index], loaded.y.iloc[test_index]
+        else:
+            X_train, X_test, y_train, y_test = train_test_split(
+                loaded.X,
+                loaded.y,
+                test_size=protocol.test_size,
+                random_state=outer_seed,
+                stratify=loaded.y,
+            )
         meta_features = characterize(X_train, y_train)
         families: dict[str, dict[str, object]] = {}
         for family in ("GBDT", "DNN"):
+            extra = {"groups": groups.loc[X_train.index]} if grouped else {}
             family_result = _tune_family(
                 X_train,
                 y_train,
                 family=family,
                 outer_seed=outer_seed,
                 protocol=protocol,
+                **extra,
             )
             _refit_family(
                 family_result,
@@ -396,6 +462,13 @@ def run_benchmark(
                 "performance_gap_mlp_minus_gbdt": performance_gap,
             }
         )
+        if grouped:
+            outer_results[-1].update(
+                group_overlap=0,
+                split_sha256=canonical_hash([train_index.tolist(), test_index.tolist()]),
+                train_groups=int(groups.loc[X_train.index].nunique()),
+                test_groups=int(groups.loc[X_test.index].nunique()),
+            )
 
     primary_success = all(item["paired_success"] for item in outer_results)
     aggregate: dict[str, object] | None = None
@@ -421,6 +494,7 @@ def run_benchmark(
             "meta_features_mean_over_outer_training_partitions": meta_features,
         }
 
+    research_mode = protocol.name in {"full", "grouped-full"}
     return {
         "project": "CSCI447P033",
         "dataset": {
@@ -431,15 +505,23 @@ def run_benchmark(
             "clinical": loaded.spec.clinical,
         },
         "protocol": asdict(protocol),
-        "research_valid": protocol.name == "full" and primary_success,
+        "research_valid": research_mode and primary_success,
         "status": "success" if primary_success else "excluded",
         "status_note": (
             "Full protocol result eligible for meta-learning."
-            if protocol.name == "full" and primary_success
+            if research_mode and primary_success
             else "Smoke mode is development-only."
-            if protocol.name == "smoke" and primary_success
+            if "smoke" in protocol.name and primary_success
             else "At least one required model trial/refit failed; retained for diagnostics only."
         ),
         "outer_splits": outer_results,
         "aggregate": aggregate,
+        "provenance": {
+            **evidence,
+            "dataset_spec_sha256": canonical_hash(asdict(loaded.spec)),
+            "openml_md5": loaded.spec.md5_checksum,
+            "features_sha256": frame_hash(loaded.X),
+            "target_sha256": frame_hash(loaded.y),
+            "raw_source": loaded.raw_integrity,
+        },
     }

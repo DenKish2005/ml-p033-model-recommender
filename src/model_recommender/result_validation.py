@@ -194,12 +194,24 @@ def _family(value, family, protocol, train_rows, test_rows, path):
     )
     for fold, evidence in enumerate(preprocessing):
         valid_rows = train_rows // protocol.inner_folds + (fold < train_rows % protocol.inner_folds)
+        if protocol.name.startswith("grouped-"):
+            valid_rows = _integer(evidence.get("validation_rows"), f"{path}.validation_rows", 2)
+            _same(evidence.get("train_rows"), train_rows - valid_rows, f"{path}.train_rows")
+            _same(evidence.get("group_overlap"), 0, f"{path}.group_overlap")
+            _require(
+                isinstance(evidence.get("split_sha256"), str)
+                and len(evidence["split_sha256"]) == 64,
+                path,
+                "missing split identity",
+            )
         _matrix(
             evidence,
             {"train_dense_bytes": train_rows - valid_rows, "validation_dense_bytes": valid_rows},
             protocol.matrix_limit_bytes,
             f"{path}.preprocessing_folds[{fold}]",
         )
+    if protocol.name.startswith("grouped-"):
+        _same(sum(p["validation_rows"] for p in preprocessing), train_rows, path)
     trials = _ordered(
         value.get("trials"), protocol.candidate_count, "candidate_order", f"{path}.trials"
     )
@@ -257,7 +269,12 @@ def validate_benchmark_result(result, expected_protocol: BenchmarkProtocol | Non
     """
     protocol = BenchmarkProtocol.full() if expected_protocol is None else expected_protocol
     _require(isinstance(protocol, BenchmarkProtocol), "expected_protocol", "required protocol")
-    canonical = {"full": BenchmarkProtocol.full(), "smoke": BenchmarkProtocol.smoke()}
+    canonical = {
+        "full": BenchmarkProtocol.full(),
+        "smoke": BenchmarkProtocol.smoke(),
+        "grouped-full": BenchmarkProtocol.grouped(),
+        "grouped-smoke": BenchmarkProtocol.grouped(smoke=True),
+    }
     _require(
         isinstance(protocol.name, str) and protocol.name in canonical,
         "expected_protocol",
@@ -278,7 +295,15 @@ def validate_benchmark_result(result, expected_protocol: BenchmarkProtocol | Non
     _require(type(dataset.get("clinical")) is bool, "dataset.clinical", "required boolean")
     _same(result.get("protocol"), asdict(protocol), "protocol")
     _same(result.get("status"), "success", "status")
-    _same(result.get("research_valid"), protocol.name == "full", "research_valid")
+    _same(result.get("research_valid"), protocol.name in {"full", "grouped-full"}, "research_valid")
+    if protocol.name.startswith("grouped-"):
+        provenance = _object(result.get("provenance"), "provenance")
+        for key in ("source_sha256", "dataset_spec_sha256", "features_sha256", "target_sha256"):
+            _require(
+                isinstance(provenance.get(key), str) and len(provenance[key]) == 64,
+                f"provenance.{key}",
+                "required SHA256 identity",
+            )
     _require(isinstance(result.get("status_note"), str), "status_note", "required string")
     splits = result.get("outer_splits")
     _require(
@@ -296,11 +321,21 @@ def validate_benchmark_result(result, expected_protocol: BenchmarkProtocol | Non
         train = _integer(split.get("train_rows"), f"{path}.train_rows", protocol.inner_folds * 2)
         test = _integer(split.get("test_rows"), f"{path}.test_rows", 2)
         totals.append(train + test)
-        _require(
-            test == ceil((train + test) * protocol.test_size),
-            path,
-            "outer holdout row counts mismatch",
-        )
+        if protocol.name.startswith("grouped-"):
+            _same(split.get("group_overlap"), 0, f"{path}.group_overlap")
+            _integer(split.get("train_groups"), f"{path}.train_groups", protocol.inner_folds)
+            _integer(split.get("test_groups"), f"{path}.test_groups", 1)
+            _require(
+                isinstance(split.get("split_sha256"), str) and len(split["split_sha256"]) == 64,
+                path,
+                "missing outer split identity",
+            )
+        else:
+            _require(
+                test == ceil((train + test) * protocol.test_size),
+                path,
+                "outer holdout row counts mismatch",
+            )
         _same(split.get("paired_success"), True, f"{path}.paired_success")
         descriptors.append(
             _meta(split.get("meta_features"), train, protocol.inner_folds, f"{path}.meta_features")
@@ -313,6 +348,13 @@ def validate_benchmark_result(result, expected_protocol: BenchmarkProtocol | Non
                     families[family], family, protocol, train, test, f"{path}.families.{family}"
                 )
             )
+        if protocol.name.startswith("grouped-"):
+            for a, b in zip(
+                families["GBDT"]["preprocessing_folds"],
+                families["DNN"]["preprocessing_folds"],
+                strict=True,
+            ):
+                _same(a["split_sha256"], b["split_sha256"], f"{path}.paired_inner_splits")
         _arithmetic(
             split.get("performance_gap_mlp_minus_gbdt"),
             scores["DNN"][-1] - scores["GBDT"][-1],

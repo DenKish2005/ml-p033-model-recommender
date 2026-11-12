@@ -1,3 +1,5 @@
+import gzip
+import hashlib
 import tomllib
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -74,6 +76,8 @@ class LoadedDataset:
     spec: DatasetSpec
     X: pd.DataFrame
     y: pd.Series
+    groups: pd.Series | None = None
+    raw_integrity: dict | None = None
 
     def summary(self) -> dict:
         return {
@@ -130,4 +134,29 @@ def load_dataset(spec: DatasetSpec, cache_dir: Path = DEFAULT_CACHE) -> LoadedDa
         X[column] = X[column].astype("category")
     y = labels.eq(spec.positive_class).astype("int64").rename(spec.target)
     characterize(X, y)
-    return LoadedDataset(spec, X, y)
+    integrity = source_cache_integrity(spec, cache_dir, required=False)
+    return LoadedDataset(spec, X, y, raw_integrity=integrity)
+
+
+def source_cache_integrity(
+    spec: DatasetSpec, cache_dir: Path = DEFAULT_CACHE, *, required: bool = True
+) -> dict | None:
+    candidates = sorted(Path(cache_dir).rglob(f"{spec.name}.arff.gz"))
+    if not candidates:
+        if required:
+            raise ValueError(f"No downloaded ARFF bytes found for {spec.name}.")
+        return None
+    for path in candidates:
+        content = gzip.decompress(path.read_bytes())
+        md5 = hashlib.md5(content, usedforsecurity=False).hexdigest()
+        if md5 == spec.md5_checksum:
+            return {
+                "dataset": spec.name,
+                "openml_id": spec.openml_id,
+                "raw_arff_md5": md5,
+                "expected_openml_md5": spec.md5_checksum,
+                "raw_arff_sha256": hashlib.sha256(content).hexdigest(),
+                "bytes": len(content),
+                "matches": True,
+            }
+    raise ValueError(f"{spec.name}: downloaded ARFF checksum does not match the registry.")

@@ -16,3 +16,9 @@ build/
 data/
 artifacts/
 outputs/
+external/dc_tabeval/
+.jupyter/
+report/*.log
+report/*.aux
+report/*.xdv
+report/*.out
