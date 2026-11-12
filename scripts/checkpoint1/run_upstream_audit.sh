@@ -23,7 +23,7 @@ for p in ["catboost", "xgboost", "lightgbm", "torch", "tensorflow", "autogluon",
     except PackageNotFoundError:
         print(f"{p}: NOT INSTALLED")
 PY2
-  echo "=== ATTEMPT: python run_experiment.py ==="
-  python run_experiment.py
+  echo "=== SOURCE CHECK ONLY; upstream example enables remote submissions ==="
+  python -m compileall -q run_experiment.py modeling_helpers.py datasets.py
 } 2>&1 | tee "$LOG"
 tail -n 10 "$LOG" | tee checkpoint1_last10.txt

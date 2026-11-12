@@ -1,9 +1,64 @@
-# Clinical tabular dataset-pool configuration.
-# Datasets must be public/legally usable and checked for patient-level leakage.
-[source]
-provider = "to_be_decided"
+schema_version = 1
 
-[selection]
+[[datasets]]
+name = "diabetes"
+openml_id = 37
+version = 1
+md5_checksum = "3cbaa3e54586aa88cf6aacb4033e4470"
+source_url = "https://www.openml.org/d/37"
+original_source_url = "https://archive.ics.uci.edu/ml/datasets/pima+indians+diabetes"
+license = "Public"
+family = "openml-source-37"
 clinical = true
-require_license_review = true
-require_group_or_temporal_split_review = true
+target = "class"
+positive_class = "tested_positive"
+class_labels = ["tested_negative", "tested_positive"]
+expected_rows = 768
+numeric_features = ["preg", "plas", "pres", "skin", "insu", "mass", "pedi", "age"]
+categorical_features = []
+excluded_features = []
+split_strategy = "grouped"
+split_notes = "Grouped-v1 keeps identical predictor signatures together; tic-tac-toe also groups D4 board symmetries. No unavailable subject/session/time identifiers are inferred. These are retrospective benchmark tasks, not longitudinal clinical deployment evaluations."
+selection_reason = "Prospective binary public tabular pool, selected by size/domain before model outcomes; original source attribution retained in metadata snapshot."
+
+[[datasets]]
+name = "haberman"
+openml_id = 43
+version = 1
+md5_checksum = "fe063732e696d8e7aa79746032f0191b"
+source_url = "https://www.openml.org/d/43"
+original_source_url = "https://archive.ics.uci.edu/ml/datasets/haberman's+survival"
+license = "Public"
+family = "openml-source-43"
+clinical = true
+target = "Survival_status"
+positive_class = "2"
+class_labels = ["1", "2"]
+expected_rows = 306
+numeric_features = ["Age_of_patient_at_time_of_operation", "Number_of_positive_axillary_nodes_detected"]
+categorical_features = ["Patients_year_of_operation"]
+excluded_features = []
+split_strategy = "grouped"
+split_notes = "Grouped-v1 keeps identical predictor signatures together; tic-tac-toe also groups D4 board symmetries. No unavailable subject/session/time identifiers are inferred. These are retrospective benchmark tasks, not longitudinal clinical deployment evaluations."
+selection_reason = "Prospective binary public tabular pool, selected by size/domain before model outcomes; original source attribution retained in metadata snapshot."
+
+[[datasets]]
+name = "heart-statlog"
+openml_id = 53
+version = 1
+md5_checksum = "65dd57335c2c0e458cf83b22af8db16b"
+source_url = "https://www.openml.org/d/53"
+original_source_url = "http://archive.ics.uci.edu/ml/datasets/statlog+(heart)"
+license = "Public"
+family = "openml-source-53"
+clinical = true
+target = "class"
+positive_class = "present"
+class_labels = ["absent", "present"]
+expected_rows = 270
+numeric_features = ["age", "sex", "chest", "resting_blood_pressure", "serum_cholestoral", "fasting_blood_sugar", "resting_electrocardiographic_results", "maximum_heart_rate_achieved", "exercise_induced_angina", "oldpeak", "slope", "number_of_major_vessels", "thal"]
+categorical_features = []
+excluded_features = []
+split_strategy = "grouped"
+split_notes = "Grouped-v1 keeps identical predictor signatures together; tic-tac-toe also groups D4 board symmetries. No unavailable subject/session/time identifiers are inferred. These are retrospective benchmark tasks, not longitudinal clinical deployment evaluations."
+selection_reason = "Prospective binary public tabular pool, selected by size/domain before model outcomes; original source attribution retained in metadata snapshot."

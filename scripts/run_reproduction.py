@@ -1,62 +1,75 @@
 #!/usr/bin/env python3
-"""Record a no-source-edit upstream dc_tabeval reproduction attempt.
-
-Run this helper from the P033 repository, but point it at a separately cloned
-upstream repository and its Python 3.11.7 interpreter/environment.
-"""
+"""Capture a bounded upstream source audit without executing submission code."""
 
 from __future__ import annotations
 
 import argparse
-import json
+import hashlib
+import platform
 import subprocess
 from pathlib import Path
-from time import time
+
+from model_recommender.artifacts import atomic_json, environment_evidence
 
 
-def run(command: list[str], *, cwd: Path) -> dict[str, object]:
-    completed = subprocess.run(command, cwd=cwd, text=True, capture_output=True, check=False)
+def audit_upstream(repo: Path) -> dict:
+    required = [
+        "README.md",
+        "run_experiment.py",
+        "modeling_helpers.py",
+        "datasets.py",
+        "configs/example.yaml",
+        "requirements.txt",
+    ]
+    if any(not (repo / p).is_file() for p in required):
+        raise ValueError("Expected a complete dc_tabeval source checkout.")
+    matches = []
+    for name in ("configs/example.yaml", "modeling_helpers.py", "datasets.py"):
+        for number, line in enumerate((repo / name).read_text().splitlines(), 1):
+            if any(
+                token in line for token in ("direct_submit", "competitions submit", "submit_data(")
+            ):
+                matches.append({"file": name, "line": number, "code": line.strip()})
+    head = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=repo, capture_output=True, text=True, check=True
+    ).stdout.strip()
     return {
-        "command": command,
-        "returncode": completed.returncode,
-        "stdout": completed.stdout,
-        "stderr": completed.stderr,
+        "project": "CSCI447P033",
+        "upstream": "https://github.com/atschalz/dc_tabeval",
+        "upstream_commit": head,
+        "scope": "source/configuration audit only",
+        "numerical_reproduction": False,
+        "remote_submissions": 0,
+        "execution_policy": (
+            "The upstream experiment is not invoked; its default enables Kaggle submission."
+        ),
+        "platform": platform.system(),
+        "required_platform": "Linux and Python 3.11.7",
+        "external_requirements": [
+            "Kaggle-authenticated competition data and accepted competition rules",
+            "Separate pinned upstream environment",
+            "Reviewed local-only scoring adapter",
+        ],
+        "outbound_paths": matches,
+        "source_sha256": {p: hashlib.sha256((repo / p).read_bytes()).hexdigest() for p in required},
+        "environment": environment_evidence(),
+        "interpretation": (
+            "Source audit does not reproduce paper metrics. New OpenML experiments "
+            "are an independent extension."
+        ),
     }
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser()
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repo", type=Path, required=True)
     parser.add_argument(
-        "--repo", type=Path, required=True, help="Separate atschalz/dc_tabeval clone"
-    )
-    parser.add_argument(
-        "--python",
-        default="python",
-        help="Python executable from the upstream 3.11.7 environment",
-    )
-    parser.add_argument(
-        "--output",
-        type=Path,
-        default=Path("results/checkpoint1/upstream_reproduction.json"),
+        "--output", type=Path, default=Path("results/checkpoint1/upstream_reproduction.json")
     )
     args = parser.parse_args()
-    repo = args.repo.resolve()
-    if not (repo / "run_experiment.py").exists():
-        parser.error(f"{repo} does not look like the upstream dc_tabeval repository")
-
-    evidence = {
-        "utc_epoch_started": time(),
-        "repo": str(repo),
-        "git_remote": run(["git", "remote", "-v"], cwd=repo),
-        "git_head": run(["git", "rev-parse", "HEAD"], cwd=repo),
-        "git_latest": run(["git", "log", "-1", "--date=iso", "--format=%H%n%ad%n%s"], cwd=repo),
-        "python_version": run([args.python, "--version"], cwd=repo),
-        "experiment": run([args.python, "run_experiment.py"], cwd=repo),
-    }
-    evidence["success"] = evidence["experiment"]["returncode"] == 0
-    args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(evidence, indent=2, allow_nan=False) + "\n")
-    print(json.dumps({"success": evidence["success"], "output": str(args.output)}, indent=2))
+    result = audit_upstream(args.repo.resolve())
+    atomic_json(args.output, result)
+    print(f"Recorded source audit at {result['upstream_commit']}; numerical reproduction not run.")
 
 
 if __name__ == "__main__":
