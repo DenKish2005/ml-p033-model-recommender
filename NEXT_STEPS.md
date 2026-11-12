@@ -1,5 +1,11 @@
 # CSCI447P033 — What to do next
 
+> The measured two-pipeline study and submission artifacts are now implemented.
+> Start with [docs/COMPLETION_REPORT.md](docs/COMPLETION_REPORT.md),
+> [the course requirements](docs/COURSE_REQUIREMENTS.md), and
+> [the submission checklist](docs/submission_checklist.md).
+> The older staged workflow below is retained as historical context.
+
 Актуальный подробный порядок с приоритетами, зависимостями и критериями приёмки:
 [`docs/MASTER_PLAN.md`](docs/MASTER_PLAN.md) и первые десять задач в
 [`docs/TASK_BACKLOG.md`](docs/TASK_BACKLOG.md). Разделы ниже сохранены как исходный

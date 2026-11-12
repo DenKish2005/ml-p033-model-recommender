@@ -1,5 +1,7 @@
 # CSCI447P033 — тестирование и приёмка
 
+> Historical planning catalogue. Current scope, measured outcomes and course constraints are recorded in [COMPLETION_REPORT.md](COMPLETION_REPORT.md) and [COURSE_REQUIREMENTS.md](COURSE_REQUIREMENTS.md). Proposed optional enhancements below are not completed-result claims.
+
 [Главный план](MASTER_PLAN.md) · [Аудит с фактическими результатами](PROJECT_AUDIT.md) · [Requirements](REQUIREMENTS.md) · [Backlog](TASK_BACKLOG.md) · [Методология](EXPERIMENT_PLAN.md)
 
 На2026-10-30 подтверждены **35 passed**, Ruff/format/lock checks. Это baseline, не покрытие всех нижеследующих требований. Новые tests/files ниже **запланированы**, команду для ещё не созданного test file выполнять после соответствующей задачи. Любой network test opt-in; default suite offline. Результат tests ≠ доказательство отсутствия всех leakage mechanisms: нужно дополнительно исследовать source semantics, cohorts и prediction time.

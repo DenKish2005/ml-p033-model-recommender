@@ -1,6 +1,9 @@
 # Preserve Matplotlib's generated SVG path formatting.
 results/study/figures/*.svg -whitespace linguist-generated=true
 
+# ASCII-encoded PDFs are still binary documents.
+*.pdf binary
+
 # Preserve the instructor-supplied LaTeX templates byte for byte.
 report/*.cls -whitespace linguist-vendored=true
 report/*.sty -whitespace linguist-vendored=true

@@ -1,5 +1,9 @@
 # CSCI447P033 — MASTER PLAN до воспроизводимой исследовательской сдачи
 
+> Current implementation and measured study: [COMPLETION_REPORT.md](COMPLETION_REPORT.md).
+> This file preserves the dated planning baseline. Its historical TODO/unknown
+> statements are not the current implementation or course-requirements ledger.
+
 **Главный entry point. Дата baseline: 2026-10-30.** Студенты: Daniyar Kshibekov, Yerassyl Auyeskhan. Переданный официальный title: **A Data-Centric Perspective on Evaluating Machine Learning Models for Tabular Data**. Развиваемая система: **Dataset-Aware ML Model Recommender**. Репозиторий: [ml-p033-model-recommender](https://github.com/DenKish2005/ml-p033-model-recommender), audited HEAD `ad17b8b`.
 
 Выполнены **аудит, планирование, P033-001 — scope/research decisions baseline и P033-002 — environment/CI portability** (2026-10-30). Основной ML-код, frozen protocol, Python/dependencies и experiment results не изменялись. Benchmarks и скачивание datasets в этих задачах не выполнялись. Все будущие research artifacts ниже — цели, не уже полученные результаты.

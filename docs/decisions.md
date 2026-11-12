@@ -173,3 +173,12 @@ Primary meta-model/evaluation policy должна быть определена 
 - **Источник/assumptions:** EXPERIMENT_PLAN §3/11, audit A11/R27 и сохранённые pinned-source notes; доступность данных, Linux/Python environment, no-submit metric path и compute cap ещё UNKNOWN. В P033-001 upstream не запускался и внешние сведения повторно не проверялись.
 - **Protocol/совместимость:** reproduction имеет отдельные environment/config/run identity и metric space; upstream scores не импортируются как binary0.1 BA gaps или general meta rows. D001–D010/full0.1 неизменны; full numerical study optional и требует отдельного scope/budget.
 - **Зависимости/момент проверки/tasks:** P033-002 сохраняет project environment; P033-013 проверяет pinned source, permitted data, no-submit adapter/config, local metric и resource cap **до** subprocess. При невозможности — source/env evidence или bounded failure, явно не numeric reproduction; P033-032/034 пакуют evidence/limits. Никаких remote submissions или сообщений третьим лицам этим решением не разрешено.
+
+
+## D021: Completed grouped study and operational artifacts
+
+The separately versioned grouped-v1 design is recorded in `results/manifests/study_freeze.json`, written before full outcomes. It preserves the historical row-stratified v1 protocol and uses duplicate-signature/board-symmetry groups, conservative source families, 21 general tasks and three retrospective clinical holdouts. Steel alternate labels and climate identifiers were removed before fitting. Fixed scaled Ridge remains primary; secondary models, margins, feature-group ablations and operational OOD fallback do not replace it after outcomes.
+
+D015 is implemented for matching grouped descriptor extraction with development labels. D016 retains the explicitly defined finite v1 schema; richer v2/NA features remain future work. D017 is implemented only for the registered retrospective grouped clinical tasks; no unsupported temporal engine or hidden patient protection is claimed. D018 is implemented as conditional paired family bootstrap and secondary margin sensitivity. D020 is completed in bounded source/configuration-audit scope, with no numerical competition reproduction or remote submission.
+
+See [grouped-protocol.md](grouped-protocol.md), [COMPLETION_REPORT.md](COMPLETION_REPORT.md), the actual admission ledger, and the measured negative/inconclusive primary result.

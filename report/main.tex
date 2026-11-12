@@ -1,0 +1,412 @@
+\documentclass[journal,twoside,web]{ieeecolor}
+\usepackage{generic,cite,amsmath,amssymb,graphicx,hyperref,array}
+\hypersetup{hidelinks=true}
+\usepackage{fontspec}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{\setmainfont{TeX Gyre Termes}}
+\usepackage[font=normalsize]{caption}
+\DeclareCaptionFont{coursecaption}{\rmfamily\fontsize{10}{12}\selectfont}
+\captionsetup{font=coursecaption,labelfont=coursecaption,textfont=coursecaption}
+\IfFontExistsTF{Times New Roman}{\newfontfamily\coursecaptionfont{Times New Roman}}{\newcommand{\coursecaptionfont}{\rmfamily}}
+\makeatletter
+\AtBeginDocument{\def\fnum@figure{\coursecaptionfont Fig.~\thefigure}}
+\AtBeginDocument{\long\def\@makecaption#1#2{\vskip6pt{\coursecaptionfont\fontsize{10}{12}\selectfont\noindent#1. #2\par}\vskip3pt}}
+\makeatother
+\providecommand{\refname}{References}
+\markboth{CSCI 447: Machine Learning Theory and Practice, Fall 2026}{Kshibekov and Auyeskhan: Dataset-Aware Model Recommendation}
+\begin{document}
+\title{A Data-Centric Perspective on Evaluating Machine Learning Models for Tabular Data: An Operational Recommender with Clinical Transfer}
+\author{Daniyar Kshibekov and Yerassyl Auyeskhan
+\thanks{CSCI447P033, School of Computing and Artificial Intelligence, Nazarbayev University. Course instructor: Dr. Hari Mohan Rai. This is a course research project, not a medical deployment system.}}
+\maketitle
+\begin{abstract}
+Selecting a learning algorithm for a new tabular dataset usually requires fitting multiple competing pipelines. This project evaluates whether inexpensive dataset descriptors can predict the balanced-accuracy advantage of a multilayer perceptron over histogram gradient boosting. We implement a reproducible study of 21 nonclinical datasets grouped into 15 source families, followed by frozen-model transfer to three retrospective clinical tasks. Both base pipelines use identical partitions, fold-local preprocessing, twenty deterministic configurations, three inner folds, and three outer seeds. Identical predictor signatures and equivalent game boards remain together in every partition. A scaled ridge regressor predicts one performance gap per dataset and is evaluated by leaving complete source families out. Its mean selection regret is 0.0189, compared with 0.0138 for a fixed pipeline selected using only training datasets. The paired regret difference is 0.0051, with a conditional family-bootstrap 95 percent interval from -0.0081 to 0.0176. Clinical operational regret averages 0.0189. The study produces a portable inference artifact, auditable trial evidence, uncertainty and sensitivity analyses, and a reproducible notebook. Results concern these two pipelines and this limited corpus; they do not establish superiority of whole model families or suitability for clinical deployment.
+\end{abstract}
+\begin{IEEEkeywords}meta-learning, tabular data, model selection, clinical transfer\end{IEEEkeywords}
+\section{Introduction}
+
+Tabular prediction problems differ in scale, feature types, missingness and class balance. A model that works well on one problem may lose to a simpler alternative on another. An operational model selector should use information available before expensive model benchmarking and should be evaluated on datasets that did not participate in its training.
+
+Our starting point is the data-centric evaluation framework of Tschalzev et al.\ \cite{reference}. That work studies realistic tabular preprocessing and competition solutions. Our contribution is a separate model-selection experiment: map properties of a labelled development dataset to a recommendation between two explicitly specified pipelines. We do not claim that the OpenML experiment numerically reproduces the competition results of the reference paper.
+
+The project addresses three questions. RQ1 asks whether a fixed ridge meta-model reduces selection regret relative to a fixed pipeline selected on training datasets. RQ2 asks which descriptor groups are associated with differences in pipeline performance and whether the recommendation changes under feature-group removal. RQ3 asks how a frozen recommender behaves on retrospective clinical datasets excluded from every general training and selection decision.
+
+The contribution is a complete evidence path from pinned data to nested benchmark labels, family-held-out predictions, portable inference, and clinical transfer. Negative findings are useful: a recommender that cannot beat a fixed baseline should not be presented as a general improvement. The distinction between an implemented system and a supported scientific claim is maintained throughout the report.
+\begin{table}[!ht]\centering\caption{Project execution timeline expressed as verified milestones rather than invented work dates.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lr}
+\hline Stage & Recorded milestone \\ \hline
+Baseline & 249 existing offline tests \\
+Data admission & 24 public sources audited \\
+Benchmarking & 21 general tasks; 366 fits each \\
+Meta evaluation & 15 held-out families \\
+Transfer & 3 independent registered clinical tasks \\
+Delivery & Notebook, report, slides and manifests \\
+\hline\end{tabular}}\end{table}
+
+
+\section{Background and Related Work}
+
+The reference framework emphasizes that feature engineering and preprocessing affect comparisons on tabular data \cite{reference}. Its repository supports competition-specific data adapters, stronger boosted-tree and neural architectures, and Kaggle-based evaluation. Its official setup uses a separate Linux and Python 3.11.7 environment. Our lightweight scikit-learn study is intentionally narrower and uses public binary classification tasks for which all research labels can be computed locally.
+
+Gradient boosting combines sequential weak learners to model residual structure. Histogram gradient boosting discretizes continuous features into bins and learns tree ensembles. A multilayer perceptron composes affine transformations and nonlinear activations. In this study, the MLP is a dense ReLU network trained with Adam; it is a neural baseline, not a substitute for all modern tabular deep-learning architectures. Both implementations come from scikit-learn \cite{sklearn}.
+
+Dataset-level meta-learning changes the unit of observation. Individual patients, emails or software modules supply base-model examples. Entire datasets supply examples for the recommender. Splitting the meta-table by individual benchmark seeds would falsely multiply the sample size. We instead aggregate three paired outer results into a single row and hold out complete source families.
+
+OpenML provides dataset descriptions, version identifiers, feature metadata and downloadable files \cite{openml}. Public availability is not treated as an independent redistribution license. The source snapshots retain original attribution and the recorded license string. Raw source files are cached locally and omitted from the submission archive; acquisition links and source identities accompany the results.
+
+Published leaderboard results obtained on different preprocessing, outcomes or partitions cannot serve as a fair numerical comparison with this study. We therefore compare methods under our own shared protocol and use the reference work as methodological context. A stronger future study would include additional estimators per family, multiple preprocessing regimes, and untouched datasets reserved for redesign validation.
+
+
+\section{Methodology and Project Approach}
+
+The primary protocol was recorded before full benchmark outcomes in a timestamped, hashed study manifest. The general corpus contains binary public tasks with at most 6000 observations and 100 retained predictors. Adult remains in the historical pilot registry but was excluded from this expanded study before outcomes because of its computation cost. The three MONK tasks share a family, and the five NASA software tasks share a family. These conservative family assignments reduce the number of independent meta-evaluation groups.
+
+Two source-specific predictor corrections were made before fitting. In the steel-plates task, six alternate fault labels were removed because they expose outcome information. In the climate simulation task, the study and run identifiers were removed because they are not physical input parameters. No data rows are silently deleted based on their labels or observed model performance.
+
+The original row-stratified protocol remains available as historical version 0.1. The completed study uses the separately named grouped-full protocol. Identical predictor signatures remain in the same group; tic-tac-toe boards are additionally grouped under all rotations and reflections. For each seed in 42, 137 and 2026, shuffled stratified four-fold group splitting supplies the first held-out fold, approximating a 75/25 partition. Three-fold stratified group splitting tunes candidates inside that outer training set. Both pipelines receive precisely the same partitions.
+
+The grouped design changes the estimand: predictions are assessed on unseen predictor-signature groups, with board symmetries excluded from cross-partition overlap. It does not create unavailable patient, household, speaker, acquisition-session or hospital identifiers. Generalization beyond the released source distributions therefore remains limited.
+
+Numeric predictors use training-fold medians plus missingness indicators. Categorical predictors use a constant missing token and dense one-hot encoding with unknown categories ignored. Only the MLP receives numeric standardization. Each transformed float64 matrix is checked against a 512 MiB limit before allocation. This is a bound on an individual matrix rather than a guarantee about total process memory.
+
+For each pipeline and outer seed, twenty unique deterministic candidates include a fixed baseline. The GBDT grid varies learning rate, leaf count, regularization and minimum leaf size. The MLP grid varies hidden-layer sizes, regularization and initial learning rate. Early stopping is disabled; GBDT uses 200 boosting iterations and MLP uses at most 500 iterations. Equal candidate counts do not imply equal computation time.
+
+The inner mean balanced accuracy selects each pipeline's candidate, with exact ties resolved by candidate order. All configured folds and final refits must succeed. Finite convergence-warning outcomes are retained with warnings logged; failed trials are never replaced by favorable retries. A complete dataset requires 360 inner fits and six outer refits.
+
+\begin{equation}
+ BA=\tfrac12\left(\frac{TP}{TP+FN}+\frac{TN}{TN+FP}\right).
+\end{equation}
+\begin{equation}
+ g_i=\frac{1}{3}\sum_{s=1}^{3}\left(BA^{MLP}_{is}-BA^{GBDT}_{is}\right).
+\end{equation}
+Here $g_i$ is the meta-target for dataset $i$ and $s$ indexes paired outer seeds. Balanced accuracy is the primary base metric; ROC-AUC, accuracy, precision, recall, F1 and computation time supply diagnostics.
+
+
+\section{Implementation and System Design}
+
+The Python package separates loading, audits, preprocessing, partition construction, model candidates, benchmark execution, result admission, meta-learning, transfer and reporting. Command-line operations expose data listing, fetching, auditing, benchmarking, characterization and recommendation. The project uses a locked Python 3.14.7 environment; upstream dependencies are not installed into this environment.
+
+Result files retain every configured trial, fold score, selected candidate, warning, refit outcome, transformed-matrix size and split fingerprint. Provenance records source pins, source-code fingerprints, the Git revision and dirty state, package versions, and hashes of the loaded features and labels. A local source snapshot archive makes uncommitted implementation states recoverable.
+
+Batch execution writes atomic result files and an incremental completion ledger. Existing evidence is preserved. Resume validates the saved protocol and source specification instead of choosing a result by score or modification time. Research admission checks the canonical candidate set, success flags, score bounds, arithmetic, preprocessing sizes, paired partitions and unique source identities. Recorded evidence validation does not independently refit an estimator or prove the truth of external source metadata.
+
+The predictor schema explicitly allows ten raw training descriptors: sample count, feature count, class count, samples per feature, categorical fraction, missing-cell fraction, fraction of rows with missing data, constant-feature fraction, minority-class fraction, and imbalance ratio. Other numeric columns cannot silently become predictors. Clinical and development-only rows are rejected by every general training and evaluation entry point.
+
+For recommendation, descriptor extraction repeats the same three grouped outer-training samples without fitting either base pipeline. Development labels are required for stratification and class-balance descriptors. The service is not a label-free recommender. A regression prediction above 0.01 selects MLP; other predictions select GBDT. The threshold is a practical near-tie rule and is not a statistical equivalence test.
+
+The exported model consists of inert numeric JSON rather than a Python pickle. It contains the feature schema, sampling contract, coefficients or tree arrays, training identities, descriptor ranges and an integrity hash. An input outside fitted descriptor ranges receives the best fixed pipeline selected on general training data, with the triggering descriptors and fallback reason recorded. Raw Ridge and operational fallback results are reported separately.
+\begin{table}[!ht]\centering\caption{Technology stack and the role of each component.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lr}
+\hline Layer & Implementation \\ \hline
+Language & Python 3.14.7 \\
+Data & NumPy, pandas, pinned OpenML \\
+Models & scikit-learn HistGBDT, MLP, Ridge \\
+Validation & pytest, Ruff, strict runtime checks \\
+Figures & Matplotlib, 300 DPI and vector PDF \\
+Deliverables & Jupyter, provided IEEE class, PPTX template \\
+\hline\end{tabular}}\end{table}
+
+\begin{figure}[!ht]\centering
+\fbox{\begin{minipage}{0.91\columnwidth}\centering
+Pinned public sources $\rightarrow$ audits and registered groups\\[3pt]
+$\downarrow$\\Paired outer partitions $\rightarrow$ inner tuning and refit\\[3pt]
+$\downarrow$\\Validated full evidence $\rightarrow$ one row per dataset\\[3pt]
+$\downarrow$\\Family-held-out Ridge $\rightarrow$ frozen JSON model\\[3pt]
+$\downarrow$\\New labelled dataset $\rightarrow$ descriptors $\rightarrow$ recommendation\\[3pt]
+$\downarrow$\\Independent clinical evaluation and saved-result reporting
+\end{minipage}}
+\caption{Implemented architecture. Clinical outcomes have no path back into general training or model selection.}
+\end{figure}
+
+
+\section{Evaluation and Results}
+The admitted general corpus contains 21 datasets in 15 source families. Repeated outer partitions are aggregated before meta-learning and are never counted as independent datasets. The complete results table lists observed scores; sample counts refer to mean outer-training rows, not the complete source size.
+
+\begin{table}[!ht]\centering\caption{Complete general benchmark results. BA is averaged across three paired grouped outer holdouts.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrrr}
+\hline Dataset & Train n & p & GBDT BA & MLP BA \\ \hline
+banknote & 1029.0 & 4 & 0.996 & 1.000 \\
+climate crashes & 405.0 & 18 & 0.536 & 0.602 \\
+credit-g & 750.0 & 20 & 0.646 & 0.643 \\
+hill-valley & 909.0 & 100 & 0.578 & 0.627 \\
+ionosphere & 263.0 & 34 & 0.937 & 0.903 \\
+kc1 & 1581.3 & 21 & 0.602 & 0.622 \\
+kc2 & 391.0 & 21 & 0.698 & 0.653 \\
+kr-vs-kp & 2397.0 & 36 & 0.992 & 0.991 \\
+monk-1 & 417.0 & 6 & 1.000 & 1.000 \\
+monk-2 & 450.3 & 6 & 0.890 & 1.000 \\
+monk-3 & 416.0 & 6 & 0.992 & 0.992 \\
+pc1 & 832.0 & 21 & 0.626 & 0.564 \\
+pc3 & 1171.7 & 37 & 0.544 & 0.662 \\
+pc4 & 1093.3 & 37 & 0.743 & 0.753 \\
+phoneme & 4053.0 & 5 & 0.879 & 0.844 \\
+qsar-biodeg & 791.0 & 41 & 0.845 & 0.834 \\
+sonar & 156.0 & 60 & 0.822 & 0.806 \\
+spambase & 3450.0 & 57 & 0.955 & 0.930 \\
+steel faults & 1455.7 & 27 & 0.774 & 0.734 \\
+tic tac toe & 717.0 & 9 & 0.989 & 0.971 \\
+wilt & 3629.0 & 5 & 0.906 & 0.940 \\
+\hline\end{tabular}}\end{table}
+\begin{figure*}[!ht]\centering\includegraphics[width=\textwidth]{figures/benchmark_scores.pdf}
+\caption{Actual paired benchmark scores for all general datasets, sorted by the observed performance gap.}\end{figure*}
+
+At the meta level, leave-one-family-out evaluation fits the primary scaled Ridge model using only other source families. Scaling and estimator fitting occur within the meta-training fold. Dummy mean, a shallow decision tree and a random forest are secondary comparisons. The primary model was not replaced after observing their results.
+
+\begin{equation}
+ R_i(m)=\max\{BA_i^{GBDT},BA_i^{MLP}\}-BA_i^{m}.
+\end{equation}
+The primary comparison is the mean paired difference between Ridge regret and the regret of a fixed pipeline chosen by mean balanced accuracy on meta-training datasets only. Always-GBDT, always-MLP and the retrospective two-pipeline oracle provide additional reference points. The oracle's regret is zero by construction and is not an operational method.
+\begin{table}[!ht]\centering\caption{Source-family-held-out meta-model results; Ridge is primary and other regressors are secondary.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrr}
+\hline Recommender & Mean regret & Gap MAE & Gap RMSE \\ \hline
+ridge & 0.0189 & 0.0428 & 0.0532 \\
+dummy\_mean & 0.0195 & 0.0355 & 0.0475 \\
+decision\_tree & 0.0215 & 0.0406 & 0.0565 \\
+random\_forest & 0.0251 & 0.0376 & 0.0516 \\
+\hline\end{tabular}}\end{table}
+Primary Ridge mean regret is 0.0189; always-GBDT regret is 0.0195; always-MLP regret is 0.0138. The training-selected fixed baseline has regret 0.0138. Operational range-based fallback has mean regret 0.0164; it is a separate secondary deployment rule.
+\begin{figure*}[!ht]\centering\includegraphics[width=\textwidth]{figures/recommender_regret.pdf}
+\caption{Selection regret with equal dataset weights. A lower bar represents less balanced accuracy lost relative to the observed best pipeline.}\end{figure*}
+\begin{figure*}[!ht]\centering\includegraphics[width=\textwidth]{figures/gap_predictions.pdf}
+\caption{Primary held-out gap predictions. The diagonal denotes exact prediction and the horizontal reference is the 0.01 selection margin.}\end{figure*}
+The observed primary paired difference is 0.0051. A 2000-sample paired family-cluster bootstrap with seed 42 yields a percentile interval [-0.0081, 0.0176]. Complete families are resampled, preserving both methods' losses. This interval is conditional on fixed out-of-fold predictions and does not include full training or dataset-selection uncertainty.
+\begin{figure*}[!ht]\centering\includegraphics[width=\textwidth]{figures/uncertainty.pdf}
+\caption{Conditional family-bootstrap interval for the primary paired regret difference. Negative values favor Ridge; positive values favor the training-selected fixed baseline.}\end{figure*}
+
+\subsection{Supplementary course classification evaluation}
+To meet the course's request for five-fold or ten-fold cross-validation in addition to a holdout evaluation, we ran a separate five-fold grouped evaluation on credit-g. Both estimators use their prespecified default candidate rather than a candidate selected using test results. These ten additional fits are supplementary and do not supply the meta-learning target or replace the registered three-fold inner tuning protocol.
+\begin{table}[!ht]\centering\caption{Actual supplementary five-fold classification means on credit-g.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrrrr}
+\hline Model & Acc. & Prec. & Recall & F1 & AUC \\ \hline
+GBDT & 0.765 & 0.634 & 0.517 & 0.568 & 0.786 \\
+DNN & 0.722 & 0.542 & 0.497 & 0.515 & 0.726 \\
+\hline\end{tabular}}\end{table}
+\begin{figure*}[!ht]\centering\includegraphics[width=\textwidth]{figures/classification_diagnostics.pdf}
+\caption{Credit-g outer seed 42: ROC curves, the selected MLP's actual training objective, and the HistGBDT confusion matrix. These plots do not describe the full clinical corpus.}\end{figure*}
+
+
+\section{Clinical Transfer}
+
+The frozen general model is applied to diabetes, Haberman survival and Statlog heart tasks. These tasks were registered before general outcomes and are excluded from meta-model selection, feature selection, scaling, threshold decisions and training. Each clinical recommendation is written to disk before the corresponding benchmark scores are generated, and the model checksum must remain unchanged throughout transfer evaluation.
+
+The diabetes task predicts the released tested-positive label from historical measurements. Its zero-coded physiological fields are retained as supplied, so undocumented missing-value conventions can affect both pipelines. The Haberman task predicts the released five-year survival category from age, operation year and positive axillary-node count; it is a retrospective prognosis task after those measurements are available. The heart task distinguishes the supplied present/absent diagnosis using released attributes. It is not an evaluation of prospective risk prediction at an earlier clinical time.
+
+No patient identifiers or genuine encounter timestamps are provided by these released tables. Identical feature signatures remain together, but that safeguard does not certify patient, hospital or temporal independence. The three cohorts do not justify precise population-level clinical uncertainty estimates. We report each outcome and descriptive mean regret without presenting a three-dataset bootstrap as reliable clinical coverage.
+\begin{table}[!ht]\centering\caption{Frozen general-model clinical transfer. Operational choices include the recorded range-based fallback.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrrr}
+\hline Clinical task & GBDT BA & MLP BA & Choice & Regret \\ \hline
+diabetes & 0.705 & 0.702 & GBDT & 0.0000 \\
+haberman & 0.576 & 0.554 & DNN & 0.0214 \\
+heart-statlog & 0.827 & 0.863 & GBDT & 0.0354 \\
+\hline\end{tabular}}\end{table}
+\begin{figure*}[!ht]\centering\includegraphics[width=\textwidth]{figures/clinical_transfer.pdf}
+\caption{Descriptive regret on three retrospective clinical holdouts. No clinical outcomes were used to retrain or recalibrate the recommender.}\end{figure*}
+The mean operational clinical regret is 0.0189; raw-model regret is 0.0118. These are measured results for the registered tasks, not evidence for clinical treatment, diagnostic deployment or unseen hospital performance.
+
+
+\section{Discussion}
+
+Model selection is only useful when its losses compare favorably with a strong fixed choice. A high fraction of correctly predicted winners can conceal poor decisions on datasets with large performance gaps, while a low fraction can reflect harmless near-ties. Selection regret therefore remains the primary outcome. Gap MAE and RMSE describe calibration of the continuous target, and winner accuracy is secondary.
+
+The current feature representation is intentionally compact and inexpensive. Some predictors are redundant: class count is constant under binary classification; minority fraction and imbalance ratio encode related information; sample count and samples per feature are also linked. Ridge regularization limits coefficient magnitude but does not make coefficients causal explanations. Their signs reflect conditional associations in this small corpus.
+
+Feature-group ablations remove size descriptors, missingness descriptors or class-balance descriptors and rerun the same family-held-out procedure. They are secondary analyses rather than a search for a replacement primary feature set. The margin sweep considers 0, 0.005, 0.01 and 0.02 without changing the registered primary margin of 0.01. Worst-regret datasets are retained rather than removed from the analysis.
+\begin{figure*}[!ht]\centering\includegraphics[width=\textwidth]{figures/feature_coefficients.pdf}
+\caption{Standardized primary Ridge coefficients from the final general-only fit. Correlated predictors and the small corpus limit interpretation.}\end{figure*}
+\begin{figure*}[!ht]\centering\includegraphics[width=\textwidth]{figures/sensitivity.pdf}
+\caption{Prespecified secondary feature-group ablations and decision-margin sensitivity, computed from saved evidence.}\end{figure*}
+\begin{figure*}[!ht]\centering\includegraphics[width=\textwidth]{figures/error_analysis.pdf}
+\caption{All dataset-level primary errors. Displaying every admitted dataset avoids presenting only favorable case studies.}\end{figure*}
+
+The descriptor-range fallback is deliberately conservative. In a small meta-training set, it can trigger for datasets that remain scientifically reasonable but lie outside observed marginal ranges. It is not a calibrated multivariate out-of-distribution detector. Reporting the raw regressor and the operational fallback separately makes that tradeoff visible instead of attributing fixed-baseline behavior to successful meta-learning.
+
+Family grouping protects known source relationships but cannot recover hidden data lineage. NASA software tasks may share collection conventions and MONK problems share a synthetic construction. Holding those tasks together is preferable to random meta-row splits, although even conservative groups do not produce an unbiased sample from all future datasets.
+
+
+\section{Limitations and Threats to Validity}
+
+Internal validity depends on source roles and observation structure. We explicitly removed alternate steel-fault labels and climate identifiers, but unknown provenance, unavailable subject keys, and historical preprocessing can still affect performance. Duplicate-signature and board-symmetry grouping prevent specific leakage paths; they do not establish a universal absence of leakage.
+
+Construct validity is limited by comparing two concrete preprocessing and estimator pipelines. The neural baseline is not FT-Transformer, TabPFN, RealMLP or a general deep-learning family. The GBDT baseline is not a portfolio of CatBoost, LightGBM and XGBoost. Recommendations inherit the implemented dense one-hot preprocessing and fixed resource limits. Another encoding or computation budget could change the performance gaps.
+
+Statistical validity is limited by the number and diversity of source families. The bootstrap conditions on the recorded out-of-fold predictions and cannot include every uncertainty induced by corpus construction, repeated training or future distribution shifts. Three paired outer seeds are overlapping holdouts rather than three new datasets. A confidence interval crossing zero does not establish equivalence, and an interval excluding zero in this selected corpus does not prove universal superiority.
+
+External validity is particularly restricted for the clinical transfer tasks. The released retrospective tables do not support a hospital-to-hospital or forward-in-time deployment evaluation. The class labels and available features define narrow benchmark endpoints. Operational fallback can dominate recommendations when clinical descriptors lie outside the general training ranges. Such behavior should be disclosed rather than described as evidence that the model has learned clinical expertise.
+
+Numerical reproduction of the reference competition study was not performed. A pinned upstream source audit found that the default example enables remote Kaggle submission and uses a different platform, data access and model stack. The audit records those paths and does not execute them. The OpenML study is an independently reproducible extension with a different metric space, not a replacement for the paper's competition evaluation.
+
+The supplied course sample presentation contains illustrative values. None of those values are used as project results. All tables and plots in this submission derive from saved measured artifacts. Student review of the text, figures and authorship requirements remains necessary; automated tooling does not certify institutional plagiarism or AI-content thresholds.
+
+
+\section{Conclusion and Future Work}
+This project delivers an operational dataset-aware recommender and a measured study of 21 general datasets and three clinical holdouts. RQ1 is answered by the observed paired regret difference of 0.0051 with conditional 95 percent interval [-0.0081, 0.0176]. The interval does not support a clear advantage over the training-selected fixed baseline. RQ2 is addressed through explicit descriptors, coefficient inspection, error tables and feature-group ablations; these analyses describe associations without causal claims. RQ3 is addressed through frozen general-model clinical predictions with mean operational regret 0.0189, subject to the retrospective endpoint and cohort limitations stated above.
+
+Future work should expand the number of genuinely independent source families, reserve untouched validation datasets before redesign, add stronger model portfolios under a new protocol, evaluate richer descriptor schemas without outcome leakage, and use clinical data with verified patient and time keys. A label-free variant would require replacing target-dependent descriptors and separately evaluating that new input contract.
+
+
+\appendices
+\section{Reproducibility and Evidence Map}
+The submitted notebook reads saved artifacts and can run without downloading data or repeating thousands of fits. The locked setup is \texttt{uv sync --locked --all-groups}. Default tests are offline. A complete rerun additionally requires public dataset access and computation time. The original five-pilot registry is preserved alongside the expanded study and clinical registries.
+
+The study manifest is in \texttt{results/manifests/study\_freeze.json}. Full general evidence is in \texttt{results/study/raw\_model\_runs}; admission decisions and the meta-table are in \texttt{results/study}. Each meta-model has its own predictions and summary directory. Clinical predictions precede outcomes in \texttt{results/clinical\_transfer}. Each saved run includes package versions, source identities, hashes and its matching local source snapshot reference.
+
+Figure generation uses saved results only. The submission build script reads the same numeric tables used by the notebook and presentation. The report uses the exact supplied IEEE class and generic style; the presentation derives from the supplied PowerPoint template. Raster figures are exported at 300 DPI, and vector PDF and SVG versions are retained.
+
+The scalar target is one observation per dataset. Code guards reject clinical contamination, development-only inputs, numeric outcome injection, duplicate source identities, incompatible model schema and non-finite inference input. Grouped split tests cover overlap, board symmetry and temporal boundary purging. JSON-model roundtrip tests cover all four regressor types and detect corrupted checksums.
+
+\section{Algorithm and Interpretation Contract}
+\begin{enumerate}
+\item Validate source pins, binary labels, feature roles and known source families before fitting.
+\item Construct predictor-signature groups, including game-board symmetries where registered.
+\item For each outer seed, derive one held-out group fold and extract raw training descriptors.
+\item Within each outer training partition, fit preprocessing on inner training folds only and evaluate all twenty candidate configurations for each pipeline.
+\item Select by mean inner balanced accuracy, preserve candidate-order ties, refit and score the untouched outer holdout.
+\item Reject incomplete evidence; aggregate complete paired results into one meta-row per source dataset.
+\item Leave one full source family out, fit primary Ridge on the remaining families, and compute raw selection regret and training-selected fixed baselines.
+\item Freeze the final general-only model, record clinical predictions before benchmark outcomes, and verify that its checksum remains unchanged.
+\item Regenerate uncertainty, sensitivity, figures and deliverables from saved evidence without selecting a favorable retry.
+\end{enumerate}
+
+The recommendation consumes labelled development data, not final test labels. The range fallback is operational behavior separate from the primary raw-Ridge estimand. Clinical outputs describe retrospective benchmark transfer and do not constitute medical advice or deployment approval.
+
+\section{Complete Descriptor and Source Inventory}
+The following definitions are computed from raw outer-training data before imputation, scaling or one-hot encoding. Their means across three outer seeds supply the meta-model input. Missing target values, infinite numeric predictors, empty data and inconsistent row alignment are rejected. Averaged sample counts can be fractional because group-holdout sizes vary by seed; the values are not fabricated integer dataset sizes.
+\begin{table*}[!ht]\centering\caption{Exact raw-training-v1 descriptor definitions; no benchmark score is a predictor.}
+\resizebox{\textwidth}{!}{\begin{tabular}{lr}
+\hline Descriptor & Definition \\ \hline
+n samples & Rows in each raw outer training partition \\
+n features & Retained predictors before encoding \\
+n classes & Observed classes; two in this study \\
+samples per feature & Raw training rows divided by predictor count \\
+categorical fraction & Non-numeric predictors divided by predictor count \\
+missing fraction & Missing cells divided by all predictor cells \\
+rows with missing fraction & Rows with any missing predictor divided by rows \\
+constant feature fraction & Predictors with at most one value, including missing \\
+minority class fraction & Smallest observed class count divided by rows \\
+imbalance ratio & Largest class count divided by smallest count \\
+\hline\end{tabular}}\end{table*}
+
+The complete source inventory below uses the original downloaded table sizes rather than the smaller descriptor-training sizes. Predictor counts exclude the registered identifiers or alternate outcome columns. Related-source family grouping is conservative and specified before performance is measured. Dataset names and pins remain available in machine-readable TOML and in the metadata snapshot.
+\begin{table}[!ht]\centering\caption{Complete registered public source inventory. Clinical sources are IDs 37, 43 and 53.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrr}
+\hline OpenML ID & Dataset & Raw rows & Retained p \\ \hline
+3 & kr-vs-kp & 3196 & 36 \\
+31 & credit-g & 1000 & 20 \\
+40 & sonar & 208 & 60 \\
+44 & spambase & 4601 & 57 \\
+50 & tic tac toe & 958 & 9 \\
+59 & ionosphere & 351 & 34 \\
+333 & monk 1 & 556 & 6 \\
+334 & monk 2 & 601 & 6 \\
+335 & monk 3 & 554 & 6 \\
+1049 & pc4 & 1458 & 37 \\
+1050 & pc3 & 1563 & 37 \\
+1063 & kc2 & 522 & 21 \\
+1067 & kc1 & 2109 & 21 \\
+1068 & pc1 & 1109 & 21 \\
+1462 & banknote & 1372 & 4 \\
+1467 & climate crashes & 540 & 18 \\
+1479 & hill-valley & 1212 & 100 \\
+1489 & phoneme & 5404 & 5 \\
+1494 & qsar-biodeg & 1055 & 41 \\
+1504 & steel faults & 1941 & 27 \\
+40983 & wilt & 4839 & 5 \\
+37 & diabetes & 768 & 8 \\
+43 & haberman & 306 & 3 \\
+53 & heart-statlog & 270 & 13 \\
+\hline\end{tabular}}\end{table}
+
+The software datasets share the NASA MDP source-family identifier and the MONK datasets share a single synthetic-family identifier. All other registered source IDs are treated as distinct families for this study. These identities prevent known family overlap across meta-training and meta-test folds. They are not a claim that every possible hidden acquisition dependency has been recovered.
+
+\section{Complete Outer Classification Diagnostics}
+The next tables report measured means of the same outer holdouts used to derive the base-model gap. They supplement balanced accuracy with the requested ordinary classification diagnostics. Precision, recall and F1 use each source's registered positive label; the target is encoded as one for that label. AUC uses the probability of the encoded positive class. Different tasks therefore have different semantic positive classes, all explicitly retained in the source registry.
+\begin{table}[!ht]\centering\caption{GBDT measured outer classification metrics, averaged across the three grouped holdouts.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrrrr}
+\hline Dataset & Acc. & Prec. & Recall & F1 & AUC \\ \hline
+banknote & 0.996 & 0.994 & 0.998 & 0.996 & 1.000 \\
+climate crashes & 0.909 & 0.917 & 0.989 & 0.952 & 0.810 \\
+credit-g & 0.728 & 0.560 & 0.440 & 0.492 & 0.742 \\
+hill-valley & 0.578 & 0.574 & 0.597 & 0.585 & 0.617 \\
+ionosphere & 0.951 & 0.938 & 0.988 & 0.962 & 0.983 \\
+kc1 & 0.826 & 0.444 & 0.277 & 0.333 & 0.722 \\
+kc2 & 0.855 & 0.805 & 0.432 & 0.548 & 0.876 \\
+kr-vs-kp & 0.992 & 0.993 & 0.993 & 0.993 & 1.000 \\
+monk 1 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 \\
+monk 2 & 0.905 & 0.882 & 0.840 & 0.860 & 0.941 \\
+monk 3 & 0.993 & 0.986 & 1.000 & 0.993 & 0.996 \\
+pc1 & 0.940 & 0.580 & 0.263 & 0.357 & 0.833 \\
+pc3 & 0.884 & 0.327 & 0.116 & 0.171 & 0.807 \\
+pc4 & 0.910 & 0.672 & 0.522 & 0.587 & 0.941 \\
+phoneme & 0.906 & 0.857 & 0.814 & 0.835 & 0.960 \\
+qsar-biodeg & 0.867 & 0.824 & 0.775 & 0.797 & 0.920 \\
+sonar & 0.827 & 0.809 & 0.891 & 0.846 & 0.901 \\
+spambase & 0.957 & 0.946 & 0.946 & 0.946 & 0.990 \\
+steel faults & 0.812 & 0.772 & 0.650 & 0.705 & 0.882 \\
+tic tac toe & 0.986 & 1.000 & 0.979 & 0.989 & 1.000 \\
+wilt & 0.987 & 0.926 & 0.816 & 0.867 & 0.989 \\
+\hline\end{tabular}}\end{table}
+\begin{table}[!ht]\centering\caption{DNN measured outer classification metrics, averaged across the three grouped holdouts.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrrrr}
+\hline Dataset & Acc. & Prec. & Recall & F1 & AUC \\ \hline
+banknote & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 \\
+climate crashes & 0.914 & 0.928 & 0.981 & 0.954 & 0.851 \\
+credit-g & 0.719 & 0.537 & 0.453 & 0.492 & 0.713 \\
+hill-valley & 0.627 & 0.725 & 0.438 & 0.537 & 0.695 \\
+ionosphere & 0.924 & 0.908 & 0.982 & 0.943 & 0.977 \\
+kc1 & 0.848 & 0.516 & 0.294 & 0.371 & 0.747 \\
+kc2 & 0.827 & 0.687 & 0.358 & 0.460 & 0.717 \\
+kr-vs-kp & 0.991 & 0.990 & 0.994 & 0.992 & 0.999 \\
+monk 1 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 \\
+monk 2 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 \\
+monk 3 & 0.993 & 0.986 & 1.000 & 0.993 & 0.997 \\
+pc1 & 0.915 & 0.325 & 0.158 & 0.195 & 0.758 \\
+pc3 & 0.879 & 0.401 & 0.388 & 0.393 & 0.766 \\
+pc4 & 0.899 & 0.594 & 0.560 & 0.576 & 0.892 \\
+phoneme & 0.875 & 0.799 & 0.768 & 0.783 & 0.939 \\
+qsar-biodeg & 0.860 & 0.815 & 0.757 & 0.783 & 0.912 \\
+sonar & 0.814 & 0.775 & 0.928 & 0.844 & 0.863 \\
+spambase & 0.935 & 0.924 & 0.909 & 0.916 & 0.980 \\
+steel faults & 0.771 & 0.695 & 0.614 & 0.651 & 0.824 \\
+tic tac toe & 0.968 & 0.990 & 0.962 & 0.974 & 0.999 \\
+wilt & 0.991 & 0.940 & 0.883 & 0.911 & 0.997 \\
+\hline\end{tabular}}\end{table}
+
+These diagnostics are descriptive summaries of repeated overlapping holdouts. Their rows are not additional meta-learning observations. We do not tune the primary recommender using any of these supplementary metric columns. The supervised selection target remains the paired difference in balanced accuracy.
+
+\section{Resource Accounting and Failure Interpretation}
+\begin{table}[!ht]\centering\caption{Recorded search plus refit time per general dataset. Concurrent jobs make the sum different from wall-clock duration.}
+\resizebox{\columnwidth}{!}{\begin{tabular}{lrrr}
+\hline Dataset & GBDT seconds & MLP seconds & Fits \\ \hline
+banknote & 12.9 & 39.2 & 366 \\
+climate crashes & 14.2 & 36.8 & 366 \\
+credit-g & 29.7 & 46.2 & 366 \\
+hill-valley & 115.4 & 15.7 & 366 \\
+ionosphere & 9.0 & 16.6 & 366 \\
+kc1 & 34.9 & 156.0 & 366 \\
+kc2 & 10.4 & 44.6 & 366 \\
+kr-vs-kp & 68.8 & 89.5 & 366 \\
+monk 1 & 8.3 & 21.7 & 366 \\
+monk 2 & 10.8 & 26.1 & 366 \\
+monk 3 & 8.5 & 29.7 & 366 \\
+pc1 & 20.1 & 91.1 & 366 \\
+pc3 & 32.8 & 106.3 & 366 \\
+pc4 & 27.0 & 93.5 & 366 \\
+phoneme & 33.2 & 252.9 & 366 \\
+qsar-biodeg & 37.7 & 93.0 & 366 \\
+sonar & 7.3 & 9.8 & 366 \\
+spambase & 106.7 & 227.6 & 366 \\
+steel faults & 46.6 & 142.0 & 366 \\
+tic tac toe & 16.7 & 34.9 & 366 \\
+wilt & 27.9 & 132.1 & 366 \\
+\hline\end{tabular}}\end{table}
+The general benchmark completed 7686 estimator fits and the three clinical tasks completed 1098, for 8784 full-protocol fits in total. The supplementary five-fold experiment adds ten fits. The twenty-one smoke benchmarks add 210 development fits. General saved evidence retains 374 warning-list entries across trials and refits; these are logged warning occurrences, not independent failed runs. A finite iteration-limit result remains eligible under the preregistered policy.
+
+All twenty-one general full inputs were accepted, and all three clinical full runs succeeded. The first tic-tac-toe development attempt exposed a pandas factorization incompatibility. Its failure ledger was preserved, the compatibility defect was fixed, and a separately recorded smoke retry succeeded before full fitting. This engineering correction did not select datasets or configurations by favorable full outcomes.
+
+Software verification includes the original offline suite, additional contamination and schema-injection cases, group and symmetry checks, portable-model roundtrips, cyclic-tree rejection, matched-descriptor reconstruction, prospective clinical prediction ordering, and explicit refusal of unsupported split strategies. The saved verification summary records actual commands and results rather than extrapolating a historical CI success to new changes.
+
+\begin{thebibliography}{9}
+\bibitem{reference} A. Tschalzev, S. Marton, S. L\"udtke, C. Bartelt, and H. Stuckenschmidt, ``A Data-Centric Perspective on Evaluating Machine Learning Models for Tabular Data,'' arXiv:2407.02112, 2024. \url{https://arxiv.org/abs/2407.02112}.
+\bibitem{sklearn} F. Pedregosa et al., ``Scikit-learn: Machine Learning in Python,'' Journal of Machine Learning Research, vol. 12, pp. 2825--2830, 2011. Software and API documentation: \url{https://scikit-learn.org/stable/}.
+\bibitem{openml} J. Vanschoren, J. N. van Rijn, B. Bischl, and L. Torgo, ``OpenML: Networked Science in Machine Learning,'' SIGKDD Explorations, vol. 15, no. 2, pp. 49--60, 2013. Dataset IDs and original attribution are retained in the supplied source manifest. \url{https://www.openml.org/}.
+\end{thebibliography}
+\end{document}

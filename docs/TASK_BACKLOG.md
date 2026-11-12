@@ -1,5 +1,10 @@
 # CSCI447P033 — исполнимый backlog
 
+> Current implementation and evidence: [COMPLETION_REPORT.md](COMPLETION_REPORT.md).
+> The cards below preserve the earlier broader research roadmap. Optional richer
+> features, model portfolios and full upstream numerical reproduction are not
+> claimed complete by the implemented two-pipeline study.
+
 [Главный план](MASTER_PLAN.md) · [Аудит](PROJECT_AUDIT.md) · [Требования](REQUIREMENTS.md) · [Методология](EXPERIMENT_PLAN.md) · [Тесты](TEST_AND_ACCEPTANCE_PLAN.md) · [Deliverables](FINAL_DELIVERABLES.md)
 
 Baseline2026-10-30, обновление2026-10-31: **P033-001…006 DONE** в acceptance scope своих карточек; P033-007 READY (не начата), P033-023 DECISION, остальные статусы сохранены. P0=validity/blocker, P1=Tier B, P2=sensitivity, P3=optional. Роли — предложения распределения, не назначенные людям обязательства: E=engineering lead, R=research lead, V=второй студент/reviewer; Daniyar и Yerassyl выбирают роли самостоятельно. Status TODO означает нет подтверждения completion; DECISION означает нужен отдельный freeze/выбор; READY — можно начать; EXTERNAL — нужен внешний ресурс, независимые ветки продолжаются; DONE — acceptance конкретной карточки выполнен с evidence, не всех связанных requirements.

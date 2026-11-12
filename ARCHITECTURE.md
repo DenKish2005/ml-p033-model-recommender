@@ -1,5 +1,19 @@
 # CSCI447P033 Repository Architecture
 
+Current extension: `splitting.py` supplies duplicate/symmetry/entity-safe group
+partitions. `artifacts.py` provides atomic evidence and source snapshots.
+`result_validation.py` admits historical full/smoke and separately versioned
+grouped-full/grouped-smoke evidence. General training uses an explicit v1
+descriptor allowlist and refuses clinical/development contamination.
+
+`recommender.py` exports inert JSON and performs schema-checked inference.
+`clinical.py` saves frozen general-model predictions before clinical outcomes.
+`reporting.py` regenerates measured analyses and figures. Submission builders
+produce the executed notebook, supplied-template report and slides, and validate
+the archive. See [the completion report](docs/COMPLETION_REPORT.md) for actual
+results. The historical "later" list below records the original architecture
+scope; clinical transfer and report generation are now implemented.
+
 ## End-to-end flow
 
 ```text

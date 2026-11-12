@@ -1,5 +1,8 @@
 # CSCI447P033 — аудит текущего проекта
 
+> Historical audit, retained as evidence of the starting point. For the completed
+> implementation, real results and present limitations, use [COMPLETION_REPORT.md](COMPLETION_REPORT.md).
+
 Дата проверки: **2026-10-30**. Исходный HEAD: `ad17b8b2f3e0b5256664dd74c2f2c64d9300e0bb`. До аудита рабочее дерево было чистым. Главный документ: [MASTER_PLAN.md](MASTER_PLAN.md). Исправления ниже **запланированы**, код в рамках этого аудита не менялся.
 
 ## 1. Объём и достоверность

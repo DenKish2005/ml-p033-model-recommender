@@ -1,189 +1,131 @@
-# CSCI447P033: Tabular Model Recommender
+# CSCI447P033: Dataset-Aware Model Recommender
 
-Course project by Daniyar Kshibekov and Yerassyl Auyeskhan.
+Daniyar Kshibekov and Yerassyl Auyeskhan, CSCI 447, Nazarbayev University.
 
-Полный план завершения исследования и доказательный аудит (2026-10-30):
-[`docs/MASTER_PLAN.md`](docs/MASTER_PLAN.md). Это план будущей работы; текущие
-ограничения и результаты проверок приведены в
-[`docs/PROJECT_AUDIT.md`](docs/PROJECT_AUDIT.md).
+An operational recommender maps properties of a **labelled development dataset**
+to a choice between scikit-learn HistGradientBoostingClassifier and MLPClassifier.
+The completed study includes **21 nonclinical datasets, 15 source families, and
+three frozen-model clinical holdouts**. Full benchmarks retain 20 configurations
+per pipeline, three inner folds and three outer seeds: **8,784 estimator fits**
+across the 24 full datasets. Development smoke runs and a supplementary five-fold
+classification experiment are recorded separately.
 
-The project asks whether **dataset-level meta-features** can predict which of two tabular ML pipelines will perform better on an unseen dataset. The first implemented benchmark compares `HistGradientBoostingClassifier` (GBDT) with `MLPClassifier` (DNN-like baseline), then predicts the continuous performance gap from dataset characteristics. A later stage evaluates transfer to clinical tabular data.
+The primary Ridge recommender has mean held-out selection regret **0.01887**,
+versus **0.01381** for the training-selected fixed baseline. Its paired difference
+is **0.00506**, with conditional family-bootstrap 95% interval **[-0.00808, 0.01757]**.
+This study **does not establish an improvement over the fixed baseline**.
+See the measured [results](results/study/evaluations/ridge/summary.json).
 
-The work builds on **A Data-Centric Perspective on Evaluating Machine Learning Models for Tabular Data** and its `atschalz/dc_tabeval` reference implementation. The upstream reproduction remains separate from this modern project environment.
+## Deliverables
 
-## What is implemented now
+- [Executed project notebook](CSCI447P033.ipynb).
+- [IEEE-template report](report/CSCI447P033_report.pdf) and [LaTeX source](report/main.tex).
+- [Six-minute presentation](presentation/CSCI447P033_slides.pptx),
+  [PDF handout](presentation/CSCI447P033_slides.pdf), and [speaking notes](presentation/outline.md).
+- [Submission archive](submission/CSCI447P033_submission.zip).
+- [Complete local dataset archive](data/submission/CSCI447P033_datasets.zip),
+  kept outside Git and the code/evidence ZIP for the separate course data handoff.
+- [Completion and limitations](docs/COMPLETION_REPORT.md),
+  [course requirements](docs/COURSE_REQUIREMENTS.md), and
+  [submission checklist](docs/submission_checklist.md).
 
-- pinned five-dataset OpenML registry with metadata/checksum validation;
-- raw-dataset meta-feature extraction;
-- duplicate/missingness/conflicting-signature audit;
-- leakage-safe numeric/categorical preprocessing;
-- median imputation + missing indicators;
-- categorical constant imputation + dense one-hot encoding;
-- MLP numeric scaling;
-- pre-allocation 512 MiB dense-matrix guard;
-- deterministic HistGradientBoosting and MLP candidate sets;
-- nested benchmark runner with paired outer/inner splits;
-- `smoke` and `full` benchmark modes;
-- machine-readable trial/failure/warning/result logging;
-- meta-dataset builder (one row = one dataset);
-- performance-gap regression recommenders;
-- held-out dataset-family evaluation and recommendation regret;
-- upstream reproduction evidence helper;
-- unit tests.
+## Setup and offline verification
 
-No real full OpenML benchmark results are bundled in this archive. Those must be produced on the user's machine from the pinned public sources.
-
-## Setup
-
-Install `uv`, then run from the repository root:
-
-Windows PowerShell/CMD and bash instructions without `make`, preserving an existing
-`.venv`, are in [portable locked setup](docs/reproducibility.md#portable-locked-setup-p033-002).
-CI uses uv 0.12.18 and Python 3.14.7; installation needs network, default tests are offline.
+The scientific environment remains Python 3.14.7 with the existing locked NumPy,
+pandas and scikit-learn versions. Install [uv](https://docs.astral.sh/uv/), then:
 
 ```bash
 uv python install 3.14.7
-make setup
-make check
-make test
+uv sync --locked --all-groups
+uv run --locked --all-groups ruff check .
+uv run --locked --all-groups ruff format --check .
+uv run --locked --all-groups pytest -q
 ```
 
-## Quick workflow
+The reporting group adds Matplotlib, Jupyter, python-pptx and PDF utilities.
+`uv sync --locked` is sufficient for core models and default offline tests.
+The executed notebook reads bundled evidence without downloading data or fitting
+the base pipelines again. Notebook execution uses the project environment kernel.
 
-### 1. Download pilot data
+## Recommend a model for a new CSV
 
 ```bash
-make data
+uv run --locked p033 recommend path/to/data.csv --target outcome \
+  --model results/study/recommender.json --output artifacts/recommendation.json
 ```
 
-### 2. Audit one dataset
+Labels must be binary development labels, with at least four examples per class.
+The sampler matches the registered grouped training-descriptor contract. It fits
+neither base pipeline. Output includes the predicted gap, choice, input schema,
+and any descriptor-range fallback. Inputs outside recorded training ranges use
+the general training-selected best fixed pipeline. This fallback is reported
+separately from the primary raw-Ridge research evaluation.
+
+The saved model uses inert numeric JSON, not pickle. Its feature schema, sampling
+contract, structure and checksum are validated on load. No web service or GPU is
+required.
+
+## Recompute analyses from saved full evidence
 
 ```bash
-make audit DATASET=credit-g
+uv run --locked --all-groups python scripts/make_figures.py --analyze
+uv run --locked --all-groups python scripts/build_submission.py --compile --execute-notebooks
 ```
 
-### 3. Run one fast end-to-end smoke benchmark
+The second command requires Tectonic on PATH or at `artifacts/tools/tectonic`.
+The supplied IEEE `ieeecolor.cls` and `generic.sty` are included in `report/`;
+the instructor's PowerPoint template is preserved in `presentation/template.pptx`.
+The build reads measured tables; it never invents missing empirical results.
+Notebook execution and archive packaging are documented in
+[the release workflow](docs/release_workflow.md).
+
+## Repeat real-data collection
+
+The original five-pilot registry and historical row-stratified `full`/`smoke`
+protocol remain available. The completed study uses the separate
+[grouped-v1 protocol](docs/grouped-protocol.md), protecting duplicate signatures
+and board symmetries. The two protocol identities are never silently mixed.
 
 ```bash
-make smoke DATASET=credit-g
+uv run --locked python scripts/prepare_study.py --fetch
+uv run --locked python scripts/collect_openml_results.py \
+  --registry configs/datasets/study.toml --mode grouped-smoke --workers 4 \
+  --output-dir results/development/grouped-smoke --resume
+uv run --locked python scripts/collect_openml_results.py \
+  --registry configs/datasets/study.toml --mode grouped-full --workers 4 \
+  --output-dir results/study/raw_model_runs --summary results/study/index.json --resume
+uv run --locked --all-groups python scripts/make_figures.py --analyze
+uv run --locked python scripts/run_clinical_evaluation.py --resume
+uv run --locked --all-groups python scripts/make_figures.py
 ```
 
-Output:
+Use a new output directory to perform new fits; existing results are preserved.
+`--resume` validates existing evidence instead of fitting again. Batch failures
+produce a nonzero exit status and a saved ledger. Network is required for initial
+source acquisition, and computation depends on the selected datasets and machine.
+The source manifest records the prospective corpus and analysis decisions.
 
-`results/raw_model_runs/credit-g.smoke.json`
+## Interpretation and reference work
 
-Smoke mode is for engineering validation only and sets `research_valid: false`.
+Recommendations apply to **these two pipelines**, not whole boosted-tree or
+neural-network families. Clinical tasks are retrospective diabetes, Haberman
+survival and Statlog heart benchmarks. Their public tables lack genuine patient,
+session and encounter-time keys. Signature grouping does not prove hospital,
+patient or temporal generalization, and these outputs are not deployment evidence.
 
-### 4. Run the full research protocol for one dataset
+The project extends [Tschalzev et al.](https://arxiv.org/abs/2407.02112) and
+[dc_tabeval](https://github.com/atschalz/dc_tabeval). The pinned upstream source
+audit is included, but **paper metrics were not numerically reproduced**. The
+upstream default enables Kaggle submission and requires a separate Linux/Python
+3.11.7 environment and authenticated competition data. Our audit does not invoke
+that experiment or send submissions.
 
-```bash
-make full DATASET=credit-g
-```
+Raw datasets, upstream checkouts, environment caches and local source snapshots
+are ignored by Git. The submission archive contains the referenced code snapshots
+and aggregate evidence, but does not redistribute raw source data.
+`scripts/package_datasets.py` prepares the separate complete dataset handoff under
+ignored `data/submission/`; review its source terms before external submission.
 
-Output:
-
-`results/raw_model_runs/credit-g.full.json`
-
-A successful full run has `research_valid: true` and can enter the meta-dataset.
-
-### 5. Run all registered nonclinical datasets
-
-Development first:
-
-```bash
-uv run python scripts/collect_openml_results.py --mode smoke
-```
-
-Then, after smoke failures are resolved:
-
-```bash
-uv run python scripts/collect_openml_results.py --mode full
-```
-
-### 6. Build the meta-dataset
-
-```bash
-make meta
-```
-
-This consumes successful full benchmark JSON files and creates:
-
-`results/meta_dataset.csv`
-
-### 7. Evaluate the recommender
-
-```bash
-make evaluate
-```
-
-The initial meta-target is:
-
-`MLP mean balanced accuracy - GBDT mean balanced accuracy`.
-
-DNN is recommended only when predicted advantage is greater than `0.01`; otherwise GBDT is selected. This margin is an operational near-tie rule, not a statistical-equivalence claim.
-
-## CLI
-
-```bash
-uv run p033 datasets
-uv run p033 fetch credit-g
-uv run p033 audit credit-g
-uv run p033 benchmark credit-g --mode smoke
-uv run p033 benchmark credit-g --mode full
-uv run p033 characterize path/to/data.csv --target outcome
-```
-
-## Pilot registry
-
-The current engineering pilots are:
-
-- `credit-g`
-- `ionosphere`
-- `spambase`
-- `adult`
-- `tic-tac-toe`
-
-Five datasets are **not enough** for final meta-learning claims. After validating the runner, expand toward at least 20–30 nonclinical datasets; 30–60 is the stronger target if compute allows.
-
-## Experiment design
-
-The authoritative protocol is in [`docs/experiment-protocol.md`](docs/experiment-protocol.md).
-
-Full mode uses:
-
-- outer seeds `42`, `137`, `2026`;
-- stratified 75/25 outer splits;
-- shuffled 3-fold inner CV;
-- 20 deterministic candidate configurations/model;
-- balanced accuracy as the primary metric;
-- ROC-AUC and timing as secondary diagnostics;
-- all-or-nothing eligibility: every candidate/fold and final refit must succeed;
-- one aggregated meta-learning row per dataset.
-
-The recommender is evaluated with complete dataset-family holdouts rather than random row splitting of the meta-table.
-
-## Upstream reproduction
-
-Keep `atschalz/dc_tabeval` in a separate Linux/WSL + Python 3.11.7 environment. Do **not** install its old pinned stack into this project's environment.
-
-Record a real run/failure with:
-
-```bash
-uv run python scripts/run_reproduction.py \
-  --repo /path/to/dc_tabeval \
-  --python /path/to/python3.11
-```
-
-## Documentation
-
-- [`NEXT_STEPS.md`](NEXT_STEPS.md) — exact order of work from here;
-- [`docs/experiment-protocol.md`](docs/experiment-protocol.md) — scientific protocol;
-- [`docs/decisions.md`](docs/decisions.md) — design decisions and rationale;
-- [`docs/reproducibility.md`](docs/reproducibility.md) — environment/evidence rules;
-- [`ARCHITECTURE.md`](ARCHITECTURE.md) — repository flow.
-
-## Important interpretation limit
-
-The implemented first-stage result is a recommendation between **HistGradientBoosting and MLP pipelines**. It is not yet evidence that one entire model family (“all GBDTs” or “all DNNs”) is preferable. Family-level claims require adding and validating multiple models per family later.
-
-Local OpenML caches and generated artifacts are intentionally not committed.
+Historical planning and audit documents remain under `docs/`. Their old task
+statuses describe their dated baseline; start with the completion report for
+the current implemented scope.

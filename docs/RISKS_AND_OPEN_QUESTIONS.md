@@ -1,5 +1,7 @@
 # CSCI447P033 — риски, решения и неизвестные требования
 
+> Historical planning catalogue. Current scope, measured outcomes and course constraints are recorded in [COMPLETION_REPORT.md](COMPLETION_REPORT.md) and [COURSE_REQUIREMENTS.md](COURSE_REQUIREMENTS.md). Proposed optional enhancements below are not completed-result claims.
+
 [Главный план](MASTER_PLAN.md) · [Аудит](PROJECT_AUDIT.md) · [Требования](REQUIREMENTS.md) · [Методология](EXPERIMENT_PLAN.md) · [Backlog](TASK_BACKLOG.md)
 
 Дата2026-10-30. Likelihood/impact qualitative L/M/H — экспертная оценка, не измеренная вероятность. Владелец E/R/V — предлагаемые роли из backlog. Пока нет официальной rubric, compute inventory и реальных benchmark scores, часть рисков может только уточняться. P0 findings из аудита входят в admission gates, не маскируются общим positive status.

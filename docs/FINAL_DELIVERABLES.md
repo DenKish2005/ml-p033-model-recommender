@@ -1,5 +1,7 @@
 # CSCI447P033 — конечные результаты, report, presentation и demo
 
+> Historical planning catalogue. Current scope, measured outcomes and course constraints are recorded in [COMPLETION_REPORT.md](COMPLETION_REPORT.md) and [COURSE_REQUIREMENTS.md](COURSE_REQUIREMENTS.md). Proposed optional enhancements below are not completed-result claims.
+
 [Главный план](MASTER_PLAN.md) · [Аудит](PROJECT_AUDIT.md) · [Методология](EXPERIMENT_PLAN.md) · [Требования](REQUIREMENTS.md) · [Backlog](TASK_BACKLOG.md) · [Приёмка](TEST_AND_ACCEPTANCE_PLAN.md)
 
 Это **спецификация будущей сдачи** на2026-10-30. Реальных experimental metrics, trained artifacts, figures или научных выводов ещё нет. Названия ниже — целевые; файлы не создаются пустыми заранее. Если university template/format отличается, сначала подтвердить rubric и recorded output naming decision. Главная reproducible source-of-truth — machine-readable artifacts+manifests, а не вручную переписанная таблица в слайдах.

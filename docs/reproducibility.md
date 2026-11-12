@@ -191,3 +191,8 @@ The full initial benchmark is fixed by `docs/experiment-protocol.md`:
 - all candidate/fold failures retained in JSON.
 
 Use `smoke` runs only for engineering validation. Build the scientific meta-dataset only from successful `full` JSON results.
+
+
+## Completed-study release workflow
+
+The current rebuild, notebook execution, report compilation and checked archive commands are in [release_workflow.md](release_workflow.md). They supersede earlier planned figure/clinical/submission commands. Exact raw-source hashes are in `results/manifests/raw_source_integrity.json`; full code snapshots referenced by experiment provenance are included in the submission ZIP. Current cross-platform CI configuration is retained, but this session's new local verification ran on macOS.

@@ -1,0 +1,13 @@
+{
+  "n_datasets": 21,
+  "n_families": 15,
+  "mean_regret": 0.01886621838254224,
+  "primary_difference": 0.005056588229230517,
+  "ci95": [
+    -0.008081930899985143,
+    0.017573319788725852
+  ],
+  "clinical_mean_regret": 0.018936229462545168,
+  "study_freeze_sha256": "4f59320be2110f1ff1032caf582310c0ca9f0c901c0ce2654a1dc0f422d8db00",
+  "reference_reproduction": "source audit only"
+}

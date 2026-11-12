@@ -1,5 +1,7 @@
 # CSCI447P033 — план исследований и экспериментов
 
+> Historical planning catalogue. Current scope, measured outcomes and course constraints are recorded in [COMPLETION_REPORT.md](COMPLETION_REPORT.md) and [COURSE_REQUIREMENTS.md](COURSE_REQUIREMENTS.md). Proposed optional enhancements below are not completed-result claims.
+
 [Главный план](MASTER_PLAN.md) · [Аудит](PROJECT_AUDIT.md) · [Требования](REQUIREMENTS.md) · [Backlog](TASK_BACKLOG.md) · [Приёмка](TEST_AND_ACCEPTANCE_PLAN.md)
 
 Это **план**, датированный 2026-10-30, без новых experimental results. Действующий protocol0.1 остаётся в [experiment-protocol.md](experiment-protocol.md). После P033-001 текущий статус D011–D020 записан в [decision ledger](decisions.md#d011d020--dispositions-p033-001-2026-10-30); accepted design не означает implemented/verified. Остальные proposals остаются PROPOSED до соответствующих checks/freeze; этот документ сам по себе не меняет Python/TOML. Tier B — рабочая цель, counts/effort/compute — плановые предположения до проверки ресурсов и источников.

@@ -1,5 +1,7 @@
 # CSCI447P033 — требования и traceability
 
+> Historical planning catalogue. Current scope, measured outcomes and course constraints are recorded in [COMPLETION_REPORT.md](COMPLETION_REPORT.md) and [COURSE_REQUIREMENTS.md](COURSE_REQUIREMENTS.md). Proposed optional enhancements below are not completed-result claims.
+
 [Главный план](MASTER_PLAN.md) · [Аудит](PROJECT_AUDIT.md) · [Эксперименты](EXPERIMENT_PLAN.md) · [Тесты](TEST_AND_ACCEPTANCE_PLAN.md) · [Backlog](TASK_BACKLOG.md)
 
 Дата baseline: 2026-10-30. Каталог: **40 FR + 22 NFR + 8 SR = 70 требований**. Это спецификация завершения проекта, а не утверждение, что всё уже реализовано. Текущее покрытие находится в аудите; verification здесь — проверка при будущей приёмке.
