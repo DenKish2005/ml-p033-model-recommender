@@ -12,65 +12,64 @@
 \AtBeginDocument{\long\def\@makecaption#1#2{\vskip6pt{\coursecaptionfont\fontsize{10}{12}\selectfont\noindent#1. #2\par}\vskip3pt}}
 \makeatother
 \providecommand{\refname}{References}
-\markboth{CSCI 447: Machine Learning Theory and Practice, Fall 2026}{Kshibekov and Auyeskhan: Dataset-Aware Model Recommendation}
+\markboth{CSCI 447: Machine Learning Theory and Practice Fall 2026}{Kshibekov and Auyeskhan: Models Picked from Dataset Facts}
 \begin{document}
-\title{A Data-Centric Perspective on Evaluating Machine Learning Models for Tabular Data: An Operational Recommender with Clinical Transfer}
+\title{How Models Are Compared on Data in Tables and Picked for New Data Including Clinical Data}
 \author{Daniyar Kshibekov and Yerassyl Auyeskhan
-\thanks{CSCI447P033, School of Computing and Artificial Intelligence, Nazarbayev University. Course instructor: Dr. Hari Mohan Rai. This is a course research project, not a medical deployment system.}}
+\thanks{At School of Computing and Artificial Intelligence at Nazarbayev University system for CSCI447P033 was built for course research. By Dr. Hari Mohan Rai course was taught.}}
 \maketitle
 \begin{abstract}
-Selecting a learning algorithm for a new tabular dataset usually requires fitting multiple competing pipelines. This project evaluates whether inexpensive dataset descriptors can predict the balanced-accuracy advantage of a multilayer perceptron over histogram gradient boosting. We implement a reproducible study of 21 nonclinical datasets grouped into 15 source families, followed by frozen-model transfer to three retrospective clinical tasks. Both base pipelines use identical partitions, fold-local preprocessing, twenty deterministic configurations, three inner folds, and three outer seeds. Identical predictor signatures and equivalent game boards remain together in every partition. A scaled ridge regressor predicts one performance gap per dataset and is evaluated by leaving complete source families out. Its mean selection regret is 0.0189, compared with 0.0138 for a fixed pipeline selected using only training datasets. The paired regret difference is 0.0051, with a conditional family-bootstrap 95 percent interval from -0.0081 to 0.0176. Clinical operational regret averages 0.0189. The study produces a portable inference artifact, auditable trial evidence, uncertainty and sensitivity analyses, and a reproducible notebook. Results concern these two pipelines and this limited corpus; they do not establish superiority of whole model families or suitability for clinical deployment.
+Before pipeline is picked for new data in tables several ways of preparing data and fitting models are usually tried. Tested for this choice were simple dataset facts. What was predicted was change in balanced accuracy when multilayer perceptron is used in place of histogram gradient boosting. In that score same weight is given to both classes. With both pipelines given same splits 21 nonclinical datasets drawn from 15 groups of related sources were used first. Tested later were three tasks with past clinical data. Tried in each pipeline with three inner folds and three outer seeds were twenty fixed settings and in each fold preparation was fit. Kept together were matching rows and matching game boards. After its inputs were put on same scale one gap per dataset was predicted by Ridge and left out were whole source families. Lost balanced accuracy against best pipeline is called loss. Of fixed baseline picked on training datasets alone average loss was found at 0.0138 and for Ridge at 0.0189. Found at 0.0051 was paired difference. By drawing whole source families again from saved predictions conditional 95 percent interval from -0.0081 to 0.0176 was estimated. Found with backup rule on clinical tasks was 0.0189 loss. Along with checks on how sure and stable results were model file that can be read elsewhere and trial records were given. With notebook shown results can be made again. For whole model families evidence would need to be collected apart because studied were only these two pipelines and this set of datasets. For clinical use needed would be separate evidence.
 \end{abstract}
-\begin{IEEEkeywords}meta-learning, tabular data, model selection, clinical transfer\end{IEEEkeywords}
+\begin{IEEEkeywords}meta learning, tabular data, model choice, clinical transfer\end{IEEEkeywords}
 \section{Introduction}
 
-Tabular prediction problems differ in scale, feature types, missingness and class balance. A model that works well on one problem may lose to a simpler alternative on another. An operational model selector should use information available before expensive model benchmarking and should be evaluated on datasets that did not participate in its training.
+In table size kinds of inputs share of data missing and number of rows in each class differences are found. Better on next problem simpler model may be found. Used when choice between pipelines is made should be only facts known before model testing so work can be saved. On left out data picker should be tested.
 
-Our starting point is the data-centric evaluation framework of Tschalzev et al.\ \cite{reference}. That work studies realistic tabular preprocessing and competition solutions. Our contribution is a separate model-selection experiment: map properties of a labelled development dataset to a recommendation between two explicitly specified pipelines. We do not claim that the OpenML experiment numerically reproduces the competition results of the reference paper.
+As starting point study by Tschalzev et al.\ \cite{reference} was used because studied there were data preparation and solutions from table data competitions. Using OpenML separate test was set up. Picked is one of two specified ways to prepare data and fit models based on facts from labelled data kept for development. Outside this test competition scores were left.
 
-The project addresses three questions. RQ1 asks whether a fixed ridge meta-model reduces selection regret relative to a fixed pipeline selected on training datasets. RQ2 asks which descriptor groups are associated with differences in pipeline performance and whether the recommendation changes under feature-group removal. RQ3 asks how a frozen recommender behaves on retrospective clinical datasets excluded from every general training and selection decision.
+Whether loss can be lower with fixed Ridge than with fixed baseline picked on training datasets is asked for RQ1. Which facts are linked to score gaps for RQ2? When one group of facts is left out of model it is also checked if different choices are made. Tested on past clinical data is fixed model for RQ3. Left out were those clinical datasets at every step where any general model inputs or settings were picked or fit. Out of general training they were kept too.
 
-The contribution is a complete evidence path from pinned data to nested benchmark labels, family-held-out predictions, portable inference, and clinical transfer. Negative findings are useful: a recommender that cannot beat a fixed baseline should not be presented as a general improvement. The distinction between an implemented system and a supported scientific claim is maintained throughout the report.
-\begin{table}[!ht]\centering\caption{Project execution timeline expressed as verified milestones rather than invented work dates.}
+To make labels for picker results from tests with splits inside splits were saved and fixed versions of data were used. For left out families predictions were saved. On clinical tasks model was tried with no changes made to it and for use on new inputs it was saved. Shown apart were system build and gains over fixed baseline.
+\begin{table}[!ht]\centering\caption{From tests of earlier code through data checks and model tests to finished submission files main project steps are shown. Shown is one step per row.}
 \resizebox{\columnwidth}{!}{\begin{tabular}{lr}
-\hline Stage & Recorded milestone \\ \hline
+\hline Stage & Step saved \\ \hline
 Baseline & 249 existing offline tests \\
-Data admission & 24 public sources audited \\
+Data checks & 24 public sources checked \\
 Benchmarking & 21 general tasks; 366 fits each \\
-Meta evaluation & 15 held-out families \\
+Picker tests & 15 left out families \\
 Transfer & 3 independent registered clinical tasks \\
-Delivery & Notebook, report, slides and manifests \\
+Delivery & Notebook report slides and manifests \\
 \hline\end{tabular}}\end{table}
 
 
-\section{Background and Related Work}
+\section{Background and Earlier Work}
 
-The reference framework emphasizes that feature engineering and preprocessing affect comparisons on tabular data \cite{reference}. Its repository supports competition-specific data adapters, stronger boosted-tree and neural architectures, and Kaggle-based evaluation. Its official setup uses a separate Linux and Python 3.11.7 environment. Our lightweight scikit-learn study is intentionally narrower and uses public binary classification tasks for which all research labels can be computed locally.
+Compared by Tschalzev et al.\ \cite{reference} were models for table data with attention to how inputs were made and prepared for tests. Supported are tools for competition data and Kaggle tests. In separate Linux setup Python 3.11.7 is used and in their code stronger tree and neural models are given. Used here was small scikit-learn setup. So all labels needed for tests could be found locally public tasks with two possible classes were used in this study. As labels no competition scores were used.
 
-Gradient boosting combines sequential weak learners to model residual structure. Histogram gradient boosting discretizes continuous features into bins and learns tree ensembles. A multilayer perceptron composes affine transformations and nonlinear activations. In this study, the MLP is a dense ReLU network trained with Adam; it is a neural baseline, not a substitute for all modern tabular deep-learning architectures. Both implementations come from scikit-learn \cite{sklearn}.
+To fix errors left by earlier models in same series small models are fit in order in gradient boosting. Into bins number inputs are put for histogram boosting. Before trees are fit bins are made and in MLP weighted inputs are added and shifted before values are changed again. Fixed rate is not required in those changes. In dense ReLU network fit here with Adam each unit in dense layer is linked to every unit in next layer. Set to zero by ReLU are negative values. Taken from same scikit-learn package \cite{sklearn} were both base models and this network was used as one neural model for comparison. On same tasks both models were used.
 
-Dataset-level meta-learning changes the unit of observation. Individual patients, emails or software modules supply base-model examples. Entire datasets supply examples for the recommender. Splitting the meta-table by individual benchmark seeds would falsely multiply the sample size. We instead aggregate three paired outer results into a single row and hold out complete source families.
+By base model one patient, email or software module can be used as one row while by picker whole dataset is used. For picker counted once is each dataset. If each seed were counted as separate example in second kind of training sample size would be made to look larger. For testing whole source families are left out. For each dataset three paired outer results are put together into one row before examples are passed to picker. By source family rows are kept together.
 
-OpenML provides dataset descriptions, version identifiers, feature metadata and downloadable files \cite{openml}. Public availability is not treated as an independent redistribution license. The source snapshots retain original attribution and the recorded license string. Raw source files are cached locally and omitted from the submission archive; acquisition links and source identities accompany the results.
+For each source used here dataset notes version IDs input facts and data files are given by OpenML \cite{openml}. To share files no right is given by public access. In saved copies of source records original credit and license words are kept with links and IDs given with results. Outside submission archive raw files are saved locally.
 
-Published leaderboard results obtained on different preprocessing, outcomes or partitions cannot serve as a fair numerical comparison with this study. We therefore compare methods under our own shared protocol and use the reference work as methodological context. A stronger future study would include additional estimators per family, multiple preprocessing regimes, and untouched datasets reserved for redesign validation.
+Under same rules two pipelines are compared because published rankings might be based on other data preparation labels or splits. By these changes direct comparison is made unreliable. Under shared rules more ways to prepare data and more models in each family could be tested in later work. Guided by earlier work was way used here. So changes can be checked on data kept for that test untouched datasets could be set aside before changes are made. Only for checking changes would those datasets be used.
 
+\section{Study Plan and Test Steps}
 
-\section{Methodology and Project Approach}
+Before full results were known main test plan was written and with time and short check code called hash it was saved. Used were public tasks with two classes. After known inputs were left out up to 6000 rows and 100 input columns were kept in each dataset. Adult is still listed in early test registry. Before results were seen Adult was left out of expanded study because more time and computing power were needed. Before general tests were run choice was made. Counted as one source family were three MONK tasks and counted as another were five NASA software tasks. For testing picker available were fewer separate groups.
 
-The primary protocol was recorded before full benchmark outcomes in a timestamped, hashed study manifest. The general corpus contains binary public tasks with at most 6000 observations and 100 retained predictors. Adult remains in the historical pilot registry but was excluded from this expanded study before outcomes because of its computation cost. The three MONK tasks share a family, and the five NASA software tasks share a family. These conservative family assignments reduce the number of independent meta-evaluation groups.
+Because outcome could be read from six extra steel fault labels those labels were left out before fitting of models. From climate data study and run IDs were left out. Because no physical inputs were described by those two kinds of IDs they were left out of climate simulation data. For labels or scores no rows were left out.
 
-Two source-specific predictor corrections were made before fitting. In the steel-plates task, six alternate fault labels were removed because they expose outcome information. In the climate simulation task, the study and run identifiers were removed because they are not physical input parameters. No data rows are silently deleted based on their labels or observed model performance.
+As version 0.1 original plan for splitting rows to keep class shares close was kept while for completed study grouped-full was used. Grouped together were rows with same inputs. Boards that could be matched by turning them or seeing them in mirror were kept together in tic tac toe. Used were outer seeds 42, 137 and 2026. Put into four parts were groups mixed up with those numbers and class shares were kept close in each part. Left out was first test part. With both pipelines given exactly same splits about 75 percent was used to fit and 25 percent to test. Inside outer training data more splits were made. So settings could be picked before testing three group folds with close class shares were used inside that training part. Out of this step outer test rows were left.
 
-The original row-stratified protocol remains available as historical version 0.1. The completed study uses the separately named grouped-full protocol. Identical predictor signatures remain in the same group; tic-tac-toe boards are additionally grouped under all rotations and reflections. For each seed in 42, 137 and 2026, shuffled stratified four-fold group splitting supplies the first held-out fold, approximating a 75/25 partition. Three-fold stratified group splitting tunes candidates inside that outer training set. Both pipelines receive precisely the same partitions.
+On input patterns left out of training were models tested including sets of matching boards from tic tac toe. For unlike data how well models work was not settled. Left out of released tables may still be IDs for patients households speakers sessions when data were collected or hospitals. Here those links cannot always be checked.
 
-The grouped design changes the estimand: predictions are assessed on unseen predictor-signature groups, with board symmetries excluded from cross-partition overlap. It does not create unavailable patient, household, speaker, acquisition-session or hospital identifiers. Generalization beyond the released source distributions therefore remains limited.
+With middle value from training fold missing numbers were filled and to show which cells were empty marks were added. With fixed label missing categories were replaced. Per known category one column was made and with all columns saved zeros were used in each for unknown category. Put on same scale were only MLP number inputs. Against limit of 512 MiB size of each float64 array was checked before any memory was set aside. By whole process more memory may be used.
 
-Numeric predictors use training-fold medians plus missingness indicators. Categorical predictors use a constant missing token and dense one-hot encoding with unknown categories ignored. Only the MLP receives numeric standardization. Each transformed float64 matrix is checked against a 512 MiB limit before allocation. This is a bound on an individual matrix rather than a guarantee about total process memory.
+Tested in repeatable way were twenty different sets of settings including one fixed baseline for each pipeline and outer seed. For both models early stopping was turned off. Learning step size number of tree ends rule to keep model simple and smallest end group were changed for GBDT. Changed for MLP were sizes of middle layers. Also changed for MLP were both strength of rule to keep model simple and starting step size for learning. For 200 boosting steps GBDT was fit. For up to 500 steps MLP was fit and for both models same number of settings was tested. Used could still be different amounts of time.
 
-For each pipeline and outer seed, twenty unique deterministic candidates include a fixed baseline. The GBDT grid varies learning rate, leaf count, regularization and minimum leaf size. The MLP grid varies hidden-layer sizes, regularization and initial learning rate. Early stopping is disabled; GBDT uses 200 boosting iterations and MLP uses at most 500 iterations. Equal candidate counts do not imply equal computation time.
-
-The inner mean balanced accuracy selects each pipeline's candidate, with exact ties resolved by candidate order. All configured folds and final refits must succeed. Finite convergence-warning outcomes are retained with warnings logged; failed trials are never replaced by favorable retries. A complete dataset requires 360 inner fits and six outer refits.
+For each pipeline picked was setting with best average balanced accuracy across inner folds and by setting order ties were broken. Required to succeed were all planned folds and final fits. Even when warning was given about fit not settling kept were results with scores that could be used as numbers. For later review those warnings were saved. In inner folds were done 360 fits per complete dataset and on outer training splits six more were done. By better retries failed trials could not be replaced.
 
 \begin{equation}
  BA=\tfrac12\left(\frac{TP}{TP+FN}+\frac{TN}{TN+FP}\right).
@@ -78,50 +77,50 @@ The inner mean balanced accuracy selects each pipeline's candidate, with exact t
 \begin{equation}
  g_i=\frac{1}{3}\sum_{s=1}^{3}\left(BA^{MLP}_{is}-BA^{GBDT}_{is}\right).
 \end{equation}
-Here $g_i$ is the meta-target for dataset $i$ and $s$ indexes paired outer seeds. Balanced accuracy is the primary base metric; ROC-AUC, accuracy, precision, recall, F1 and computation time supply diagnostics.
+Predicted by picker is gap $g_i$ for dataset $i$ and marked by $s$ is outer seed for both pipelines. Used as main score is balanced accuracy. For each of two models ROC-AUC accuracy precision recall F1 and time used are also saved along with other test results. For accuracy all correct guesses are counted. When scores are used to order rows ROC-AUC is used to find how well classes are ranked across score cutoffs. By all positive guesses right positives are divided for precision. So missed positive cases are counted against recall right positive guesses are divided by all actual positives for that score. F1 is found from those two scores.
 
 
-\section{Implementation and System Design}
+\section{How System Is Built}
 
-The Python package separates loading, audits, preprocessing, partition construction, model candidates, benchmark execution, result admission, meta-learning, transfer and reporting. Command-line operations expose data listing, fetching, auditing, benchmarking, characterization and recommendation. The project uses a locked Python 3.14.7 environment; upstream dependencies are not installed into this environment.
+To load data check sources make splits and prepare inputs before fitting separate parts of Python package are used. To define model settings other parts are used. In parts also used to fit picker and run tests on clinical tasks tests are run and saved results are checked. By another part reports are written. With same command line tool listed downloaded and checked can be data and tested can be models as needed. Requested there can be dataset facts and choices. On Python 3.14.7 project was kept and in separate setup were kept packages needed by earlier work. Outside this environment those packages were left.
 
-Result files retain every configured trial, fold score, selected candidate, warning, refit outcome, transformed-matrix size and split fingerprint. Provenance records source pins, source-code fingerprints, the Git revision and dirty state, package versions, and hashes of the loaded features and labels. A local source snapshot archive makes uncommitted implementation states recoverable.
+With sizes of prepared data and check code for split are saved fold scores warnings picked setting and result of fitting again. For each trial those items are saved. Exact versions of data and packages are saved along with check codes for source code and loaded inputs and labels. Saved are Git version and local changes. So code used in run can still be recovered when changes were left out of Git local copy of code is saved. For its run that copy is saved.
 
-Batch execution writes atomic result files and an incremental completion ledger. Existing evidence is preserved. Resume validates the saved protocol and source specification instead of choosing a result by score or modification time. Research admission checks the canonical candidate set, success flags, score bounds, arithmetic, preprocessing sizes, paired partitions and unique source identities. Recorded evidence validation does not independently refit an estimator or prove the truth of external source metadata.
+So partly saved file is avoided one whole result is written at once by batch jobs while finished jobs are saved in list. When work starts again earlier records are kept. Without using best score or latest date file is picked and saved test plan and source facts are checked. Expected settings and flags for finished runs are checked. Use of same splits by both models and sizes of prepared inputs are checked along with score limits and sums. Checked for repeats are source IDs. On saved results from runs these checks are made and apart would original source facts have to be checked. During these checks no models are fit again.
 
-The predictor schema explicitly allows ten raw training descriptors: sample count, feature count, class count, samples per feature, categorical fraction, missing-cell fraction, fraction of rows with missing data, constant-feature fraction, minority-class fraction, and imbalance ratio. Other numeric columns cannot silently become predictors. Clinical and development-only rows are rejected by every general training and evaluation entry point.
+For picker rows columns and classes are counted from raw training data and rows per input column are found. Allowed in all are ten inputs. Share of columns with no change is also found along with share of category columns and share of blank cells and rows with blanks. Found are class shares and size ratios. Under input rules other number columns are blocked and share of smallest class and ratio of largest class to smallest are used. From general tests clinical and development only rows are blocked. From every general step where picker is fit or its choices are tested those rows are also left out. Run later are separate tests with clinical data.
 
-For recommendation, descriptor extraction repeats the same three grouped outer-training samples without fitting either base pipeline. Development labels are required for stratification and class-balance descriptors. The service is not a label-free recommender. A regression prediction above 0.01 selects MLP; other predictions select GBDT. The threshold is a practical near-tie rule and is not a statistical equivalence test.
+Without either pipeline being fit dataset facts are found for each choice and used are same three samples from outer training splits. To keep class shares close labels are used. To measure class balance development labels are also used and when gap above 0.01 is predicted MLP is picked. GBDT is picked at 0.01 or below. When scores are close cutoff is used and no test is made of whether ways are equal. Only to make choice is it used.
 
-The exported model consists of inert numeric JSON rather than a Python pickle. It contains the feature schema, sampling contract, coefficients or tree arrays, training identities, descriptor ranges and an integrity hash. An input outside fitted descriptor ranges receives the best fixed pipeline selected on general training data, with the triggering descriptors and fallback reason recorded. Raw Ridge and operational fallback results are reported separately.
-\begin{table}[!ht]\centering\caption{Technology stack and the role of each component.}
+For predictions elsewhere model is saved as JSON with numbers so it can be read without loading Python pickle. Saved there are rules for inputs and samples. Along with ranges and hash used to check file weights or tree numbers and training data IDs are also saved. For backup rule saved ranges are used. Fixed baseline with best scores from general training data is picked if facts about new data fall outside those ranges. Saved are reason and facts behind backup choice. Apart from results with backup rule results for Ridge alone are shown so both ways of picking can be checked. Picked pipeline can be changed by backup rule.
+\begin{table}[!ht]\centering\caption{From loading data and fitting models through checks and figures tools used in study are shown by job. Shown too are tools used for final files.}
 \resizebox{\columnwidth}{!}{\begin{tabular}{lr}
 \hline Layer & Implementation \\ \hline
 Language & Python 3.14.7 \\
-Data & NumPy, pandas, pinned OpenML \\
-Models & scikit-learn HistGBDT, MLP, Ridge \\
-Validation & pytest, Ruff, strict runtime checks \\
-Figures & Matplotlib, 300 DPI and vector PDF \\
-Deliverables & Jupyter, provided IEEE class, PPTX template \\
+Data & NumPy pandas pinned OpenML \\
+Models & scikit-learn HistGBDT MLP Ridge \\
+Validation & pytest Ruff strict runtime checks \\
+Figures & Matplotlib 300 DPI and vector PDF \\
+Deliverables & Jupyter provided IEEE class PPTX template \\
 \hline\end{tabular}}\end{table}
 
 \begin{figure}[!ht]\centering
 \fbox{\begin{minipage}{0.91\columnwidth}\centering
-Pinned public sources $\rightarrow$ audits and registered groups\\[3pt]
-$\downarrow$\\Paired outer partitions $\rightarrow$ inner tuning and refit\\[3pt]
-$\downarrow$\\Validated full evidence $\rightarrow$ one row per dataset\\[3pt]
-$\downarrow$\\Family-held-out Ridge $\rightarrow$ frozen JSON model\\[3pt]
-$\downarrow$\\New labelled dataset $\rightarrow$ descriptors $\rightarrow$ recommendation\\[3pt]
-$\downarrow$\\Independent clinical evaluation and saved-result reporting
+Fixed public sources $\rightarrow$ sources checked and groups set\\[3pt]
+$\downarrow$\\Same outer splits $\rightarrow$ settings picked inside and models fit again\\[3pt]
+$\downarrow$\\Saved results checked $\rightarrow$ one row made per dataset\\[3pt]
+$\downarrow$\\Ridge tested on left out families $\rightarrow$ JSON model kept fixed\\[3pt]
+$\downarrow$\\New data with labels $\rightarrow$ dataset facts found $\rightarrow$ choice made\\[3pt]
+$\downarrow$\\Clinical tests run apart and saved results shown
 \end{minipage}}
-\caption{Implemented architecture. Clinical outcomes have no path back into general training or model selection.}
+\caption{Kept fixed for use on clinical tasks is model fit only with general data before clinical tests are run. Apart from training clinical tests are run.}
 \end{figure}
 
 
-\section{Evaluation and Results}
-The admitted general corpus contains 21 datasets in 15 source families. Repeated outer partitions are aggregated before meta-learning and are never counted as independent datasets. The complete results table lists observed scores; sample counts refer to mean outer-training rows, not the complete source size.
+\section{How Models Were Tested and What Was Found}
+Averaged before picker was fit were scores from repeated outer splits and accepted were general tests for 21 datasets from 15 source families. For each dataset one row was made. As average number of training rows in each outer split are given sample counts in results table for general datasets. In appendix sizes of original tables are shown.
 
-\begin{table}[!ht]\centering\caption{Complete general benchmark results. BA is averaged across three paired grouped outer holdouts.}
+\begin{table}[!ht]\centering\caption{Over same three outer test splits with related rows kept together BA is averaged for each general dataset. Shown are results for both pipelines.}
 \resizebox{\columnwidth}{!}{\begin{tabular}{lrrrr}
 \hline Dataset & Train n & p & GBDT BA & MLP BA \\ \hline
 banknote & 1029.0 & 4 & 0.996 & 1.000 \\
@@ -147,148 +146,148 @@ tic tac toe & 717.0 & 9 & 0.989 & 0.971 \\
 wilt & 3629.0 & 5 & 0.906 & 0.940 \\
 \hline\end{tabular}}\end{table}
 \begin{figure*}[!ht]\centering\includegraphics[width=\textwidth]{figures/benchmark_scores.pdf}
-\caption{Actual paired benchmark scores for all general datasets, sorted by the observed performance gap.}\end{figure*}
+\caption{Ordered by size of gap seen between scores are results shown for both pipelines on each general dataset. Taken from same splits is each pair.}\end{figure*}
 
-At the meta level, leave-one-family-out evaluation fits the primary scaled Ridge model using only other source families. Scaling and estimator fitting occur within the meta-training fold. Dummy mean, a shallow decision tree and a random forest are secondary comparisons. The primary model was not replaced after observing their results.
+Only other families were used to fit main Ridge model for each source family left out for testing. Found on those families were scaling and weights. For comparison model that predicts training average small tree of yes or no checks and random forest made from many trees were also tested. As main model Ridge was kept. Only for comparison were results from those other models used after main model had already been set for study. Out of fitting were left test families.
 
 \begin{equation}
  R_i(m)=\max\{BA_i^{GBDT},BA_i^{MLP}\}-BA_i^{m}.
 \end{equation}
-The primary comparison is the mean paired difference between Ridge regret and the regret of a fixed pipeline chosen by mean balanced accuracy on meta-training datasets only. Always-GBDT, always-MLP and the retrospective two-pipeline oracle provide additional reference points. The oracle's regret is zero by construction and is not an operational method.
-\begin{table}[!ht]\centering\caption{Source-family-held-out meta-model results; Ridge is primary and other regressors are secondary.}
+By higher average balanced accuracy on picker training datasets fixed baseline is picked for each fold and with Ridge its loss is compared. Shown is average paired difference in loss. On left out datasets shown also are results for GBDT picked every time and for MLP picked every time. Better pipeline is picked after both scores are seen. Because best score is picked only after both test scores are seen zero loss is given by that last rule. Only for comparison is that choice used.
+\begin{table}[!ht]\centering\caption{For tests where whole source families were left out of training and later scored picker results are shown. Used as main model was Ridge.}
 \resizebox{\columnwidth}{!}{\begin{tabular}{lrrr}
-\hline Recommender & Mean regret & Gap MAE & Gap RMSE \\ \hline
+\hline Picker & Average loss & Gap MAE & Gap RMSE \\ \hline
 ridge & 0.0189 & 0.0428 & 0.0532 \\
 dummy\_mean & 0.0195 & 0.0355 & 0.0475 \\
 decision\_tree & 0.0215 & 0.0406 & 0.0565 \\
 random\_forest & 0.0251 & 0.0376 & 0.0516 \\
 \hline\end{tabular}}\end{table}
-Primary Ridge mean regret is 0.0189; always-GBDT regret is 0.0195; always-MLP regret is 0.0138. The training-selected fixed baseline has regret 0.0138. Operational range-based fallback has mean regret 0.0164; it is a separate secondary deployment rule.
+When GBDT was picked every time average loss was found at 0.0195 and for Ridge was found at 0.0189. Found at 0.0138 was loss for always picking MLP. Added as point of comparison for Ridge was 0.0138 also found for fixed baseline picked on training datasets. Found with backup rule was loss of 0.0164. From ranges found in training data is built backup rule and for choices made in practice it is used. On its own its loss is shown.
 \begin{figure*}[!ht]\centering\includegraphics[width=\textwidth]{figures/recommender_regret.pdf}
-\caption{Selection regret with equal dataset weights. A lower bar represents less balanced accuracy lost relative to the observed best pipeline.}\end{figure*}
+\caption{Lower loss against best pipeline seen on each test dataset is shown by shorter bars in figure. Same weight is given to each dataset.}\end{figure*}
 \begin{figure*}[!ht]\centering\includegraphics[width=\textwidth]{figures/gap_predictions.pdf}
-\caption{Primary held-out gap predictions. The diagonal denotes exact prediction and the horizontal reference is the 0.01 selection margin.}\end{figure*}
-The observed primary paired difference is 0.0051. A 2000-sample paired family-cluster bootstrap with seed 42 yields a percentile interval [-0.0081, 0.0176]. Complete families are resampled, preserving both methods' losses. This interval is conditional on fixed out-of-fold predictions and does not include full training or dataset-selection uncertainty.
+\caption{With exact matches marked by diagonal line gaps predicted for datasets left out of training are shown. Marked by flat line is cutoff of 0.01.}\end{figure*}
+With seed 42 whole source families were drawn again 2000 times and kept paired were losses for both ways. Found at 0.0051 was paired difference. While predictions for left out data were treated as fixed lower and upper ends [-0.0081, 0.0176] were picked from ordered results. Left out are some doubts about results. Left out of that range are changes that might be seen with different training or different choice of datasets. For it only saved predictions were used.
 \begin{figure*}[!ht]\centering\includegraphics[width=\textwidth]{figures/uncertainty.pdf}
-\caption{Conditional family-bootstrap interval for the primary paired regret difference. Negative values favor Ridge; positive values favor the training-selected fixed baseline.}\end{figure*}
+\caption{By drawing whole families again from fixed results bounds for paired loss difference were found and loss is lower with baseline at positive values. Lower with Ridge is loss at negative values.}\end{figure*}
 
-\subsection{Supplementary course classification evaluation}
-To meet the course's request for five-fold or ten-fold cross-validation in addition to a holdout evaluation, we ran a separate five-fold grouped evaluation on credit-g. Both estimators use their prespecified default candidate rather than a candidate selected using test results. These ten additional fits are supplementary and do not supply the meta-learning target or replace the registered three-fold inner tuning protocol.
-\begin{table}[!ht]\centering\caption{Actual supplementary five-fold classification means on credit-g.}
+\subsection{Extra Course Test for Class Predictions}
+Asked for in this course is holdout testing along with five fold or ten fold testing where separate parts are tested in turn. On credit-g five fold test was run. Run with settings picked in advance were both models without looking at outer test scores and together were kept groups. For course check these ten fits were used. From saved plan with three inner folds labels for picker were still taken when models were tested for study. Apart from that plan course test was kept.
+\begin{table}[!ht]\centering\caption{After groups were kept together in each split average class scores were found in extra five fold test on credit-g. On those splits both models were tested.}
 \resizebox{\columnwidth}{!}{\begin{tabular}{lrrrrr}
 \hline Model & Acc. & Prec. & Recall & F1 & AUC \\ \hline
 GBDT & 0.765 & 0.634 & 0.517 & 0.568 & 0.786 \\
 DNN & 0.722 & 0.542 & 0.497 & 0.515 & 0.726 \\
 \hline\end{tabular}}\end{table}
 \begin{figure*}[!ht]\centering\includegraphics[width=\textwidth]{figures/classification_diagnostics.pdf}
-\caption{Credit-g outer seed 42: ROC curves, the selected MLP's actual training objective, and the HistGBDT confusion matrix. These plots do not describe the full clinical corpus.}\end{figure*}
+\caption{Shown for credit-g outer seed 42 are ROC curves and training score that MLP was fit to improve. For HistGBDT right and wrong class guesses are shown.}\end{figure*}
 
 
-\section{Clinical Transfer}
+\section{Tests on Past Clinical Data}
 
-The frozen general model is applied to diabetes, Haberman survival and Statlog heart tasks. These tasks were registered before general outcomes and are excluded from meta-model selection, feature selection, scaling, threshold decisions and training. Each clinical recommendation is written to disk before the corresponding benchmark scores are generated, and the model checksum must remain unchanged throughout transfer evaluation.
+Before general results were known all three tasks were listed and fixed general model was used on diabetes, Haberman survival and Statlog heart. Before scores were made each choice was saved. When picker model, inputs and cutoff were picked and when scaling and model fit were done those tasks were left out. Throughout kept was same model file check code.
 
-The diabetes task predicts the released tested-positive label from historical measurements. Its zero-coded physiological fields are retained as supplied, so undocumented missing-value conventions can affect both pipelines. The Haberman task predicts the released five-year survival category from age, operation year and positive axillary-node count; it is a retrospective prognosis task after those measurements are available. The heart task distinguishes the supplied present/absent diagnosis using released attributes. It is not an evaluation of prospective risk prediction at an earlier clinical time.
+As outcome for diabetes old tested positive label was used and kept as given were body measurements coded as zero. For missing numbers some zeros may be used. If missing numbers were meant by those zeros both pipelines could be affected when notes about them were absent. Using available past inputs Haberman survival is predicted. To predict five year survival group used were age operation year and count of lymph nodes under arm where cancer was found. Diagnosis was predicted for Statlog heart rather than risk. From inputs in released table given label for whether condition was present was predicted in Statlog heart. Not tested was risk at earlier clinical visit.
 
-No patient identifiers or genuine encounter timestamps are provided by these released tables. Identical feature signatures remain together, but that safeguard does not certify patient, hospital or temporal independence. The three cohorts do not justify precise population-level clinical uncertainty estimates. We report each outcome and descriptive mean regret without presenting a three-dataset bootstrap as reliable clinical coverage.
-\begin{table}[!ht]\centering\caption{Frozen general-model clinical transfer. Operational choices include the recorded range-based fallback.}
+Whether patients hospitals or dates were kept apart could not be checked because patient IDs and real visit times were not given. Kept together were rows with same inputs. Even when matches between rows are blocked precise estimate for wider population cannot be made from only three patient groups. Shown are each task and average loss.
+\begin{table}[!ht]\centering\caption{With saved backup rule based on ranges clinical choices were made and with fixed general model tests were run. Shown with those choices are test scores.}
 \resizebox{\columnwidth}{!}{\begin{tabular}{lrrrr}
-\hline Clinical task & GBDT BA & MLP BA & Choice & Regret \\ \hline
+\hline Clinical task & GBDT BA & MLP BA & Choice & Loss \\ \hline
 diabetes & 0.705 & 0.702 & GBDT & 0.0000 \\
 haberman & 0.576 & 0.554 & DNN & 0.0214 \\
 heart-statlog & 0.827 & 0.863 & GBDT & 0.0354 \\
 \hline\end{tabular}}\end{table}
 \begin{figure*}[!ht]\centering\includegraphics[width=\textwidth]{figures/clinical_transfer.pdf}
-\caption{Descriptive regret on three retrospective clinical holdouts. No clinical outcomes were used to retrain or recalibrate the recommender.}\end{figure*}
-The mean operational clinical regret is 0.0189; raw-model regret is 0.0118. These are measured results for the registered tasks, not evidence for clinical treatment, diagnostic deployment or unseen hospital performance.
+\caption{With picker kept fixed loss was found across three tasks drawn from past clinical data where choices were saved. On its own each task is shown.}\end{figure*}
+With model alone average clinical loss was found at 0.0118 and with backup rule at 0.0189. On past tasks shown here scores were found. From these past records alone use for treatment diagnosis in practice or work at new hospital is not supported. Limited to these clinical tests are claims.
 
 
 \section{Discussion}
 
-Model selection is only useful when its losses compare favorably with a strong fixed choice. A high fraction of correctly predicted winners can conceal poor decisions on datasets with large performance gaps, while a low fraction can reflect harmless near-ties. Selection regret therefore remains the primary outcome. Gap MAE and RMSE describe calibration of the continuous target, and winner accuracy is secondary.
+Where scores are far apart high loss can be found if wrong choices are made even when winner is picked often. When scores are close low is loss. Used as main result is loss for this reason and by MAE and RMSE errors in gap guesses are also found. Saved too is how often winner was picked. Without signs are sizes of errors averaged for MAE and more weight is given to large errors in RMSE. Root of averaged squared errors is taken for RMSE.
 
-The current feature representation is intentionally compact and inexpensive. Some predictors are redundant: class count is constant under binary classification; minority fraction and imbalance ratio encode related information; sample count and samples per feature are also linked. Ridge regularization limits coefficient magnitude but does not make coefficients causal explanations. Their signs reflect conditional associations in this small corpus.
+Cheaply can dataset facts be found and sometimes similar facts are covered because different views of same counts are given by inputs. Counted in each task are two classes. By share of smallest class and ratio of class sizes or by row count and rows per input similar facts are given. By Ridge large model weights are limited. As links in this small set of datasets signs of weights are read after other inputs are taken into account. From those links no causes are estimated.
 
-Feature-group ablations remove size descriptors, missingness descriptors or class-balance descriptors and rerun the same family-held-out procedure. They are secondary analyses rather than a search for a replacement primary feature set. The margin sweep considers 0, 0.005, 0.01 and 0.02 without changing the registered primary margin of 0.01. Worst-regret datasets are retained rather than removed from the analysis.
+After one group of facts about size missing values or class balance was left out testing with whole families left out was repeated. Tested were cutoffs of 0, 0.005, 0.01 and 0.02. For main test kept were main input set and saved cutoff of 0.01 and these tests were used as extra checks. Kept were datasets with most loss.
 \begin{figure*}[!ht]\centering\includegraphics[width=\textwidth]{figures/feature_coefficients.pdf}
-\caption{Standardized primary Ridge coefficients from the final general-only fit. Correlated predictors and the small corpus limit interpretation.}\end{figure*}
+\caption{After inputs were put on same scale for model fitting Ridge weights were found in final fit on general data. Some inputs are linked and few datasets were used.}\end{figure*}
 \begin{figure*}[!ht]\centering\includegraphics[width=\textwidth]{figures/sensitivity.pdf}
-\caption{Prespecified secondary feature-group ablations and decision-margin sensitivity, computed from saved evidence.}\end{figure*}
+\caption{Using saved results were run checks set up in advance for groups of dataset facts and cutoffs. Against same setup each change was checked.}\end{figure*}
 \begin{figure*}[!ht]\centering\includegraphics[width=\textwidth]{figures/error_analysis.pdf}
-\caption{All dataset-level primary errors. Displaying every admitted dataset avoids presenting only favorable case studies.}\end{figure*}
+\caption{For each accepted general dataset main prediction errors from tests where whole source families were left out are shown. Left out is no accepted general dataset.}\end{figure*}
 
-The descriptor-range fallback is deliberately conservative. In a small meta-training set, it can trigger for datasets that remain scientifically reasonable but lie outside observed marginal ranges. It is not a calibrated multivariate out-of-distribution detector. Reporting the raw regressor and the operational fallback separately makes that tradeoff visible instead of attributing fixed-baseline behavior to successful meta-learning.
+Using values from picker training range of each dataset fact is checked on its own by backup rule. For that training few datasets were used. Even in reasonable new datasets values outside those ranges can be found and no tested rule is used to check all inputs together. Fixed baseline is used for some choices. Apart from results with backup rule results from model alone are shown so score from each rule can be seen. For comparison both results are shown.
 
-Family grouping protects known source relationships but cannot recover hidden data lineage. NASA software tasks may share collection conventions and MONK problems share a synthetic construction. Holding those tasks together is preferable to random meta-row splits, although even conservative groups do not produce an unbiased sample from all future datasets.
-
-
-\section{Limitations and Threats to Validity}
-
-Internal validity depends on source roles and observation structure. We explicitly removed alternate steel-fault labels and climate identifiers, but unknown provenance, unavailable subject keys, and historical preprocessing can still affect performance. Duplicate-signature and board-symmetry grouping prevent specific leakage paths; they do not establish a universal absence of leakage.
-
-Construct validity is limited by comparing two concrete preprocessing and estimator pipelines. The neural baseline is not FT-Transformer, TabPFN, RealMLP or a general deep-learning family. The GBDT baseline is not a portfolio of CatBoost, LightGBM and XGBoost. Recommendations inherit the implemented dense one-hot preprocessing and fixed resource limits. Another encoding or computation budget could change the performance gaps.
-
-Statistical validity is limited by the number and diversity of source families. The bootstrap conditions on the recorded out-of-fold predictions and cannot include every uncertainty induced by corpus construction, repeated training or future distribution shifts. Three paired outer seeds are overlapping holdouts rather than three new datasets. A confidence interval crossing zero does not establish equivalence, and an interval excluding zero in this selected corpus does not prove universal superiority.
-
-External validity is particularly restricted for the clinical transfer tasks. The released retrospective tables do not support a hospital-to-hospital or forward-in-time deployment evaluation. The class labels and available features define narrow benchmark endpoints. Operational fallback can dominate recommendations when clinical descriptors lie outside the general training ranges. Such behavior should be disclosed rather than described as evidence that the model has learned clinical expertise.
-
-Numerical reproduction of the reference competition study was not performed. A pinned upstream source audit found that the default example enables remote Kaggle submission and uses a different platform, data access and model stack. The audit records those paths and does not execute them. The OpenML study is an independently reproducible extension with a different metric space, not a replacement for the paper's competition evaluation.
-
-The supplied course sample presentation contains illustrative values. None of those values are used as project results. All tables and plots in this submission derive from saved measured artifacts. Student review of the text, figures and authorship requirements remains necessary; automated tooling does not certify institutional plagiarism or AI-content thresholds.
+When families are left out known related datasets are kept together and for NASA tasks similar ways of collecting data may have been used. For MONK tasks same made up setup was used. Used in grouping are known links because on opposite sides these related tasks could be put with random split of picker rows. Covered is only small set of future problems.
 
 
-\section{Conclusion and Future Work}
-This project delivers an operational dataset-aware recommender and a measured study of 21 general datasets and three clinical holdouts. RQ1 is answered by the observed paired regret difference of 0.0051 with conditional 95 percent interval [-0.0081, 0.0176]. The interval does not support a clear advantage over the training-selected fixed baseline. RQ2 is addressed through explicit descriptors, coefficient inspection, error tables and feature-group ablations; these analyses describe associations without causal claims. RQ3 is addressed through frozen general-model clinical predictions with mean operational regret 0.0189, subject to the retrospective endpoint and cohort limitations stated above.
+\section{Limits and What Could Affect Results}
 
-Future work should expand the number of genuinely independent source families, reserve untouched validation datasets before redesign, add stronger model portfolios under a new protocol, evaluate richer descriptor schemas without outcome leakage, and use clinical data with verified patient and time keys. A label-free variant would require replacing target-dependent descriptors and separately evaluating that new input contract.
+By how data were collected and by how much is known about sources and earlier changes results can be affected. Left out were extra steel fault labels and climate IDs. By missing IDs for people and changes made before data were released results can still be affected. Kept together were matching rows and boards. From crossing splits those matches were blocked and other ways for test facts to reach training were not ruled out. Between rows unknown links are not ruled out.
+
+Found for our MLP alone were neural results and compared were two exact ways to prepare data and fit models. Not tested were FT-Transformer TabPFN and RealMLP. With all category columns saved and set limits on work and memory only HistGBDT was tested for trees. Also not tested were CatBoost LightGBM and XGBoost. If other ways of preparing data or other limits on work and memory were used gaps could be changed. On these exact setups choices are based.
+
+After predictions were saved on left out data bounds were found by drawing source families again although few families were used. With three paired outer seeds overlapping tests were made. Because saved predictions were treated as fixed left out are changes from fitting again picking other datasets or testing future data. No clear winner is found when bounds cross zero. Equal results cannot be claimed from that crossing and described by even interval missing zero would be only this set of datasets. Needed would be studies of other groups.
+
+Tests between hospitals or on patients from later times could not be done because past clinical records were used. Used were only given labels and measurements. Outside ranges learned from general training some clinical datasets may be found and limited were outcomes that could be tested. Picked then is fixed baseline.
+
+Left outside this work were numerical competition results in reference paper even though exact version of earlier code was checked. Example was left unrun and paths were saved. Ways for results to be sent to Kaggle were found in default example along with different system data access and models. With other scores OpenML study can be rerun apart.
+
+From saved results tables and figures were made in this report while in sample course slides example numbers are used. Still needed is student review of text and figures. Against course rules on who wrote work copying and use of AI generated text work must be checked by students. For all report figures saved results are used.
+
+
+\section{What Was Found and What Could Be Done Next}
+On 21 general datasets along with three separate tasks taken from past clinical records picker was built and tested. Loss difference was 0.0051 for RQ1. No clear gain over fixed baseline picked on training datasets was found from conditional 95 percent interval estimated as [-0.0081, 0.0176]. Studied for RQ2 were links in score gaps. To see where scores and choices differ used were input definitions model weights error tables and tests with groups left out. In this set of data those links were studied. With fixed model and backup rule average loss of 0.0189 was found for RQ3 on three tasks with past data. Made can be only limited clinical claims.
+
+Before design is changed untouched datasets could be set aside in later study and more truly separate source families could be included. Tried could be stronger sets of models. As long as answers from test data are left out extra inputs could be tested with those models under new plan. Patient IDs and times need checking for clinical work. Facts that need labels would have to be replaced by facts known without them if use without labels is wanted. On its own that version would be tested.
 
 
 \appendices
-\section{Reproducibility and Evidence Map}
-The submitted notebook reads saved artifacts and can run without downloading data or repeating thousands of fits. The locked setup is \texttt{uv sync --locked --all-groups}. Default tests are offline. A complete rerun additionally requires public dataset access and computation time. The original five-pilot registry is preserved alongside the expanded study and clinical registries.
+\section{How To Run Study Again and Find Its Files}
+So source files need not be downloaded and models need not be fit again saved results are opened by submitted notebook. With \texttt{uv sync --locked --all-groups} locked setup is installed. Even with saved results available to notebook access to public data and time for fitting are still needed for full rerun. Run offline are default tests. Beside expanded and clinical lists old list of five early test datasets is kept so all sets can be found. With study files each list was kept.
 
-The study manifest is in \texttt{results/manifests/study\_freeze.json}. Full general evidence is in \texttt{results/study/raw\_model\_runs}; admission decisions and the meta-table are in \texttt{results/study}. Each meta-model has its own predictions and summary directory. Clinical predictions precede outcomes in \texttt{results/clinical\_transfer}. Each saved run includes package versions, source identities, hashes and its matching local source snapshot reference.
+So earlier choices for general and clinical tests can be checked record of fixed study plan is saved in \texttt{results/manifests/study\_freeze.json}. In \texttt{results/study/raw\_model\_runs} are full run records kept. With saved results for general tests in \texttt{results/study} are records of what was accepted and table used to fit picker. In own folder each model's predictions and summaries are saved. So their order can be checked from saved files clinical predictions are saved in \texttt{results/clinical\_transfer} before outcomes are saved. For each run matching saved code is linked. Saved for each run are package versions source IDs and short check codes with records of how it was done. Beside run results those facts are saved.
 
-Figure generation uses saved results only. The submission build script reads the same numeric tables used by the notebook and presentation. The report uses the exact supplied IEEE class and generic style; the presentation derives from the supplied PowerPoint template. Raster figures are exported at 300 DPI, and vector PDF and SVG versions are retained.
+From saved results figures are made and by script for submission notebook and slides same tables of numbers are used. With given IEEE class report is set. From given PowerPoint template slides are made and generic style is used when report pages are set. At 300 DPI saved are images made of pixels. So they can stay sharp when made larger for reading or use elsewhere PDF and SVG figures are also kept. Along with pixel images they are kept.
 
-The scalar target is one observation per dataset. Code guards reject clinical contamination, development-only inputs, numeric outcome injection, duplicate source identities, incompatible model schema and non-finite inference input. Grouped split tests cover overlap, board symmetry and temporal boundary purging. JSON-model roundtrip tests cover all four regressor types and detect corrupted checksums.
+From all general work clinical and development only rows are blocked and per dataset one target number is used. Blocked are extra outcome columns and repeated IDs. By checks at time of use files with wrong input rules or numbers such as infinity are also blocked. Along with matching board shapes tested is overlap. In group split tests checked is removal of rows near time cutoffs and saved and reloaded are all four kinds of gap models. By check codes changed files are caught.
 
-\section{Algorithm and Interpretation Contract}
+\section{Steps Used and How Results Should Be Read}
 \begin{enumerate}
-\item Validate source pins, binary labels, feature roles and known source families before fitting.
-\item Construct predictor-signature groups, including game-board symmetries where registered.
-\item For each outer seed, derive one held-out group fold and extract raw training descriptors.
-\item Within each outer training partition, fit preprocessing on inner training folds only and evaluate all twenty candidate configurations for each pipeline.
-\item Select by mean inner balanced accuracy, preserve candidate-order ties, refit and score the untouched outer holdout.
-\item Reject incomplete evidence; aggregate complete paired results into one meta-row per source dataset.
-\item Leave one full source family out, fit primary Ridge on the remaining families, and compute raw selection regret and training-selected fixed baselines.
-\item Freeze the final general-only model, record clinical predictions before benchmark outcomes, and verify that its checksum remains unchanged.
-\item Regenerate uncertainty, sensitivity, figures and deliverables from saved evidence without selecting a favorable retry.
+\item Checked before fitting are exact versions of sources two class labels uses of columns and known source families. Before any fits these checks are made.
+\item Where required game boards are matched by turns and mirror views and by matching inputs rows are grouped. For that rule source list is used.
+\item From raw training rows facts are found and per outer seed one group fold is left out. Left out of fitting are test rows.
+\item With data preparation fit in inner folds all twenty settings are tested per pipeline in each outer training split. For preparation only inner training rows are used.
+\item By setting order any ties are broken when setting with best average inner balanced accuracy is picked for pipeline. Fit again and then scored on outer holdout is model.
+\item Put into picker row for each source are paired results with full records and runs with missing records are blocked. Per source only one row is made.
+\item To find loss Ridge is fit on other families when one source family is left out at time. From training datasets fixed baseline is picked. On each family left out of training loss is found for both Ridge alone and fixed baseline. Compared with each other are those losses.
+\item Before any clinical test scores are made clinical predictions are saved and model fit on general data is kept fixed. Checked for changes too is model file.
+\item To remake figures and submission files saved records are used and how sure and stable results are is checked from those records. Left out are retries picked for good scores.
 \end{enumerate}
 
-The recommendation consumes labelled development data, not final test labels. The range fallback is operational behavior separate from the primary raw-Ridge estimand. Clinical outputs describe retrospective benchmark transfer and do not constitute medical advice or deployment approval.
+For choices in practice labelled development data are used and when inputs fall outside training ranges backup rule is used. Left out are final test labels. For main test Ridge alone is used and on three tasks from past records clinical scores were found. For medical use no advice or approval is given.
 
-\section{Complete Descriptor and Source Inventory}
-The following definitions are computed from raw outer-training data before imputation, scaling or one-hot encoding. Their means across three outer seeds supply the meta-model input. Missing target values, infinite numeric predictors, empty data and inconsistent row alignment are rejected. Averaged sample counts can be fractional because group-holdout sizes vary by seed; the values are not fabricated integer dataset sizes.
-\begin{table*}[!ht]\centering\caption{Exact raw-training-v1 descriptor definitions; no benchmark score is a predictor.}
+\section{Full List of Dataset Facts and Sources}
+Before blanks are filled or numbers are put on same scale dataset facts are found from raw outer training rows. Afterward columns for categories are also made. Used for each fact is average across three outer seeds and with decimal point training row count may be given. By seed test group size may be different. Blocked are missing labels numbers such as infinity empty data and rows that do not match their labels. From training picker those rows are left out.
+\begin{table*}[!ht]\centering\caption{As found with raw rows from outer training splits shown are dataset facts defined for raw-training-v1. Out of model inputs test scores are kept.}
 \resizebox{\textwidth}{!}{\begin{tabular}{lr}
-\hline Descriptor & Definition \\ \hline
-n samples & Rows in each raw outer training partition \\
-n features & Retained predictors before encoding \\
-n classes & Observed classes; two in this study \\
-samples per feature & Raw training rows divided by predictor count \\
-categorical fraction & Non-numeric predictors divided by predictor count \\
-missing fraction & Missing cells divided by all predictor cells \\
-rows with missing fraction & Rows with any missing predictor divided by rows \\
-constant feature fraction & Predictors with at most one value, including missing \\
-minority class fraction & Smallest observed class count divided by rows \\
-imbalance ratio & Largest class count divided by smallest count \\
+\hline Fact & Definition \\ \hline
+n samples & Rows counted in each raw outer training part \\
+n features & Input columns kept before new category columns are made \\
+n classes & Classes found in data with two used in this study \\
+samples per feature & Raw training rows divided by number of input columns \\
+categorical fraction & Category columns divided by number of input columns \\
+missing fraction & Blank cells divided by all input cells \\
+rows with missing fraction & Rows with at least one blank divided by all rows \\
+constant feature fraction & Inputs with at most one value with blanks counted as value \\
+minority class fraction & Size of smallest class divided by all rows \\
+imbalance ratio & Size of largest class divided by size of smallest class \\
 \hline\end{tabular}}\end{table*}
 
-The complete source inventory below uses the original downloaded table sizes rather than the smaller descriptor-training sizes. Predictor counts exclude the registered identifiers or alternate outcome columns. Related-source family grouping is conservative and specified before performance is measured. Dataset names and pins remain available in machine-readable TOML and in the metadata snapshot.
-\begin{table}[!ht]\centering\caption{Complete registered public source inventory. Clinical sources are IDs 37, 43 and 53.}
+Left out of input counts are known IDs and other outcome columns while sizes of original downloaded tables are listed in full. Before scores were found source families were set. For finding same data later names and exact versions of known related datasets were saved and those datasets were kept together. In TOML and saved data notes are those records.
+\begin{table}[!ht]\centering\caption{With OpenML IDs raw row counts and counts of kept inputs public datasets listed for study are shown. Marked with IDs 37, 43 and 53 are clinical sources.}
 \resizebox{\columnwidth}{!}{\begin{tabular}{lrrr}
-\hline OpenML ID & Dataset & Raw rows & Retained p \\ \hline
+\hline OpenML ID & Dataset & Raw rows & Kept p \\ \hline
 3 & kr-vs-kp & 3196 & 36 \\
 31 & credit-g & 1000 & 20 \\
 40 & sonar & 208 & 60 \\
@@ -315,11 +314,11 @@ The complete source inventory below uses the original downloaded table sizes rat
 53 & heart-statlog & 270 & 13 \\
 \hline\end{tabular}}\end{table}
 
-The software datasets share the NASA MDP source-family identifier and the MONK datasets share a single synthetic-family identifier. All other registered source IDs are treated as distinct families for this study. These identities prevent known family overlap across meta-training and meta-test folds. They are not a claim that every possible hidden acquisition dependency has been recovered.
+For made up MONK datasets one family ID is used and for software datasets same NASA MDP family ID is used. As its own family each other source is treated. On same side of each split known related sources are kept by this rule when picker is fit and tested. Hidden still could be some links.
 
-\section{Complete Outer Classification Diagnostics}
-The next tables report measured means of the same outer holdouts used to derive the base-model gap. They supplement balanced accuracy with the requested ordinary classification diagnostics. Precision, recall and F1 use each source's registered positive label; the target is encoded as one for that label. AUC uses the probability of the encoded positive class. Different tasks therefore have different semantic positive classes, all explicitly retained in the source registry.
-\begin{table}[!ht]\centering\caption{GBDT measured outer classification metrics, averaged across the three grouped holdouts.}
+\section{All Class Scores on Outer Test Splits}
+From same outer tests used to find gap between base models average scores are taken and shown beside balanced accuracy results. Coded as one is listed positive label. For precision recall and F1 this value is used and between tasks different meanings for positive label may be used. Predicted chance for this class is used for AUC. In source list each task's label coded as one is marked so each score can be read with its right meaning. Saved there is each task's positive label.
+\begin{table}[!ht]\centering\caption{Over three outer test splits where groups were kept together each time GBDT class scores are averaged. On its own each general dataset is shown.}
 \resizebox{\columnwidth}{!}{\begin{tabular}{lrrrrr}
 \hline Dataset & Acc. & Prec. & Recall & F1 & AUC \\ \hline
 banknote & 0.996 & 0.994 & 0.998 & 0.996 & 1.000 \\
@@ -344,7 +343,7 @@ steel faults & 0.812 & 0.772 & 0.650 & 0.705 & 0.882 \\
 tic tac toe & 0.986 & 1.000 & 0.979 & 0.989 & 1.000 \\
 wilt & 0.987 & 0.926 & 0.816 & 0.867 & 0.989 \\
 \hline\end{tabular}}\end{table}
-\begin{table}[!ht]\centering\caption{DNN measured outer classification metrics, averaged across the three grouped holdouts.}
+\begin{table}[!ht]\centering\caption{Across three outer tests with groups kept together each time DNN class scores are averaged for each dataset. Shown on its own is each general dataset.}
 \resizebox{\columnwidth}{!}{\begin{tabular}{lrrrrr}
 \hline Dataset & Acc. & Prec. & Recall & F1 & AUC \\ \hline
 banknote & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 \\
@@ -370,10 +369,10 @@ tic tac toe & 0.968 & 0.990 & 0.962 & 0.974 & 0.999 \\
 wilt & 0.991 & 0.940 & 0.883 & 0.911 & 0.997 \\
 \hline\end{tabular}}\end{table}
 
-These diagnostics are descriptive summaries of repeated overlapping holdouts. Their rows are not additional meta-learning observations. We do not tune the primary recommender using any of these supplementary metric columns. The supervised selection target remains the paired difference in balanced accuracy.
+While each dataset is still counted once these numbers are found from repeated test sets with some of same data. Out of tuning extra scores are kept. When picker is fit on one row per dataset paired gap in balanced accuracy is used as value predicted. Used as target is no other score.
 
-\section{Resource Accounting and Failure Interpretation}
-\begin{table}[!ht]\centering\caption{Recorded search plus refit time per general dataset. Concurrent jobs make the sum different from wall-clock duration.}
+\section{Time Used and How Failures Were Handled}
+\begin{table}[!ht]\centering\caption{For each general dataset saved was time used to try model settings and fit again after picking them. At same time some jobs were run. As work on several runs could be done together added times are not treated as total time spent waiting. Shown here are only work times.}
 \resizebox{\columnwidth}{!}{\begin{tabular}{lrrr}
 \hline Dataset & GBDT seconds & MLP seconds & Fits \\ \hline
 banknote & 12.9 & 39.2 & 366 \\
@@ -398,15 +397,15 @@ steel faults & 46.6 & 142.0 & 366 \\
 tic tac toe & 16.7 & 34.9 & 366 \\
 wilt & 27.9 & 132.1 & 366 \\
 \hline\end{tabular}}\end{table}
-The general benchmark completed 7686 estimator fits and the three clinical tasks completed 1098, for 8784 full-protocol fits in total. The supplementary five-fold experiment adds ten fits. The twenty-one smoke benchmarks add 210 development fits. General saved evidence retains 374 warning-list entries across trials and refits; these are logged warning occurrences, not independent failed runs. A finite iteration-limit result remains eligible under the preregistered policy.
+Under full plan 7686 model fits were run for general tests and for three clinical tasks another 1098 were run. Made in total were 8784 full fits. Outside full plan 210 fits were added by twenty one short development runs and ten were added by separate five fold test. Saved in general runs were 374 warnings. Under preset rules warnings saved from tests of settings and final fits are not enough to mark run as failed. At step limit finite scores can be kept.
 
-All twenty-one general full inputs were accepted, and all three clinical full runs succeeded. The first tic-tac-toe development attempt exposed a pandas factorization incompatibility. Its failure ledger was preserved, the compatibility defect was fixed, and a separately recorded smoke retry succeeded before full fitting. This engineering correction did not select datasets or configurations by favorable full outcomes.
+Accepted for full plan were all twenty one general datasets and finished successfully were all three clinical runs. Problem was found during first short tic tac toe test. When pandas tried to give codes to values problem was found and before fix was made failure record was kept. Before full run successful retry was saved apart. Made before full results were known was fix and using those results no dataset or setting was picked. In records failed attempt was kept.
 
-Software verification includes the original offline suite, additional contamination and schema-injection cases, group and symmetry checks, portable-model roundtrips, cyclic-tree rejection, matched-descriptor reconstruction, prospective clinical prediction ordering, and explicit refusal of unsupported split strategies. The saved verification summary records actual commands and results rather than extrapolating a historical CI success to new changes.
+To check whether unwanted data or columns can get in more tests were used and without network original tests were run. Checked were grouping and matching boards. Blocked were trees with paths that loop back to earlier parts and also checked was saving and loading models. Built again were facts from same splits. Whether clinical predictions are saved before scores and whether splits that cannot be used are blocked was also checked. In saved summary commands and results were shown.
 
 \begin{thebibliography}{9}
 \bibitem{reference} A. Tschalzev, S. Marton, S. L\"udtke, C. Bartelt, and H. Stuckenschmidt, ``A Data-Centric Perspective on Evaluating Machine Learning Models for Tabular Data,'' arXiv:2407.02112, 2024. \url{https://arxiv.org/abs/2407.02112}.
 \bibitem{sklearn} F. Pedregosa et al., ``Scikit-learn: Machine Learning in Python,'' Journal of Machine Learning Research, vol. 12, pp. 2825--2830, 2011. Software and API documentation: \url{https://scikit-learn.org/stable/}.
-\bibitem{openml} J. Vanschoren, J. N. van Rijn, B. Bischl, and L. Torgo, ``OpenML: Networked Science in Machine Learning,'' SIGKDD Explorations, vol. 15, no. 2, pp. 49--60, 2013. Dataset IDs and original attribution are retained in the supplied source manifest. \url{https://www.openml.org/}.
+\bibitem{openml} J. Vanschoren, J. N. van Rijn, B. Bischl, and L. Torgo, ``OpenML: Networked Science in Machine Learning,'' SIGKDD Explorations, vol. 15, no. 2, pp. 49--60, 2013. So data can be traced dataset IDs and credit for original work are saved in given list of sources. At \url{https://www.openml.org/} OpenML site is linked.
 \end{thebibliography}
 \end{document}
